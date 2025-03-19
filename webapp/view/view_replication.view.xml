@@ -1,0 +1,311 @@
+<mvc:View controllerName="payoutdev.controller.view_replication" height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:t="sap.ui.table"> 
+    <f:DynamicPage id="dynamicPageId" headerExpanded="{/headerExpanded}">
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="{i18n>ViewReplication}" level="H2"/>
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <f:content>
+                    <fb:FilterBar id="filterbar" reset="onReset" search="onSearch" useToolbar="true" showGoOnFB="true">
+                        <fb:filterItems>
+                            <fb:FilterItem name="CompanyCode" label="{i18n>CompanyCode}" mandatory="true">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="GetCompanyCode" change="onGetVenture" items="{path: 'oModelGetCompanyCode>/data'}" showSecondaryValues="true">
+                                        <core:ListItem text="{oModelGetCompanyCode>CompanyCode}" key="{oModelGetCompanyCode>CompanyCode}" additionalText="{oModelGetCompanyCode>CompanyCodeName}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="Venture" label="{i18n>Venture}" mandatory="true">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="GetVenture" change="onGetVentureReplication" items="{path: 'oModelGetVenture>/data'}" showSecondaryValues="true">
+                                        <core:ListItem text="{oModelGetVenture>JointVenture}" key="{oModelGetVenture>JointVenture}" additionalText="{oModelGetVenture>JointVentureName}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="CostCenter" label="{i18n>CostCenter}">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="costcenter" change="onChangeCostCenter" items="{path: 'oModelGetCostCenter>/data'}" showSecondaryValues="true">
+                                        <core:ListItem text="{oModelGetCostCenter>CostCenter}" key="{oModelGetCostCenter>CostCenter}" additionalText="{oModelGetCostCenter>CostCenter_Text}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="AccountDate" label="{i18n>AccountDate}">
+                                <fb:control>
+                                    <DateRangeSelection id="idaccountingdate" showCurrentDateButton="true" showFooter="true" change="handleChange" placeholder="{i18n>AccountingDate}" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy" />
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="ProductionMonth" label="{i18n>ProductionMonth}">
+                                <fb:control>
+                                    <DateRangeSelection id="idproductionmonth" showCurrentDateButton="true" showFooter="true" change="handleChange" placeholder="{i18n>ProductionMonth}" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy" />
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <t:Table id="idACDOCAtable" selectionMode="MultiToggle" enableSelectAll="true" visibleRowCount="17" rows="{path:'oModelRunACDOCAGet>/'}">
+                <t:extension>
+                    <OverflowToolbar>
+                        <content>
+                            
+                            <ToolbarSpacer/>
+                            <!-- <HBox>
+                                <Label class="labelGLText" text="Count: {oModelRunACDOCA>/data replicated}" />
+                            </HBox>
+                            
+                            <HBox>
+                                <Title id="idset" level="H2" />
+                            </HBox> -->
+                            <Button id="back" icon="sap-icon://close-command-field" type="Emphasized" press="onPreviousPage" tooltip="{i18n>PreviousPage}"/>
+                            <!-- <Input id="box" width="3rem" editable="false" value="100"/> -->
+                            <Button id="next" icon="sap-icon://open-command-field" type="Emphasized" press="onNextPage" tooltip="{i18n>NextPage}"/>
+                            <Button id="idPersistence" icon="sap-icon://line-chart" text="{i18n>AddPersistence}" tooltip="{i18n>AddPersistence}" type="Accept" press="onAddPersistence" />
+                            <Button id="idviewPersistence" icon="sap-icon://line-chart-dual-axis" text="{i18n>ViewPersistence}" tooltip="{i18n>ViewPersistence}" type="Accept" press="onViewPersistence" />
+                        </content>
+                    </OverflowToolbar>
+                </t:extension>
+                <!-- <t:footer>
+                    <OverflowToolbar design="Transparent">
+                     <ToolbarSpacer  />
+                        <Button text="" icon="sap-icon://navigation-left-arrow" press="onPreviousPage"/>
+                            <HBox>
+                                <Title id="idset" level="H2"/>
+                            </HBox>
+                        <Button text="" icon="sap-icon://navigation-right-arrow" press="onNextPage"/>
+                    </OverflowToolbar>
+                </t:footer> -->
+                <t:columns>
+                    <t:Column width="9rem" hAlign="Begin" sortProperty="RBUKRS" filterProperty="RBUKRS">
+                        <Text text="{i18n>CompanyCode}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RBUKRS}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin" sortProperty="VNAME" filterProperty="VNAME">
+                        <Text text="{i18n>Venture}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>VNAME}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin" sortProperty="RCNTR" filterProperty="RCNTR">
+                        <Text text="{i18n>CostCenter}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RCNTR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center" sortProperty="BUDAT_FORMAT" filterProperty="BUDAT_FORMAT">
+                        <Text text="{i18n>PostingDateintheDocument}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BUDAT_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>ProductionMonth}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PRODPER_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>GLAccount}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RACCT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>AccountingDocumentNumber}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BELNR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>BillingMonth}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BILLM_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>Currency}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RTCUR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>Amount}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>HSL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>ReferenceDocumentLineItem}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>AWITEM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>ReferenceOrganizationalUnits}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>AWORG}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>ReferenceDocumentNumber}r" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>AWREF}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>Documenttype}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BLART}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>DocumentDateinDocument}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BLDAT_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>PostingKey}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BSCHL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>NumberofLineItem}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BUZEI}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>CutbackRunID}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>CBRUNID}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>PostingItemforLedger}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>DOCLN}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>EquityGroup}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>EGRUP}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>EquityType}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ETYPE}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>ControllingArea}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>KOKRS}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>Client}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RCLNT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>ProfitCenter}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PRCTR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>BusinessArea}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RBUSA}" />
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>CostObject}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>KSTRG}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>ProcessingOperationalMonth}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>POM_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>WBSElement}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PS_POSID}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>WBSElement}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PS_PSP_PNR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>RecoveryIndicator}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RECID}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>FunctionalArea}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RFAREA}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>LedgerinGeneralLedgerAccounting}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RLDNR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>GeneralLedgerFiscalYear}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RYEAR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Center">
+                        <Text text="{i18n>FiscalYear}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>GJAHR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="9rem" hAlign="Begin">
+                        <Text text="{i18n>RecordType}" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RRCTY}" />
+                        </t:template>
+                    </t:Column>
+                    
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

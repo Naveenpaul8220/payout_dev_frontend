@@ -1,0 +1,193 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="payout_edit" title="{i18n>PayoutEdit}" contentWidth="30%" draggable="true" resizable="true">
+         <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseEdit" type="Reject"/>
+        </endButton>
+        
+           <IconTabBar>
+            <items>
+                <IconTabFilter id="Payoutview" text="{i18n>Payoutview}" key="1">
+                    <f:SimpleForm > 
+
+                        <Label text="{i18n>PayoutID}" />
+                        <Input id="idPayoutIDview"  value="{oModel>/payoutviewsummary/payoutID}" editable="false">
+           				</Input>
+                        <Label text="{i18n>CompanyCode}" />
+                        <!-- <Input id="idCompanyEdit" value="{oModel>/payoutviewsummary/companyCode}" editable="false">
+           				</Input> -->
+                         <Input
+				id="companycodelist" editable="false"
+				class="sapUiSmallMarginBottom"
+				value="{oModel>/payoutviewsummary/ccode}"
+				placeholder="Enter a Company Code"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onPressCompanyCode"/>
+                        <!-- <Label text="{i18n>Venture}" />
+                        <Input id="idVentureview" value="{oModel>/payoutviewsummary/venture}" editable="false">
+           				</Input> -->
+                       
+                        <Label text="{i18n>Status}" required="true"/>
+                        <ComboBox filterSecondaryValues= "true" id="selectstatus" selectedKey="{oModel>/payoutviewsummary/status}" items="{path: 'oModel>/PayoutAddStatus/data'}" showSecondaryValues="true" editable="false">
+                            <core:ListItem text="{oModel>STATUS}" key="{oModel>STATUS}" additionalText="{oModel>STATUS_CODE}"/>
+                        </ComboBox>
+                         <Label text="{i18n>AFEID}" />
+                        <Input id="idafidedit" value="{oModel>/additionalfieldsAFE/AFE_ID}" >
+           				</Input>
+                        <Label text="{i18n>AFEDESCRIPTION}" />
+                        <TextArea id="idafidescription" value="{oModel>/additionalfieldsAFE/AFE_DESCRIPTION}" maxLength="250" placeholder="{i18n>MaximumCharacters250}">
+           				</TextArea>
+                        <Label text="{i18n>PayoutType}" required="true"/>
+                        <Select id="payouttypeadd" selectedKey="{oModel>/payoutviewsummary/payoutType}" items="{path: 'oModel>/PayoutAddPayoutType/data'}">
+                        <core:ListItem text="{oModel>PAYOUT_TYPE}" key="{oModel>PAYOUT_TYPE}" />
+                        </Select>
+
+                        <Label text="{i18n>BeginDate}" required="true"/>
+                       <DatePicker id="idBeginview" value="{oModel>/payoutviewsummary/bdate}" valueFormat="MM/dd/yyyy" displayFormat="MM/dd/yyyy" editable="true"/>
+           		
+                        <DatePicker id="idEndview" value="{oModel>/payoutviewsummary/edate}" valueFormat="MM/dd/yyyy" displayFormat="MM/dd/yyyy" hideInput="true" editable="false"/>
+
+                        <Label text="{i18n>Comments}" />
+                        <TextArea id="idCommentsview" value="{oModel>/payoutviewsummary/comments}" maxLength="250" placeholder="{i18n>MaximumCharacters250}">
+           				</TextArea>
+                        
+                        <OverflowToolbar >
+                       </OverflowToolbar>
+                    </f:SimpleForm>
+                </IconTabFilter>
+
+                <!-- <IconTabFilter id="CostCenter" text="{i18n>CostCenter}" key="2">
+                    <f:SimpleForm >
+                        <Label text="{i18n>PayoutID}" />
+                        <Input id="idPayoutIDviewF" value="{oModel>/payoutviewsummary/payoutID}" editable="false"/>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idCompanyEditF" value="{oModel>/payoutviewsummary/companyCode}" editable="false"/>
+                        <Label text="{i18n>Venture}" />
+                         <Input id="idVentureviewF" value="{oModel>/payoutviewsummary/venture}" editable="false"/>
+                    </f:SimpleForm>
+
+                   <Table id="table233" mode="MultiSelect" items="{oModelglCostCenter>/}">
+    <columns>
+        <Column>
+            <Text text="{i18n>CostCenter}"/>
+        </Column>
+        <Column>
+            <Text text="{i18n>CostCenterName}" />
+        </Column>
+        <Column hAlign="Left">
+            <Text text="{i18n>CostCenterDescription}"/>
+        </Column>
+    </columns>
+    <items>
+        <ColumnListItem selected="{oModelglCostCenter>checked}" visible="{oModelglCostCenter>STATUS}">
+            <cells>
+                <Text text="{oModelglCostCenter>CostCenter}"/>
+                <Text text="{oModelglCostCenter>CostCenter_Text}" />
+                 <Input value="{oModelglCostCenter>COST_CENTER_DESCRIPTION}"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+                </IconTabFilter> -->
+
+
+                <IconTabFilter text="{i18n>ExpenseCostCenter}" key="2">
+                    <f:SimpleForm>
+                        <Label text="{i18n>PayoutID}" />
+                        <Input id="idPayoutIDviewF" value="{oModel>/payoutviewsummary/payoutID}" editable="false"/>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idCompany2View" value="{oModel>/payoutviewsummary/ccode}" editable="false"/>
+                        <!-- <Label text="{i18n>CompanyCodeName}" />
+                        <Input value="{oModel>/payoutviewsummary/companyCodename}" editable="false"/> -->
+                        <Label text="{i18n>ExpenseVenture}" required="true"/>
+                         <!-- <Input id="idVentureviewF" value="{oModel>/payoutviewsummary/venture}" editable="false"/> -->
+                         <!-- <ComboBox filterSecondaryValues= "true" id="expventure" change="changeexpventure" items="{path: 'oModelPayoutVenture>/data'}" showSecondaryValues="true" selectedKey="{oModel>/payoutviewsummary/JointVenture}">
+                            <core:ListItem text="{oModelPayoutVenture>JointVenture}" key="{oModelPayoutVenture>JointVenture}" additionalText="{oModelPayoutVenture>JointVentureName}"/>
+                        </ComboBox>
+                          <Label text="{i18n>ExpenseVentureName}" />
+                         <Input id="idVenturename" value="{oModel>/payoutviewsummary/expventurename}" editable="false"/> -->
+           	<Input
+				id="expensevenutelist" editable="false"
+				class="sapUiSmallMarginBottom"
+                value="{oModel>/payoutviewsummary/expventure}"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onExpenseVenuture"/>
+                    </f:SimpleForm>
+                   <Table id="ideditexp" items="{oModelCost>/}" mode="MultiSelect">
+    <columns>
+        <Column hAlign="End">
+            <Text text="{i18n>CostCenter}"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterName}" />
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterDescription}" />
+        </Column>
+    </columns>
+    <items>
+        <ColumnListItem selected="{oModelCost>checked}" visible="{oModelCost>STATUS}">
+            <cells>
+                <Text text="{oModelCost>CostCenter}"/>
+                <Text text="{oModelCost>CostCenter_Text}" />
+                 <Input value="{oModelCost>COST_CENTER_DESCRIPTION}"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+                </IconTabFilter>
+
+
+                <IconTabFilter text="{i18n>RevenueCostCenter}" key="2" id="revenuetab">
+                    <f:SimpleForm>
+                        <Label text="{i18n>PayoutID}" />
+                        <Input value="{oModel>/payoutviewsummary/payoutID}" editable="false"/>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input value="{oModel>/payoutviewsummary/ccode}" editable="false"/>
+                        <!-- <Label text="{i18n>CompanyCodeName}" />
+                        <Input value="{oModel>/payoutviewsummary/companyCodename}" editable="false"/> -->
+                        <Label text="{i18n>RevenueVenture}" required="true"/>
+                         <!-- <ComboBox filterSecondaryValues= "true" id="revenueventure" change="changerevventure" items="{path: 'oModelPayoutVenture>/data'}" showSecondaryValues="true" selectedKey="{oModel>/payoutviewsummary/JointVentureRev}">
+                            <core:ListItem text="{oModelPayoutVenture>JointVentureRev}" key="{oModelPayoutVenture>JointVentureRev}" additionalText="{oModelPayoutVenture>JointVentureName}"/>
+                        </ComboBox>
+                         <Label text="{i18n>RevenueVentureName}" />
+                         <Input id="idVenturerevenue" value="{oModelPayoutVenture>JointVentureName}" editable="false"/> -->
+                         <Input
+				id="revenuevenutelist" editable="false"
+				class="sapUiSmallMarginBottom"
+				value="{oModel>/payoutviewsummary/revventure}"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onRevenueVenuture"/>
+                    </f:SimpleForm>
+                   <Table id="ideditrev" items="{oModelCostRevenue>/}" mode="MultiSelect" >
+    <columns>
+        <Column hAlign="End">
+            <Text text="{i18n>CostCenter}"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterName}" />
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterDescription}" />
+        </Column>
+    </columns>
+    <items>
+        <ColumnListItem selected="{oModelCostRevenue>checked}" visible="{oModelCostRevenue>STATUS}">
+            <cells>
+                <Text text="{oModelCostRevenue>CostCenter}"/>
+                <Text text="{oModelCostRevenue>CostCenter_Text}" />
+                 <Input value="{oModelCostRevenue>REVENUE_COST_CENTER_DESCRIPTION}"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+                </IconTabFilter>
+            </items>
+        </IconTabBar>
+    </Dialog>
+</core:FragmentDefinition>

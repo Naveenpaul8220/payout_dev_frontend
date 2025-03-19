@@ -1,0 +1,246 @@
+<mvc:View
+    controllerName="payoutdev.controller.workflow_node"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout"
+    xmlns:graph="sap.suite.ui.commons.networkgraph"
+>
+    <Page
+        id="page"
+        title="Workflow Builder"
+    >
+        <content />
+        <Input
+            id="idinput"
+            visible="false"
+        />
+        <Toolbar>
+            <Label
+                text="Name"
+                required="true"
+            />
+            <Input
+                width="auto"
+                id="name"
+                value=""
+            />
+            <Label
+                text="Description"
+                required="true"
+            />
+            <Input
+                width="auto"
+                id="desc" 
+                value=""
+            />
+            <Label
+                text="Type"
+                required="true"
+            />
+            <ComboBox
+                id="selectTypeID"
+                change="onSelectType"
+                 items="{path: 'oGlobalWFModel>/getWFTypes'}"
+            >
+                <core:ListItem
+                    text="{oGlobalWFModel>NAME}"
+                    key="{oGlobalWFModel>NAME}"
+                />
+            </ComboBox>
+
+            <!-- <ComboBox width="20%">
+				<core:Item key="Test" text="Test" />
+			</ComboBox> -->
+            <ToolbarSpacer />
+            <!-- <Button icon="sap-icon://undo" type="Transparent" press="onPress"/>
+        <Button icon="sap-icon://redo" type="Transparent" press="onPress" />
+        <Button icon="sap-icon://delete" type="Transparent" press="onPress" /> -->
+            <!-- <Button icon="sap-icon://org-chart" type="Transparent" press="onPress" />
+        <Button icon="sap-icon://stop" type="Transparent" press="onPress" /> -->
+            <Button
+                text="Cancel"
+                type="Reject"
+                press="onPressCancel"
+            />
+            <Button
+                id="Savebutton"
+                text="Save"
+                type="Accept"
+                press="onPressSave"
+            />
+            <Button
+                id="Updatebutton"
+                text="Update"
+                type="Accept"
+                press="onPressUpdate"
+            />
+        </Toolbar>
+        <graph:Graph
+            id="graph"
+            width="100%"
+            height="600px"
+            nodes="{oModel>/nodes}"
+            lines="{oModel>/lines}"
+        >
+            <graph:nodes>
+                <graph:Node
+                    key="{oModel>id}"
+                    title="{oModel>label}"
+                    shape="{oModel>shape}"
+                    status="{oModel>status}"
+                    icon="{oModel>icon}"
+                    press="onListItemPress"
+                >
+                    <graph:customData>
+                        <core:CustomData
+                            key="type"
+                            value="{oModel>type}"
+                        />
+                    </graph:customData>
+                </graph:Node>
+            </graph:nodes>
+            <graph:lines>
+                <graph:Line
+                    from="{oModel>from}"
+                    to="{oModel>to}"
+                    arrowPosition="Middle"
+                />
+            </graph:lines>
+        </graph:Graph>
+        <Dialog
+            id="laneDialog"
+            draggable="true"
+            title="Enter Name"
+            class="sapUiResponsivePadding--header sapUiResponsivePadding--subHeader sapUiResponsivePadding--content sapUiResponsivePadding--footer"
+        >
+            <VBox class="sapUiSmallMargin">
+                <Label
+                    text="Name"
+                    required="true"
+                />
+                <Input
+                    id="laneNameInput"
+                    required="true"
+                    valueState="None"
+                    valueStateText="Name is required"
+                />
+
+                <!-- <Label text="Select Parent Node"  /> -->
+                <Select
+                    id="parentSelect"
+                    width="100%"
+                    items="{path: 'oModel>/nodes'}"
+                    visible="false"
+                >
+                    <core:Item
+                        key="{oModel>id}"
+                        text="{oModel>label}"
+                    />
+                </Select>
+
+                <!-- <Label text="Select Child Node (Optional)" /> -->
+                <Select
+                    visible="false"
+                    id="childSelect"
+                    width="100%"
+                    items="{path: 'oModel>/stages'}"
+                    selectedKey="empty"
+                >
+                    <core:Item
+                        key="{oModel>id}"
+                        text="{oModel>name}"
+                    />
+                </Select>
+            </VBox>
+            <endButton>
+                <Button
+                    text="Cancel"
+                    press="onDialogCancel"
+                />
+            </endButton>
+            <beginButton>
+                <Button
+                    text="OK"
+                    press="onDialogOk"
+                />
+            </beginButton>
+        </Dialog>
+
+        <Dialog
+            id="deleteNodeDialog"
+            draggable="true"
+            title="Delete Node"
+            class="sapUiContentPadding"
+        >
+            <VBox>
+                <Label text="Select Node to Delete" />
+                <Select
+                    id="deleteNodeSelect"
+                    width="100%"
+                    items="{oModel>/nodes}"
+                >
+                    <core:Item
+                        key="{oModel>id}"
+                        text="{oModel>label}"
+                    />
+                </Select>
+            </VBox>
+            <buttons>
+                <Button
+                    text="Delete"
+                    press="onDeleteNode"
+                />
+                <Button
+                    text="Cancel"
+                    press="onDeleteDialogCancel"
+                />
+            </buttons>
+        </Dialog>
+
+        <Dialog
+            id="renameNodeDialog"
+            draggable="true"
+            title="Rename Node"
+            class="sapUiContentPadding"
+        >
+            <VBox>
+                <Label text="Select Node to Rename" />
+                <Select
+                    id="renameNodeSelect"
+                    width="100%"
+                    items="{oModel>/nodes}"
+                >
+                    <core:Item
+                        key="{oModel>id}"
+                        text="{oModel>label}"
+                    />
+                </Select>
+                <Label
+                    text="New Name"
+                    required="true"
+                />
+                <Input
+                    id="renameNodeInput"
+                    required="true"
+                    valueState="None"
+                    valueStateText="Name is required"
+                />
+            </VBox>
+            <buttons>
+                <Button
+                    text="Rename"
+                    press="onRenameNode"
+                />
+                <Button
+                    text="Cancel"
+                    press="onRenameDialogCancel"
+                />
+            </buttons>
+        </Dialog>
+    </Page>
+</mvc:View>

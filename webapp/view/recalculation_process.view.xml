@@ -1,0 +1,495 @@
+<mvc:View controllerName="payoutdev.controller.recalculation_process" height="100%"
+    xmlns:u="sap.ui.unified"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:m="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:t="sap.ui.table"
+    xmlns:uxap="sap.uxap">
+    <NavContainer id="wizardNavContainer">
+        <pages>
+            <Page id="wizardContentPage" showHeader="false">
+                <m:content>
+                    <Wizard id="CreateProductWizard" class="sapUiResponsivePadding--header sapUiResponsivePadding--content" showNextButton="false" navigationChange="handleNavigationChange" renderMode="Page">
+                        <WizardStep id="ProductTypeStep" title="Recalculation Process Calculation">
+                            <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" toggleHeaderOnTitleClick="false">
+                                <uxap:headerTitle>
+                                    <uxap:ObjectPageDynamicHeaderTitle>
+                                        <uxap:expandedContent>
+                                            <FlexBox wrap="Wrap" fitContainer="true">
+                                                <VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay">
+                                                    <Label text="{i18n>ProcessID}" class="labelGLText vBOXpadding " />
+                                                    <Input id="idprocessID" value="{ path: 'oModel>/RecalAuto' }" editable="false" width="9rem" class="vBOXpadding" /> 
+                                                </VBox>
+
+                                                    <VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay">
+                                                    <Label text="Payout ID: " class="labelGLText vBOXpadding"/>
+                                                     <Input
+				id="payoutid"
+				type="Text"
+				placeholder="Enter a Payout Id"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onPayoutList"/>
+                                                </VBox>
+
+                                                <!-- <VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay">
+                                            <Label text="Recalculation Reasons:" class="labelGLText vBOXpadding" required="true"/>
+                                            <ComboBox filterSecondaryValues= "true" id="GetReason" change="onChangeReason" class="vBOXpadding" width="20rem" items="{path: 'oModelGetReason>/data'}" valueState="Warning" valueStateText="Please select the Reason">
+                                                <core:ListItem text="{oModelGetReason>REASONS}" key="{oModelGetReason>REASONS}"/>
+                                                <ComboBox filterSecondaryValues= "true" id="GetReason" change="onChangeReason" class="vBOXpadding" width="20rem" valueState="Warning" valueStateText="Please select the Reason">
+                                                <core:ListItem text="Effective Date Correction" key="Effective Date Correction"/>
+                                                <core:ListItem text="Provision Group Correction" key="Provision Group Correction"/>
+                                                <core:ListItem text="Equity Group Change &#38; Balance Transfer" key="Equity Group Change &#38; Balance Transfer"/>
+                                            </ComboBox>
+                                        </VBox> -->
+
+                                        <VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay">
+                                        <Label text="" class="labelGLText vBOXpadding"/>
+                                            
+        	<CheckBox text="Include Paid-Out Status" id="paidout" selected="false" select="onParentClicked"/>
+	
+                                        </VBox>
+                                            </FlexBox>
+                                        </uxap:expandedContent>
+                                    </uxap:ObjectPageDynamicHeaderTitle>
+                                </uxap:headerTitle>
+
+                                <uxap:sections>
+                                    <uxap:ObjectPageSection titleUppercase="false" title="{i18n>PayoutDetails}" showTitle="false">
+                                        <uxap:subSections>
+                                            <uxap:ObjectPageSubSection title="{i18n>PayoutDetails}" showTitle="false">
+                                                <uxap:blocks>
+                                                    <table:TreeTable id="idProcessTablePayout" visibleRowCount="17" visibleRowCountMode="Fixed" selectionMode="Single" selectionBehavior="RowOnly" rows="{path: 'oModelPayoutMonth>/data', parameters: {'arrayNames':['COST_CENTER']}}" rowSelectionChange="onpresscellclick">
+                                                        <table:extension>
+                                                            
+                                                                <OverflowToolbar>
+                                                                    <content>
+                                                                        <Title text="{i18n>PayoutDetails}" level="H2" />
+                                                                        <Title id="noitems" />
+                                                                        <ToolbarSpacer />
+                                                                        <!-- <m:Text text="Note: To view the details below, please select the reason and status above." id="notepayout" class="highlight"/> -->
+                                                                        <!-- <m:Button id="filter" icon="sap-icon://filter" text="Filter" tooltip="Payout ID and Begin and End Date" type="Accept" press="onfilter" /> -->
+                                                                        
+                                                                        <m:Button tooltip="{i18n>Back}" enabled="false" press="onBackPage" id="idBtnBackFetch" icon="sap-icon://navigation-left-arrow"/>
+                                                                        
+                                                                        <m:Label id="idButtonLabel" text="{oView>/currentRange}"/>
+                                                                <m:Button tooltip="{i18n>Next}" id="idBtnNextFetch" press="onNextPage" icon="sap-icon://navigation-right-arrow" enabled="false"/>
+                                                                <m:Button tooltip="Refresh" press="onRefresh" icon="sap-icon://refresh"/>
+                                                                <m:Button text="Edit" tooltip="Edit" press="onPressEdit" icon="sap-icon://edit" id="onpressedit" type="Emphasized"/>
+                                                                        <m:Button tooltip="{i18n>Collapseall}" press="onCollapseAll" icon="sap-icon://collapse-all"/>
+                                                                        <m:Button tooltip="{i18n>Expandall}" press="onExpandFirstLevel" icon="sap-icon://expand-all"/>
+                                                                    </content>
+                                                                </OverflowToolbar>
+                                                        </table:extension>
+                                                           <table:noData>
+                        <IllustratedMessage />
+                    </table:noData>
+                                                        <table:columns>
+                                                            <table:Column filterProperty="PAYOUT_ID" sortProperty="PAYOUT_ID" hAlign="End">
+                                                                <m:Label text="{i18n>PayoutID}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>PAYOUT_ID}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="Begin" filterProperty="COMPANY_CODE" sortProperty="COMPANY_CODE">
+                                                                <m:Label text="{i18n>CompanyCode}" wrapping="true" />
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>COMPANY_CODE}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="End" filterProperty="EXPENSE_VENTURE" sortProperty="EXPENSE_VENTURE">
+                                                                <m:Label text="{i18n>ExpenseVenture}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>EXPENSE_VENTURE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="End" filterProperty="EXPENSE_COST_CENTER" sortProperty="EXPENSE_COST_CENTER">
+                                                                <m:Label text="{i18n>ExpenseCostCenter}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>EXPENSE_COST_CENTER}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="10rem" hAlign="Begin" filterProperty="EXPENSE_COST_CENTER_NAME" sortProperty="EXPENSE_COST_CENTER_NAME">
+                                                                <m:Label text="{i18n>ExpenseCostCenterName}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>EXPENSE_COST_CENTER_NAME}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            
+                                                            <table:Column hAlign="End" filterProperty="REVENUE_VENTURE" sortProperty="REVENUE_VENTURE">
+                                                                <m:Label text="{i18n>RevenueVenture}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>REVENUE_VENTURE}"/>
+                                                                </table:template>
+                                                            </table:Column >
+                                                            <table:Column hAlign="End" filterProperty="REVENUE_COST_CENTER" sortProperty="REVENUE_COST_CENTER">
+                                                                <m:Label text="{i18n>RevenueCostCenter}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>REVENUE_COST_CENTER}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="10rem" hAlign="Begin" filterProperty="REVENUE_COST_CENTER_NAME" sortProperty="REVENUE_COST_CENTER_NAME">
+                                                                <m:Label text="{i18n>RevenueCostCenterName}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>REVENUE_COST_CENTER_NAME}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                
+                                                            <table:Column hAlign="Begin" filterProperty="STATUS" sortProperty="STATUS">
+                                                                <m:Label text="{i18n>Status}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>STATUS}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="Begin" filterProperty="PAYOUT_TYPE" sortProperty="PAYOUT_TYPE">
+                                                                <m:Label text="{i18n>PayoutType}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelPayoutMonth>PAYOUT_TYPE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="End" filterProperty="BEGIN_DATE" sortProperty="BEGIN_DATE">
+                                                                <m:Label text="{i18n>BeginDate}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelPayoutMonth>BEGIN_DATE_FORMAT}"/> -->
+                                            
+                                    <m:Text text="{path: 'oModelPayoutMonth>BEGIN_DATE', formatter: '.formatter.formatDateOverall'}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="End" filterProperty="END_DATE" sortProperty="END_DATE">
+<m:Label text="{i18n>EndDate}" />
+<table:template>
+<!-- <m:Text text="{oModelPayoutMonth>END_DATE_FORMAT}"/> -->
+                                    <m:Text text="{path: 'oModelPayoutMonth>END_DATE', formatter: '.formatter.formatDateOverall'}" />
+</table:template>
+</table:Column>
+                                                        </table:columns>
+                                                    </table:TreeTable>
+                                                </uxap:blocks>
+                                            </uxap:ObjectPageSubSection>
+                                        </uxap:subSections>
+                                    </uxap:ObjectPageSection>
+                                </uxap:sections>
+                            </uxap:ObjectPageLayout>
+                        </WizardStep>
+
+
+                      
+                        <WizardStep id="ProductTypeStepFinal" title="{i18n>FinalRecap}" activate="finalrecap">
+                            <uxap:ObjectPageLayout id="ObjectPageLayoutFinal" upperCaseAnchorBar="false" toggleHeaderOnTitleClick="false">
+                                <uxap:headerTitle>
+                                    <uxap:ObjectPageDynamicHeaderTitle >
+                                        <uxap:expandedContent>
+                                            <FlexBox wrap="Wrap" fitContainer="true">
+                                                <VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay">
+                                                    <Label text="{i18n>ProcessID} " class="labelGLText " />
+                                                    <Input id="idprocessidfinal" value="" editable="false" width="9rem" class="vBOXpadding" />
+                                               
+                                                </VBox>
+                    
+                                            </FlexBox>
+                                            
+                                        </uxap:expandedContent>
+                                    </uxap:ObjectPageDynamicHeaderTitle>
+                                </uxap:headerTitle>
+
+                                <uxap:headerContent >
+                                    <m:Table class="sapUxAPObjectPageSubSectionAlignContent provisiontableclass" width="auto" id="idfinalrecap" inset="false" items="{ path: 'oModelFinalRecap>/data' }" sticky="ColumnHeaders,HeaderToolbar">
+                                        <m:headerToolbar>
+
+                                        </m:headerToolbar>
+                                        <noData>
+                        <IllustratedMessage />
+                    </noData>
+                                        <m:columns>
+                                            <m:Column hAlign="Begin">
+                                                <m:Text text="{i18n>CompanyCode}"/>
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>ExpenseVenture}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>RevenueVenture}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>PayoutID}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>Period}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>PayoutBeginingBalance}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>AdjustedBalance}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="Total" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>Revenue}" />
+                                            </m:Column>
+                                            <m:Column hAlign="End">
+                                                <m:Text text="{i18n>PayoutCurrentBalance}" />
+                                            </m:Column>
+                                            <!-- <m:Column >
+                                                <m:Text text="{i18n>Createdby}" />
+                                            </m:Column>
+                                            <m:Column >
+                                                <m:Text text="{i18n>Createdat}" />
+                                            </m:Column> -->
+                                        </m:columns>
+                                        <m:items>
+                                            <m:ColumnListItem type="Active" press="onSelection">
+                                                <m:Text text="{oModelFinalRecap>COMPANY_CODE}" />
+                                                <m:Text text="{oModelFinalRecap>EXPENSE_VENTURE}" />
+                                                <m:Text text="{oModelFinalRecap>REVENUE_VENTURE}" />
+                                                <m:Text text="{oModelFinalRecap>PAYOUT_ID}" />
+                                                <!-- <m:Text text="{oModelFinalRecap>PERIOD}" /> -->
+                                                 <m:Text text="{path: 'oModelFinalRecap>PERIOD', formatter: '.formatter.formatMonthYear'}" />
+                                                <m:Text text="{path: 'oModelFinalRecap>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                <m:Text text="{path:'oModelFinalRecap>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                <m:Text text="{path:'oModelFinalRecap>PENALTY_TOTAL', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                <m:Text text="{path:'oModelFinalRecap>REVENUE', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                <m:Text text="{path:'oModelFinalRecap>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                <!-- <m:Text text="" id="user"/>
+                                                <m:Text text="" /> -->
+                                            </m:ColumnListItem>
+                                        </m:items>
+                                    </m:Table>
+                                </uxap:headerContent>
+                                <uxap:sections>
+                                    <uxap:ObjectPageSection titleUppercase="false" title="{i18n>FinalRecap}" class="onExpense">
+                                        <uxap:subSections>
+                                            <uxap:ObjectPageSubSection >
+                                                <uxap:blocks>
+                                                    <table:TreeTable id="finalrecap" visibleRowCount="15" selectionMode="None" rows="{path: 'oModelSelectTableData>/data', parameters: {'arrayNames':['TREE1', 'TREE2']}}" ariaLabelledBy="title">
+                                                        <table:extension>
+                                                            <m:OverflowToolbar >
+                                                                <m:ToolbarSpacer/>
+                                                                <m:Text text="Note: To view the details below, please select the line item above." id="notefinal" class="highlight"/>
+                                                                <m:Button tooltip="{i18n>Collapseall}" press="CollapseAll" icon="sap-icon://collapse-all"/>
+                                                                <m:Button tooltip="{i18n>Expandall}" press="ExpandAll" icon="sap-icon://expand-all"/>
+                                                                <m:Button press="ExportFinalrecap" icon="sap-icon://download-from-cloud" tooltip="Download to Excel" type="Accept" id="exportfinal" visible="{oModel>/oUserPermissions/PROCESSES_MONTHLY_PROCESS_DOWNLOAD_STATUS}"/>
+                                                            </m:OverflowToolbar>
+                                                        </table:extension>
+
+                                                        <table:columns>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="PROVISION_GROUP_ID" sortProperty="PROVISION_GROUP_ID">
+                                                                <m:Label text="{i18n>ProvisionGroupID}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PROVISION_GROUP_ID}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="PROVISION_GROUP_DESCRIPTION" sortProperty="PROVISION_GROUP_DESCRIPTION">
+                                                                <m:Label text="{i18n>ProvisionGroupDescription}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PROVISION_GROUP_DESCRIPTION}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="GROSS_PRE_PENALTY_TOTAL" sortProperty="GROSS_PRE_PENALTY_TOTAL">
+                                                                <m:Label text="{i18n>GrossPrePenaltyTotal}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>GROSS_PRE_PENALTY_TOTAL}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>GROSS_PRE_PENALTY_TOTAL', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="PENALTY_TOTAL" sortProperty="PENALTY_TOTAL">
+                                                                <m:Label text="Total" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>PENALTY_TOTAL}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>PENALTY_TOTAL', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <!-- <table:Column width="8rem" autoResizable="true" hAlign="Center">
+                                                                <m:Label text="{i18n>ExpenseBalance}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>GROSS_EXPENSE}"/>
+                                                                </table:template>
+                                                            </table:Column> -->
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="TOTAL_NET" sortProperty="TOTAL_NET">
+                                                                <m:Label text="{i18n>TotalNet}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>TOTAL_NET}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>TOTAL_NET', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="PARTNER_ID" sortProperty="PARTNER_ID">
+                                                                <m:Label text="{i18n>PartnerID}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PARTNER_ID}"/>
+                                                                </table:template>
+                                                            </table:Column >
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="PARTNER_DESCRIPTION" sortProperty="PARTNER_DESCRIPTION">
+                                                                <m:Label text="{i18n>PartnerName}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PARTNER_DESCRIPTION}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" hAlign="End" filterProperty="GROSS_PRE_PENALTY_SUB_TOTAL" sortProperty="GROSS_PRE_PENALTY_SUB_TOTAL">
+                                                                <m:Label text="{i18n>GrossPrePenalitySubTotal}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>GROSS_PRE_PENALTY_SUB_TOTAL}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>GROSS_PRE_PENALTY_SUB_TOTAL', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <!-- <table:Column width="8rem" autoResizable="true" hAlign="Center">
+                                                                <m:Label text="{i18n>PenaltySubTotal}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PENALTY_SUB_TOTAL}"/>
+                                                                </table:template>
+                                                            </table:Column> -->
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="PAYOUT_ID" sortProperty="PAYOUT_ID">
+                                                                <m:Label text="{i18n>PayoutID}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PAYOUT_ID}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="COMPANY_CODE" sortProperty="COMPANY_CODE">
+                                                                <m:Label text="{i18n>CompanyCode}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>COMPANY_CODE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="VENTURE" sortProperty="VENTURE">
+                                                                <m:Label text="{i18n>Venture}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>VENTURE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="COST_CENTER" sortProperty="COST_CENTER">
+                                                                <m:Label text="{i18n>CostCenter}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>COST_CENTER}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="PROVISION_TYPE" sortProperty="PROVISION_TYPE">
+                                                                <m:Label text="{i18n>ProvisionType}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PROVISION_TYPE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="WBS" sortProperty="WBS">
+                                                                <m:Label text="{i18n>WBS}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>WBS}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="Begin" filterProperty="WBS_DESCRIPTION" sortProperty="WBS_DESCRIPTION">
+                                                                <m:Label text="{i18n>WBSDescription}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>WBS_DESCRIPTION}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <!-- <table:Column width="160px">
+<m:Label text="GL Account"/>
+<table:template>
+<m:Text text="{oModelGetTableData>GL_ACCOUNT}"/>
+</table:template>
+</table:Column> -->
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="AMOUNT" sortProperty="AMOUNT">
+                                                                <m:Label text="{i18n>Amount}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>AMOUNT}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>AMOUNT', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="EQUITY_GROUP_ID" sortProperty="EQUITY_GROUP_ID">
+                                                                <m:Label text="{i18n>EquityGroupID}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>EQUITY_GROUP_ID}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="EQSHARE" sortProperty="EQSHARE">
+                                                                <m:Label text="{i18n>EQShare}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>EQSHARE}"/> -->
+                                                                    <m:Text text="{ path: 'oModelSelectTableData>EQSHARE', formatter: '.formatter.formatInterestPercentage' }"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="INTEREST_TYPE" sortProperty="INTEREST_TYPE">
+                                                                <m:Label text="{i18n>InterestType}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>INTEREST_TYPE}"/>
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="VALUE" sortProperty="VALUE">
+                                                                <m:Label text="{i18n>OwnerShare}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>VALUE}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>VALUE', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="PENALTY_PERCENTAGE" sortProperty="PENALTY_PERCENTAGE">
+                                                                <m:Label text="{i18n>PenaltyPercentage}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>PENALTY_PERCENTAGE}"/>
+                                                                    <!-- <m:Text text="{ path: 'oModelSelectTableData>PENALTY_PERCENTAGE', formatter: '.formatter.formatInterestPercentage' }"/> -->
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="Calculation" sortProperty="Calculation">
+                                                                <m:Label text="Owner Total" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>Calculation}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>Calculation', formatter: '.formatter.formatCurrencyProcess'}" />
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                            <!-- <table:Column width="8rem" hAlign="Right">
+                                                                <m:Label text="{i18n>OwnerPostPenalty}" />
+                                                                <table:template>
+                                                                    <m:Text text="{oModelSelectTableData>GROSS_POST_PENALTY}"/>
+                                                                </table:template>
+                                                            </table:Column> -->
+                                                            <table:Column width="8rem" autoResizable="true" hAlign="End" filterProperty="DOCUMENT_POSTING_DATE" sortProperty="DOCUMENT_POSTING_DATE">
+                                                                <m:Label text="{i18n>PostingDateintheDocument}" wrapping="true"/>
+                                                                <table:template>
+                                                                    <!-- <m:Text text="{oModelSelectTableData>DOCUMENT_POSTING_DATE_FORMAT}"/> -->
+                                                                    <m:Text text="{path: 'oModelSelectTableData>DOCUMENT_POSTING_DATE', formatter: '.formatter.formatDate'}" />
+                                                                </table:template>
+                                                            </table:Column>
+
+                                                        </table:columns>
+                                                    </table:TreeTable>
+                                                </uxap:blocks>
+                                            </uxap:ObjectPageSubSection>
+                                        </uxap:subSections>
+                                    </uxap:ObjectPageSection>
+                                </uxap:sections>
+                            </uxap:ObjectPageLayout>
+                        </WizardStep>
+
+                    </Wizard>
+                </m:content>
+                <footer>
+                    <OverflowToolbar>
+                        <ToolbarSpacer/>
+                        <!-- <Button text="Previous" visible="{/backButtonVisible}" press="onDialogBackButton" /> -->
+                        <!-- <Button text="{i18n>NextStep}" type="Emphasized" visible="false" press="onDialogNextButton" id="next"/> -->
+                        <Button text="{i18n>Finish}" type="Emphasized" visible="false" press="handleWizardSubmit" id="finish"/>
+                        <!-- <Button text="{i18n>Inquiry}" type="Accept" visible="false" press="onPressInquiry" id="inquiry"/> -->
+                        <Button text="{i18n>Cancel}" type="Transparent" visible="false" press="handleWizardCancel" id="cancelfinal"/>
+                    </OverflowToolbar>
+                </footer>
+
+            </Page>
+        </pages>
+    </NavContainer>
+    
+</mvc:View>

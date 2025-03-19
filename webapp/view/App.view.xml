@@ -1,0 +1,43 @@
+<mvc:View class="sapUiSizeCompact" controllerName="payoutdev.controller.App" xmlns:f="sap.f" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt">
+    <tnt:ToolPage id="toolPage">
+<tnt:header>
+<tnt:ToolHeader>
+				<Button
+					id="sideNavigationToggleButton"
+					icon="sap-icon://menu2"
+					type="Transparent"
+					press=".onSideNavButtonPress">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="NeverOverflow" />
+					</layoutData>
+				</Button>
+				<Image height="1.5rem"
+					class="sapUiSmallMarginBegin"
+					src="payoutdev/images/SierraDigital-Logo1.png" />
+				<Title level="H1" text="Payout Management Edition" wrapping="false" id="productName">
+					<layoutData>
+						<OverflowToolbarLayoutData priority="Disappear"/>
+					</layoutData>
+				</Title><ToolbarSpacer />
+				<Text id="digitalClockmain" class="clock-label"/>
+				
+				<Title id="username" />
+                </tnt:ToolHeader>
+</tnt:header>
+<tnt:sideContent>
+<tnt:SideNavigation id="idSideNavigation" expanded="true" selectedKey="{oModel>/selectedKey}" itemSelect="onItemSelect">
+<tnt:NavigationList items="{path: 'oModel>/navigation', templateShareable:false}">
+<tnt:NavigationListItem text="{oModel>title}" icon="{oModel>icon}" enabled="{oModel>enabled}" expanded="{oModel>expanded}"
+items="{oModel>items}" key="{oModel>key}" visible="{oModel>visible}">
+<tnt:NavigationListItem text="{oModel>title}" key="{oModel>key}" icon="{oModel>icon}" visible="{oModel>visible}" enabled="{oModel>enabled}"></tnt:NavigationListItem>
+</tnt:NavigationListItem>
+</tnt:NavigationList>
+</tnt:SideNavigation>
+</tnt:sideContent>
+<tnt:mainContents>
+<NavContainer id="pageContainer">
+<f:FlexibleColumnLayout id="flexiID" layout="{layoutMod>/layout}"></f:FlexibleColumnLayout>
+</NavContainer>
+</tnt:mainContents>
+</tnt:ToolPage>
+</mvc:View>

@@ -1,0 +1,278 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:table="sap.ui.table"
+>
+    <Dialog
+        id="payout_baladj"
+        title="{i18n>BalanceAdjustment}"
+        draggable="true"
+    >
+        <endButton>
+            <Button
+                text="{i18n>Close}"
+                press=".onCancelBalAdj"
+            />
+        </endButton>
+        <VBox class="sapUiSmallMargin">
+            <Table id="single">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <HBox>
+                                <Label
+                                    text="{i18n>PayoutID}:"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                                <Text
+                                    id="idtxtpay2"
+                                    text="{oModel>/PayoutProvison}"
+                                />
+                            </HBox>
+                            <ToolbarSpacer />
+                            <!-- <Switch id="Balanceswitch" state="false" customTextOn="Bulk" customTextOff="Single" change="onPressBalanceSwitch" tooltip="Balance Adjustment" >
+        <layoutData>
+          <FlexItemData growFactor="1" />
+        </layoutData>
+      </Switch> -->
+
+                            <Label text="{i18n>TotalAmount} ($):" />
+                            <Button
+                                width="10%"
+                                text="{oModel>/LoadBaladj1}"
+                                type="Reject"
+                                id="getoldvalue"
+                            />
+                            <Button
+                                id="ARPAtoolAddLineItem"
+                                icon="sap-icon://save"
+                                tooltip="{i18n>Add}"
+                                type="Accept"
+                                press="onAddLineItem"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_CREATE_STATUS}"
+                            />
+                            <Button
+                                id="editbalance"
+                                icon="sap-icon://edit"
+                                tooltip="{i18n>Edit}"
+                                type="Accept"
+                                press="onPressEditBalance"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_EDIT_STATUS}"
+                            />
+                            <Button
+                                id="ARPAtoolDeleteLineItem"
+                                icon="sap-icon://delete"
+                                tooltip="{i18n>Delete}"
+                                type="Reject"
+                                press="onDeleteLineItemBalAdj"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_DELETE_STATUS}"
+                            />
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column>
+                        <Text text="" />
+                    </Column>
+                    <Column>
+                        <Text text="" />
+                    </Column>
+                    <Column>
+                        <Text text="" />
+                    </Column>
+                    <Column>
+                        <Text text="" />
+                    </Column>
+                    <Column>
+                        <Text text="" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Input
+                                id="provision"
+                                placeholder="{i18n>EnterProvisionGroup}"
+                                value=""
+                            />
+                            <Input
+                                id="reasoncode"
+                                placeholder="{i18n>EnterAdjustmentReasonCode}"
+                                value=""
+                            />
+                            <DatePicker
+                                displayFormat="MM/dd/yyyy"
+                                id="iddatepic"
+                                valueFormat="MM/dd/yyyy"
+                                placeholder="{i18n>Date}"
+                                change="handleChange"
+                                minDate="{path:'oModel>/payoutviewsummary/bdate', formatter: '.formatter.getFormatDate'}"
+                                valueState="Warning"
+                                valueStateText="Adjustment dates must be within the payout period"
+                            />
+                            <Input
+                                id="inid1"
+                                placeholder="{i18n>EnterDescription}"
+                                value=""
+                            />
+                            <Input
+                                id="inid2"
+                                placeholder="{i18n>EnterAmount}"
+                                value=""
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <table:Table
+                rows="{oModelBal>/}"
+                alternateRowColors="true"
+                selectionMode="Single"
+                selectionBehavior="RowOnly"
+                rowSelectionChange="onSelectBalace"
+                id="balancetable"
+            >
+                <table:extension>
+                    <OverflowToolbar>
+                        <content>
+                            <Label text="Balance Adjustment Details" />
+                        </content>
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="PROVISION_GROUP"
+                        filterProperty="PROVISION_GROUP"
+                    >
+                        <Text text="{i18n>ProvisionGroup}" />
+                        <table:template>
+                            <Text text="{oModelBal>PROVISION_GROUP}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="ADJUSTMENT_REASON_CODE"
+                        filterProperty="ADJUSTMENT_REASON_CODE"
+                    >
+                        <Text text="{i18n>AdjustmentReasonCode}" />
+                        <table:template>
+                            <Text text="{oModelBal>ADJUSTMENT_REASON_CODE}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="ADJUSTMENT_DATE_FORMAT"
+                        filterProperty="ADJUSTMENT_DATE_FORMAT"
+                    >
+                        <Text text="{i18n>AdjustmentDate}" />
+                        <table:template>
+                            <Text text="{oModelBal>ADJUSTMENT_DATE_FORMAT}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="DESCRIPTION"
+                        filterProperty="DESCRIPTION"
+                    >
+                        <Text text="{i18n>Description}" />
+                        <table:template>
+                            <Text text="{oModelBal>DESCRIPTION}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="ADJUSTMENT_AMOUNT"
+                        filterProperty="ADJUSTMENT_AMOUNT"
+                    >
+                        <Text text="{i18n>AdjustmentAmount}" />
+                        <table:template>
+                            <Text
+                                text="{path: 'oModelBal>ADJUSTMENT_AMOUNT', formatter: '.formatter.formatCurrency'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+
+            <table:Table
+                id="bulk"
+                rows="{oModel>/BalanceAdjustmentData}"
+            >
+                <table:extension>
+                    <OverflowToolbar>
+                        <content>
+                            <ToolbarSpacer />
+                            <Button
+                                icon="sap-icon://save"
+                                tooltip="{i18n>Add}"
+                                type="Accept"
+                                press="addBalAdjBulkUpload"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_CREATE_STATUS}"
+                            />
+                            <Button
+                                id="balanceimport"
+                                text="Template"
+                                icon="sap-icon://upload-to-cloud"
+                                tooltip="{i18n>Import}"
+                                type="Accept"
+                                press="onPressBalanceTemplate"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_DOWNLOAD_STATUS}"
+                            />
+                            <u:FileUploader
+                                id="fileUploaderFS"
+                                sameFilenameAllowed="true"
+                                iconOnly="false"
+                                buttonOnly="true"
+                                buttonText="Upload"
+                                fileType="XLSX,xlsx"
+                                style="Emphasized"
+                                change="onUploadFileBalance"
+                                visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_UPLOAD_STATUS}"
+                            />
+                        </content>
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column hAlign="End" sortProperty="Provision Group" filterProperty="Provision Group">
+                        <Text text="{i18n>ProvisionGroup}" />
+                        <table:template>
+                            <Text text="{oModel>Provision Group}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="End" sortProperty="Adjustment Reason Code" filterProperty="Adjustment Reason Code">
+                        <Text text="{i18n>AdjustmentReasonCode}" />
+                        <table:template>
+                            <Text text="{oModel>Adjustment Reason Code}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="End" sortProperty="Adjustment Date Format" filterProperty="Adjustment Date Format">
+                        <Text text="{i18n>AdjustmentDate}" />
+                        <table:template>
+                            <Text
+                                text="{path: 'oModel>Adjustment Date Format', formatter: '.formatter.formatDateimport'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="Begin" sortProperty="Description" filterProperty="Description">
+                        <Text text="{i18n>Description}" />
+                        <table:template>
+                            <Text text="{oModel>Description}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="End" sortProperty="Adjustment Amount" filterProperty="Adjustment Amount">
+                        <Text text="{i18n>AdjustmentAmount}" />
+                        <table:template>
+                            <Text
+                                text="{path: 'oModel>Adjustment Amount', formatter: '.formatter.formatCurrency'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </VBox>
+    </Dialog>
+</core:FragmentDefinition>

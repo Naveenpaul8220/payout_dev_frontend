@@ -1,0 +1,212 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+>
+    <Dialog
+        id="non-operated_import"
+        title="{i18n>NonOperatedPayoutDetails} - {i18n>Import}"
+        draggable="true"
+        resizable="true"
+        contentWidth="100%"
+    >
+        <beginButton>
+            <Button
+                id="ARPAtoolRevision1"
+                text="{i18n>Upload}"
+                type="Accept"
+                icon="sap-icon://upload-to-cloud"
+                press="Upload1"
+            />
+        </beginButton>
+ 
+        <endButton>
+            <Button
+                id="idClosebtt"
+                text="{i18n>Close}"
+                press=".onCloseErrorLogPopover"
+                type="Reject"
+            />
+        </endButton>
+ 
+        <Table
+            id="idProductsTable1"
+            inset="false"
+            items="{localModel>/NonOperatedImport}"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <Label text="Operator" />
+                        <ComboBox
+                            id="operator"
+                            items="{path: 'oModeloperators>/data'}"
+                            showSecondaryValues="true"
+                            change="onChangeoperator"
+                        >
+                            <core:ListItem
+                                text="{oModeloperators>Partn}"
+                                key="{oModeloperators>Partn}"
+                                additionalText="{oModeloperators>Name}"
+                            />
+                        </ComboBox>
+                        <ToolbarSpacer />
+                        <Button
+                            text="Download Templete"
+                            icon="sap-icon://excel-attachment"
+                            tooltip="Download Templete for Non-Operated Payout Add"
+                            type="Accept"
+                            press="onPressTemplete"
+                        />
+                        <u:FileUploader
+                            id="fileUploaderFS"
+                            sameFilenameAllowed="true"
+                            iconOnly="false"
+                            buttonOnly="true"
+                            fileType="XLSX,xlsx"
+                            icon="sap-icon://upload"
+                            iconFirst="true"
+                            style="Transparent"
+                            change="onUploadFile"
+                           
+                        />
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>PayoutID}"
+                        id="Payoutid"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>CompanyCode}"
+                        id="company"
+                    />
+                </Column>
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>CostCenter}"
+                        id="costcenter"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>Description}"
+                        id="description"
+                    />
+                </Column>
+ 
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>APINumber}"
+                        id="apinum"
+                    />
+                </Column>
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>OperatorCode}"
+                        id="ocode"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>OperatorName}"
+                        id="oname"
+                    />
+                </Column>
+ 
+                <Column hAlign="End">
+                    <Text
+                        text="Statement Date"
+                        id="statmentdate"
+                    />
+                </Column>
+ 
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>BeginDate}"
+                        id="sdate"
+                    />
+                </Column>
+                <Column hAlign="End">
+                    <Text
+                        text="{i18n>EndDate}"
+                        id="edate"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>Status}"
+                        id="status"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>PayoutBasis}"
+                        id="payoutbasis"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>Type}"
+                        id="type"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>Reason}"
+                        id="reason"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="Internal Comments"
+                        id="internalcomments"
+                    />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text
+                        text="{i18n>Comments}"
+                        id="comment"
+                    />
+                </Column>
+                <!--newly added-->
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <Text text="{localModel>Payout_ID}" />
+                        <Text text="{localModel>Company}" />
+                        <Text text="{localModel>Cost_Center}" />
+                        <Text text="{localModel>Description}" />
+                        <Text text="{localModel>API_Number}" />
+                        <Text text="{localModel>Operator_Code}" />
+                        <Text text="{localModel>Operator_Name}" />
+                        <!-- <Text text="{localModel>STATEMENT_DATE}"/> -->
+                        <Text
+                            text="{path: 'localModel>Statement_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                        <!-- <Text text="{localModel>START_DATE}"/> -->
+                        <Text
+                            text="{path: 'localModel>Start_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                        <!-- <Text text="{localModel>END_DATE}"/> -->
+                        <Text
+                            text="{path: 'localModel>End_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                        <Text text="{localModel>Status}" />
+                        <Text text="{localModel>Payout_Basis}" />
+                        <Text text="{localModel>Type}" />
+                        <Text text="{localModel>Reason}" />
+                        <Text text="{localModel>Internal_Comments}" />
+                        <Text text="{localModel>Comments}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Dialog>
+</core:FragmentDefinition>

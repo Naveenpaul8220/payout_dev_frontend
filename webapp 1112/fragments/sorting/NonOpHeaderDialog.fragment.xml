@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleSortDialogConfirm">
+		<sortItems>
+			<ViewSettingsItem text="Payout ID" key="PAYOUT_ID" selected="true" />
+			<ViewSettingsItem text="Operator Code" key="OPERATOR_CODE" />
+			<ViewSettingsItem text="Statement Date" key="STATEMENT_DATE_FORMAT" />
+			<ViewSettingsItem text="API Number" key="API_NUMBER" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

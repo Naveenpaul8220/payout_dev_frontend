@@ -1,0 +1,205 @@
+<mvc:View controllerName="payoutdev.controller.report" xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar" height="100%">
+    <f:DynamicPage>
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<m:Title text="{i18n>Report}" level="H3"/>
+				</f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar search="onSearch" useToolbar="true" showGoOnFB="true">
+                        <fb:filterItems>
+                            <fb:FilterItem name="Payout ID" label="{i18n>PayoutID}" mandatory="true">
+                                <fb:control>
+                                    <m:ComboBox id="payoutid" items="{path: 'oModelGetPayoutID>/data'}" showSecondaryValues="true" change="onChangePayoutID">
+                                        <core:ListItem text="{oModelGetPayoutID>PAYOUT_ID}" key="{oModelGetPayoutID>PAYOUT_ID}" additionalText="{oModelGetPayoutID>PROVISION_TYPE}"/>
+                                    </m:ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="Posting Month" label="{i18n>PostingMonth}">
+                                <fb:control>
+                                    <m:DatePicker id="postingmonth" placeholder="{i18n>PostingMonth}" displayFormat="MM/yyyy" valueFormat="yyyy/MM"/>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <TreeTable id="reporttable" visibleRowCountMode="Auto" selectionMode="None" rows="{path: 'oModelGetTableData>/data', parameters: {'arrayNames':['TREE1', 'TREE2']}}">
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:ToolbarSpacer/>
+                        <m:Button text="{i18n>ExportToExcel}" tooltip="{i18n>ExportToExcel}" press="onExport" icon="sap-icon://download-from-cloud" type="Accept"/>
+                        <m:Button text="{i18n>Collapse}" tooltip="{i18n>Collapse}" press="onCollapseAll" icon="sap-icon://collapse-all"/>
+                        <m:Button text="{i18n>Expand}" tooltip="{i18n>Expand}" press="onExpandFirstLevel" icon="sap-icon://expand-all"/>
+                        <!-- <m:Label text="Total Expense:"/>
+<m:Button width="10%" text="{oModelTotalGross>/TotalGross}" type="Reject"></m:Button> -->
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+                    <Column width="5rem">
+                        <m:Label text="{i18n>ProvisionGroupID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PROVISION_GROUP_ID}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem">
+                        <m:Label text="{i18n>ProvisionGroupDescription}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PROVISION_GROUP_DESCRIPTION}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>PenaltyTotal}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PENALTY_TOTAL}"/>
+                        </template>
+                    </Column>
+                    <Column width="7rem" hAlign="Right">
+                        <m:Label text="{i18n>GrossPrePenaltyTotal}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>GROSS_PRE_PENALTY_TOTAL}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>ExpenseBalance}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>GROSS_EXPENSE}"/>
+                        </template>
+                    </Column>
+                    <Column width="5rem">
+                        <m:Label text="{i18n>PartnerID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PARTNER_ID}"/>
+                        </template>
+                    </Column >
+                    <Column width="20rem">
+                        <m:Label text="{i18n>PartnerName}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PARTNER_DESCRIPTION}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>GrossPrePenalitySubTotal}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>GROSS_PRE_PENALTY_SUB_TOTAL}"/>
+                        </template>
+                    </Column>
+                    <Column width="6rem" hAlign="Right">
+                        <m:Label text="{i18n>PenaltySubTotal}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PENALTY_SUB_TOTAL}"/>
+                        </template>
+                    </Column>
+                    <!--<Column width="160px">
+<m:Label text="{i18n>DocumentNumber}" />
+<template>
+<m:Text text="{oModelGetTableData>DOCUMENT_NUM}"/>
+</template>
+</Column> -->
+                    <Column width="8rem" hAlign="Center" sortProperty="DOCUMENT_POSTING_DATE_FORMAT" filterProperty="DOCUMENT_POSTING_DATE_FORMAT">
+                        <m:Label text="{i18n>PostingDateintheDocument}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>DOCUMENT_POSTING_DATE_FORMAT}"/>
+                        </template>
+                    </Column>
+                    <Column width="10rem">
+                        <m:Label text="{i18n>CostCenter}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>COST_CENTER}"/>
+                        </template>
+                    </Column>
+
+                    <!-- <Column width="160px">
+<m:Label text="GL"/>
+<template>
+<m:Text text="{oModelGetTableData>GL_ACCOUNT}"/>
+</template>
+</Column> -->
+
+                    <Column width="6rem">
+                        <m:Label text="{i18n>InterestType}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>INTEREST_TYPE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="11rem">
+                        <m:Label text="{i18n>WBS}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>WBS}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="11rem">
+                        <m:Label text="{i18n>WBSDescription}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>WBS_DESCRITPTION}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Center">
+                        <m:Label text="{i18n>ProductionMonth}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PRODUCTION_MONTH_FORMAT}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>GrossPrePenalty}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>AMOUNT}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem">
+                        <m:Label text="{i18n>EquityShare}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>EQSHARE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="5rem" hAlign="Right">
+                        <m:Label text="{i18n>OwnerShare}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>VALUE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="{i18n>PenaltyPercentage}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PENALTY_PERCENTAGE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="5rem" hAlign="Right">
+                        <m:Label text="{i18n>Penalty}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>Calculation}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="7rem" hAlign="Right">
+                        <m:Label text="{i18n>OwnerPostPenalty}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>GROSS_POST_PENALTY}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </TreeTable>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

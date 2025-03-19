@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<SelectDialog contentWidth="30%" draggable="true" resizable="true"
+title="Locations"
+items="{path: 'oModelCountryadd>/'}"
+liveChange="_handleValueHelpSearchState"
+search="_handleValueHelpSearchcountry"
+confirm="onchangestateadd"
+cancel="_handleValueHelpClose">
+<StandardListItem
+title="{oModelCountryadd>PrimaryGeogrlLocation_Text}"
+info="{oModelCountryadd>PrimaryGeogrlLocation}"
+                icon="sap-icon://building"
+                iconDensityAware="false"
+                iconInset="false" />
+</SelectDialog>
+</core:FragmentDefinition>

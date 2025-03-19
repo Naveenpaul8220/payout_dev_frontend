@@ -1,0 +1,287 @@
+<mvc:View
+    controllerName="payoutdev.controller.monthly_process"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:vm="sap.ui.comp.variants"
+    xmlns:forms="sap.ui.layout.form"
+    xmlns:calender="sap.m.DatePicker"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        headerExpanded="{/headerExpanded}"
+        preserveHeaderStateOnScroll="true"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <vm:VariantManagement standardItemText="Monthly Process" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <f:content>
+                    <FlexBox>
+                        <VBox
+                            class="sapUiLargeMarginEnd sapUiSmallMarginBottom payoutchange tabledisplay"
+                        >
+                            <Label
+                                text="Process ID: "
+                                class="labelGLText "
+                            />
+                            <Input
+                                id="idprocessID"
+                                value="{ path: 'oModelProcessMax>/MaxID' }"
+                                editable="false"
+                                width="150px"
+                                class="vBOXpadding"
+                            />
+                            <ToolbarSpacer />
+                        </VBox>
+                        <VBox
+                            class="sapUiLargeMarginEnd sapUiSmallMarginBottom tabledisplay"
+                        >
+                            <Label
+                                text="Accounting Month: "
+                                class="labelGLText vBOXpadding"
+                            />
+                            <ToolbarSpacer />
+                            <DatePicker
+                                id="idAccounting"
+                                displayFormat="MM/yyyy"
+                                valueFormat="MM-yyyy"
+                                width="150px"
+                                placeholder="Accounting Month"
+                                change="onChangeAccountingMonth"
+                                class="vBOXpadding"
+                                showCurrentDateButton="true"
+                            />
+                        </VBox>
+                    </FlexBox>
+                    <fb:FilterBar
+                        id="filterbar"
+                        reset="onCancel"
+                        search=".onSearch"
+                        useToolbar="true"
+                        showGoOnFB="true"
+                    >
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="CC"
+                                label="Company Code"
+                            >
+                                <fb:control>
+                                    <SearchField
+                                        id="searchFieldCompanyName"
+                                        change="onCompanyCodeSelectFilter"
+                                        enableSuggestions="true"
+                                        suggest=".onSuggestCompanyName"
+                                        placeholder=""
+                                        suggestionItems="{
+				path: 'oModelPayoutFilterAll>/COMPANY_CODE',
+				sorter: { path: 'COMPANY_CODE' }
+			}"
+                                    >
+                                        <SuggestionItem
+                                            text="{oModelPayoutFilterAll>COMPANY_CODE}"
+                                        />
+                                    </SearchField>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem
+                                name="F"
+                                label="Venture"
+                            >
+                                <fb:control>
+                                    <SearchField
+                                        id="searchField"
+                                        change="onVentureSelectFilter"
+                                        enableSuggestions="true"
+                                        search=".onSearchVenture"
+                                        suggest=".onSuggestVenture"
+                                        placeholder=""
+                                        suggestionItems="{
+				path: 'oModelPayoutVentureFilter>/data',
+				sorter: { path: 'VENTURE' }
+			}"
+                                    >
+                                        <SuggestionItem
+                                            text="{oModelPayoutVentureFilter>VENTURE}"
+                                        />
+                                    </SearchField>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <!-- <fb:FilterItem
+                                name="C"
+                                label="Status"
+                            >
+                                <fb:control>
+                                    <Select
+                                        id="selectstatussel"
+                                        forceSelection="false"
+                                        items="{ path: 'oModelPayoutFilterAll>/STATUS' }"
+                                    >
+                                        <core:Item
+                                            text="-select-"
+                                            key=""
+                                        />
+                                        <core:Item
+                                            text="{oModelPayoutFilterAll>STATUS}"
+                                            key="{oModelPayoutFilterAll>STATUS}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem
+                                name="E"
+                                label="Payout Type"
+                            >
+                                <fb:control>
+                                    <Select
+                                        id="payouttypesel"
+                                        forceSelection="false"
+                                        items="{ path: 'oModelPayoutFilterAll>/PAYOUT_TYPE' }"
+                                    >
+                                        <core:Item
+                                            text="-select-"
+                                            key=""
+                                        />
+                                        <core:Item
+                                            text="{oModelPayoutFilterAll>PAYOUT_TYPE}"
+                                            key="{oModelPayoutFilterAll>PAYOUT_TYPE}"
+                                        />
+                                    </Select>
+                                </fb:control>
+                            </fb:FilterItem> -->
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <ScrollContainer
+                height='55rem'
+                vertical='true'
+            >
+                <Table
+                    id="idProcessTablePayout"
+                    inset="false"
+                    mode="MultiSelect"
+                    sticky="ColumnHeaders,HeaderToolbar"
+                    items="{path: 'oModelPayoutMonth>/data'}"
+                >
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <Title
+                                    text="Payout Details"
+                                    level="H2"
+                                />
+                                <ToolbarSpacer />
+                                <Button
+                                    id="cancelfilter"
+                                    icon="sap-icon://clear-filter"
+                                    tooltip="Clear Filter"
+                                    type="Accept"
+                                    press="onResetfilter"
+                                />
+                                <Button
+                                    id="viewmonthly"
+                                    icon="sap-icon://table-view"
+                                    tooltip="View MonthlyDisplay"
+                                    type="Accept"
+                                    press="onViewmonthlyDisplay"
+                                />
+                                <Button
+                                    id="savemonthlyprocess"
+                                    icon="sap-icon://save"
+                                    tooltip="Save"
+                                    type="Accept"
+                                    press="onpresssavemonthly"
+                                />
+                            </content>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Payout ID" />
+                        </Column>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Company Code" />
+                        </Column>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Venture" />
+                        </Column>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Status" />
+                        </Column>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Payout Type" />
+                        </Column>
+                        <!-- <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                        >
+                            <Text text="Reporting Frequency" />
+                        </Column> -->
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            hAlign="Center"
+                        >
+                            <Text text="Begin Date" />
+                        </Column>
+                        <Column
+                            minScreenWidth="Tablet"
+                            demandPopin="true"
+                            hAlign="Center"
+                        >
+                            <Text text="End Date" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem
+                            selected="{oModelPayoutMonth>checked}"
+                            visible="{oModelPayoutMonth>CHECKED}"
+                        >
+                            <cells>
+                                <Text text="{oModelPayoutMonth>PAYOUT_ID}" />
+                                <Text text="{oModelPayoutMonth>COMPANY_CODE}" />
+                                <Text text="{oModelPayoutMonth>VENTURE}" />
+                                <Text text="{oModelPayoutMonth>STATUS}" />
+                                <Text text="{oModelPayoutMonth>PAYOUT_TYPE}" />
+                                <!-- <Text text="{oModelPayoutMonth>REPORTING_FREQUENCY}"/> -->
+                                <Text text="{oModelPayoutMonth>BEGIN_DATE_FORMAT}"/>
+                                <Text text="{oModelPayoutMonth>END_DATE_FORMAT}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </ScrollContainer>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

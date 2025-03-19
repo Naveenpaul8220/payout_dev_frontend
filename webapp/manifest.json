@@ -1,0 +1,532 @@
+{
+  "_version": "1.49.0",
+  "sap.app": {
+    "id": "payoutdev",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.9.4",
+      "toolsId": "db20606b-40b0-47b7-a40f-3e7e661d6cc9"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "payoutdev-inbound": {
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          },
+          "semanticObject": "Sierra_Payout",
+          "action": "Display",
+          "title": "{{flpTitle}}",
+          "subTitle": "{{flpSubtitle}}",
+          "icon": "sap-icon://money-bills"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.119.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "payoutdev.i18n.i18n"
+        }
+      },
+      "oGlobalWFModel": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "oGlobalModelColAdj": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        },
+        {
+          "uri": "thirdparty/thirdparty.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "payoutdev.view",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "flexiID",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Routepayout",
+          "pattern": "Payout",
+          "target": ["Targetpayout"]
+        },
+
+        {
+          "name": "RouteWBSProvisionPage",
+          "pattern": "wbs_provision_page/payoutid/{payoutid}/{recal}",
+          "target": "TargetWBSProvisionPage"
+        },
+        {
+          "name": "RouteBalance_adj",
+          "pattern": "balance_adj",
+          "target": ["TargetBalance_adj"]
+        },
+        {
+          "name": "Routenon-operated",
+          "pattern": "non-operated",
+          "target": ["Targetnon-operated"]
+        },
+        {
+          "name": "RouteBusinessPartner",
+          "pattern": "Business_partner",
+          "target": ["Targetbusiness_partner"]
+        },
+        {
+          "name": "RouteMonthlyProcess",
+          "pattern": "monthly_process",
+          "target": ["TargetMonthlyProcess"]
+        },
+        {
+          "name": "RouteMonthlyProcessSelection",
+          "pattern": "monthly_process_selection/{layout}",
+          "target": ["TargetMonthlyProcessSelection"]
+        },
+        {
+          "name": "RouteMonthlyProcessJob",
+          "pattern": "monthly_process_job/{layout}",
+          "target": ["TargetMonthlyProcessJob", "approvalhistorydetail"]
+        },
+        {
+          "name": "RouteMonthlyProcessDisplay",
+          "pattern": "monthly_process_display/{layout}",
+          "target": ["TargetMonthlyProcessDisplay", "historydetail"]
+        },
+        {
+          "name": "RouteRecalculationProcess",
+          "pattern": "recalculation_process",
+          "target": ["TargetRecalculationProcess"]
+        },
+        {
+          "name": "RouteExpenseTransactions",
+          "pattern": "expense_transactions",
+          "target": ["TargetExpenseTransactions"]
+        },
+        {
+          "name": "Routerecalculation_reasons",
+          "pattern": "recalculation_reasons",
+          "target": ["Targetrecalculation_reasons"]
+        },
+        {
+          "name": "RouteReplication",
+          "pattern": "replication",
+          "target": ["TargetReplication"]
+        },
+        {
+          "name": "RouteDynamicJobScheduler",
+          "pattern": "dynamic_job_scheduler",
+          "target": ["TargetDynamicJobScheduler"]
+        },
+        {
+          "name": "RouteViewReplication",
+          "pattern": "view_replication",
+          "target": ["TargetViewReplication"]
+        },
+        {
+          "name": "RoutePersistenceView",
+          "pattern": "view_persistence",
+          "target": ["TargetPersistenceView"]
+        },
+        {
+          "name": "RouteAdminPayoutStatus",
+          "pattern": "admin_payout_status",
+          "target": ["TargetAdminPayoutStatus"]
+        },
+        {
+          "name": "RouteAdminPayoutType",
+          "pattern": "admin_payout_type",
+          "target": ["TargetAdminPayoutType"]
+        },
+        {
+          "name": "RouteAlert",
+          "pattern": "admin_alert",
+          "target": ["TargetAlert"]
+        },
+        {
+          "name": "RouteReport",
+          "pattern": "report",
+          "target": ["TargetReport"]
+        },
+        {
+          "name": "RoutePayoutReport",
+          "pattern": "payout_report",
+          "target": ["TargetPayoutReport"]
+        },
+        {
+          "name": "RouteSecurityRoleSelection",
+          "pattern": "security_role",
+          "target": ["TargetSecurityRoleSelection"]
+        },
+        {
+          "name": "RouteErrorHandlingSelection",
+          "pattern": "error_handling",
+          "target": ["TargetErrorHandlingSelection"]
+        },
+        {
+          "name": "RouteAudit_logs",
+          "pattern": "audit_logs",
+          "target": ["Targetaudit_logs"]
+        },
+        {
+          "name": "Routeworkflow_builder",
+          "pattern": "workflow_builder",
+          "target": ["Targetworkflow_builder"]
+        },
+
+        {
+          "name": "Routeworkflow_node",
+          "pattern": "workflow_node",
+          "target": ["Targetworkflow_node"]
+        },
+
+        {
+          "name": "Routeworkflow_stageconfigure",
+          "pattern": "workflow_stageconfigure",
+          "target": ["Targetworkflow_stage"]
+        },
+
+        {
+          "name": "Routeworkflow_addapprovers",
+          "pattern": "workflow_addapprovers",
+          "target": ["Targetworkflow_addapprovers"]
+        },
+
+        {
+          "name": "Routeworkflow_mailconfig",
+          "pattern": "workflow_mailconfig",
+          "target": ["Targetworkflow_mailconfig"]
+        },
+
+        {
+          "pattern": "list/{layout}/{workflow}",
+          "name": "list",
+          "target": ["TargetList", "detail1", "detail2"]
+        },
+        {
+          "pattern": "detail1/{layout}",
+          "name": "detail1",
+          "target": ["TargetList", "detail1", "detail2"]
+        },
+        {
+          "pattern": "detail2/{layout}",
+          "name": "detail2",
+          "target": ["TargetList", "detail1", "detail2"]
+        },
+        {
+          "name": "RouteApproval",
+          "pattern": "Approval",
+          "target": ["TargetApproval"]
+        },
+        {
+          "name": "RouteReports",
+          "pattern": "reports",
+          "target": ["TargetReports"]
+        },
+        {
+          "pattern": ":layout:",
+          "name": "master",
+          "target": ["master", "detail"]
+        },
+        {
+          "pattern": "detail/{layout}",
+          "name": "detail",
+          "target": ["master", "detail"]
+        },
+        {
+          "pattern": "groups/{layout}",
+          "name": "RouteGroup",
+          "target": ["TargetGroup", "userss"]
+        },
+        {
+          "pattern": "userss/{layout}",
+          "name": "userss",
+          "target": ["TargetGroup", "userss"]
+        },
+        {
+          "name": "historydetail",
+          "pattern": "historydetail/{layout}",
+          "target": ["TargetMonthlyProcessDisplay", "historydetail"]
+        },
+        {
+          "name": "approvalhistorydetail",
+          "pattern": "approvalhistorydetail/{layout}",
+          "target": ["TargetMonthlyProcessJob", "approvalhistorydetail"]
+        }
+      ],
+      "targets": {
+        "Targetpayout": {
+          "viewId": "payout",
+          "viewName": "payout",
+          "clearControlAggregation": true
+        },
+        "TargetBalance_adj": {
+          "viewId": "balance_adj",
+          "viewName": "balance_adj",
+          "clearControlAggregation": true
+        },
+        "Targetnon-operated": {
+          "viewId": "non-operated",
+          "viewName": "non-operated",
+          "clearControlAggregation": true
+        },
+        "Targetbusiness_partner": {
+          "viewId": "business_partner",
+          "viewName": "businesspartner",
+          "clearControlAggregation": true
+        },
+        "TargetMonthlyProcess": {
+          "viewId": "monthly_process",
+          "viewName": "monthly_process",
+          "clearControlAggregation": true
+        },
+        "TargetMonthlyProcessSelection": {
+          "viewId": "monthly_process_selection",
+          "viewName": "monthly_process_selection",
+          "clearControlAggregation": true
+        },
+        "TargetMonthlyProcessJob": {
+          "viewId": "monthly_process_job",
+          "viewName": "monthly_process_job",
+          "clearControlAggregation": true
+        },
+        "TargetMonthlyProcessDisplay": {
+          "viewId": "monthly_process_display",
+          "viewName": "monthly_process_display",
+          "clearControlAggregation": true
+        },
+        "TargetRecalculationProcess": {
+          "viewId": "recalculation_process",
+          "viewName": "recalculation_process",
+          "clearControlAggregation": true
+        },
+        "TargetExpenseTransactions": {
+          "viewId": "expense_transactions",
+          "viewName": "expense_transactions",
+          "clearControlAggregation": true
+        },
+        "Targetrecalculation_reasons": {
+          "viewId": "recalculation_reasons",
+          "viewName": "recalculation_reasons",
+          "clearControlAggregation": true
+        },
+        "TargetReplication": {
+          "viewId": "replication",
+          "viewName": "replication",
+          "clearControlAggregation": true
+        },
+        "TargetDynamicJobScheduler": {
+          "viewId": "dynamic_job_scheduler",
+          "viewName": "dynamic_job_scheduler",
+          "clearControlAggregation": true
+        },
+        "TargetViewReplication": {
+          "viewId": "view_replication",
+          "viewName": "view_replication",
+          "clearControlAggregation": true
+        },
+        "TargetPersistenceView": {
+          "viewId": "view_persistence",
+          "viewName": "view_persistence",
+          "clearControlAggregation": true
+        },
+        "TargetAdminPayoutStatus": {
+          "viewId": "admin_payout_status",
+          "viewName": "admin_payout_status",
+          "clearControlAggregation": true
+        },
+        "TargetAdminPayoutType": {
+          "viewId": "admin_payout_type",
+          "viewName": "admin_payout_type",
+          "clearControlAggregation": true
+        },
+        "TargetAlert": {
+          "viewId": "admin_alert",
+          "viewName": "admin_alert",
+          "clearControlAggregation": true
+        },
+        "TargetReport": {
+          "viewId": "report",
+          "viewName": "report",
+          "clearControlAggregation": true
+        },
+        "TargetPayoutReport": {
+          "viewId": "payout_report",
+          "viewName": "payout_report",
+          "clearControlAggregation": true
+        },
+        "TargetSecurityRoleSelection": {
+          "viewId": "security_role",
+          "viewName": "security_role",
+          "clearControlAggregation": true
+        },
+        "TargetErrorHandlingSelection": {
+          "viewId": "error_handling",
+          "viewName": "error_handling",
+          "clearControlAggregation": true
+        },
+        "TargetWBSProvisionPage": {
+          "viewId": "wbs_provision_page",
+          "viewName": "wbs_provision_page",
+          "clearControlAggregation": true
+        },
+        "TargetReports": {
+          "viewId": "reports",
+          "viewName": "reports",
+          "clearControlAggregation": true
+        },
+        "Targetaudit_logs": {
+          "viewId": "Audit_Logs",
+          "viewName": "Audit_Logs",
+          "clearControlAggregation": true
+        },
+        "Targetworkflow_builder": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "workflow_builder_new",
+          "viewName": "workflow_builder_new"
+        },
+        "Targetworkflow_node": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "workflow_node",
+          "viewName": "workflow_node",
+          "controlAggregation": "beginColumnPages"
+        },
+        "Targetworkflow_stage": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "workflow_stageconfigure",
+          "viewName": "workflow_stageconfigure",
+          "controlAggregation": "midColumnPages"
+        },
+        "Targetworkflow_addapprovers": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "workflow_add_approvers",
+          "viewName": "workflow_add_approvers",
+          "controlAggregation": "endColumnPages"
+        },
+        "Targetworkflow_mailconfig": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": true,
+          "viewId": "workflow_mailconfig",
+          "viewName": "workflow_mailconfig",
+          "controlAggregation": "midColumnPages"
+        },
+        "TargetList": {
+          "viewId": "list",
+          "viewName": "list",
+          "clearControlAggregation": true
+        },
+        "TargetApproval": {
+          "viewId": "Approval",
+          "viewName": "Approval",
+          "clearControlAggregation": true
+        },
+        "TargetGroup": {
+          "viewId": "group",
+          "viewName": "group",
+          "clearControlAggregation": true
+        },
+        "master": {
+          "controlAggregation": "beginColumnPages"
+        },
+        "detail": {
+          "controlAggregation": "midColumnPages"
+        },
+        "list": {
+          "name": "list",
+          "controlAggregation": "beginColumnPages"
+        },
+        "detail1": {
+          "controlAggregation": "midColumnPages"
+        },
+        "detail2": {
+          "controlAggregation": "endColumnPages"
+        },
+        "userss": {
+          "controlAggregation": "midColumnPages"
+        },
+        "groups": {
+          "controlAggregation": "beginColumnPages"
+        },
+        "historydetail": {
+          "controlAggregation": "midColumnPages"
+        },
+        "approvalhistorydetail":{
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "payoutdev.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "payoutdev"
+  }
+}

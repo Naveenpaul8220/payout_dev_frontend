@@ -1,0 +1,150 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+<Dialog id="payout_baladj" title="{i18n>BalanceAdjustment}" draggable="true">
+ 
+<endButton>
+<Button text="{i18n>Close}" press=".onCancelBalAdj"/>
+</endButton>
+<VBox class="sapUiSmallMargin">
+  <Table id="single">
+  <headerToolbar>
+<OverflowToolbar>
+<content>
+<HBox><Label text="{i18n>PayoutID}:" class="sapUiTinyMarginEnd"/>
+  <Text id="idtxtpay2" text="{oModel>/PayoutProvison}"/></HBox>
+<ToolbarSpacer/>
+<!-- <Switch id="Balanceswitch" state="false" customTextOn="Bulk" customTextOff="Single" change="onPressBalanceSwitch" tooltip="Balance Adjustment" >
+        <layoutData>
+          <FlexItemData growFactor="1" />
+        </layoutData>
+      </Switch> -->
+ 
+<Label text="{i18n>TotalAmount} ($):"/>
+<Button width="10%" text="{oModel>/LoadBaladj1}" type="Reject" id="getoldvalue"/>
+<Button id="ARPAtoolAddLineItem" icon="sap-icon://save" tooltip="{i18n>Add}" type="Accept" press="onAddLineItem" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_CREATE_STATUS}"/>
+<Button id="editbalance" icon="sap-icon://edit" tooltip="{i18n>Edit}" type="Accept" press="onPressEditBalance" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_EDIT_STATUS}"/>
+<Button id="ARPAtoolDeleteLineItem" icon="sap-icon://delete" tooltip="{i18n>Delete}" type="Reject" press="onDeleteLineItemBalAdj" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_DELETE_STATUS}"/>
+</content>
+</OverflowToolbar>
+</headerToolbar>
+<columns>
+<Column>
+<Text text=""/>
+</Column>
+<Column >
+<Text text=""/>
+</Column>
+<Column >
+<Text text=""/>
+</Column>
+<Column >
+<Text text=""/>
+</Column>
+<Column >
+<Text text=""/>
+</Column>
+</columns>
+<items>
+<ColumnListItem>
+<cells>
+<Input id="provision" placeholder="{i18n>EnterProvisionGroup}" value=""/>
+<Input id="reasoncode" placeholder="{i18n>EnterAdjustmentReasonCode}" value=""/>
+<DatePicker displayFormat="MM/dd/yyyy" id="iddatepic" valueFormat="MM/dd/yyyy" placeholder="{i18n>Date}" change="handleChange"
+minDate="{path:'oModel>/payoutviewsummary/bdate', formatter: '.formatter.getFormatDate'}" valueState="Warning"
+        valueStateText="Adjustment dates must be within the payout period"/>
+<Input id="inid1" placeholder="{i18n>EnterDescription}" value=""/>
+<Input id="inid2" placeholder="{i18n>EnterAmount}" value="" />
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+<Table items="{oModelBal>/}" sticky="ColumnHeaders,HeaderToolbar">
+<headerToolbar>
+<OverflowToolbar>
+<content>
+<Label text="Balance Adjustment Details"/>
+ </content>
+</OverflowToolbar>
+</headerToolbar>
+<columns>
+<Column hAlign="End">
+<Text text="{i18n>ProvisionGroup}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentReasonCode}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentDate}"/>
+</Column>
+<Column hAlign="Begin">
+<Text text="{i18n>Description}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentAmount}"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Active" press="onSelectBalace">
+<cells>
+<Text text="{oModelBal>PROVISION_GROUP}"/>
+                            <Text text="{oModelBal>ADJUSTMENT_REASON_CODE}"/>
+                            <Text text="{oModelBal>ADJUSTMENT_DATE_FORMAT}"/>
+                            <Text text="{oModelBal>DESCRIPTION}"/>
+                            <!-- <Text text="{oModelBal>ADJUSTMENT_AMOUNT}"/> -->
+                            <Text text="{path: 'oModelBal>ADJUSTMENT_AMOUNT', formatter: '.formatter.formatCurrency'}" />
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+ 
+           
+ 
+ 
+<Table id="bulk" items="{oModel>/BalanceAdjustmentData}">
+<headerToolbar>
+<OverflowToolbar>
+<content>
+<ToolbarSpacer ></ToolbarSpacer>
+<Button icon="sap-icon://save" tooltip="{i18n>Add}" type="Accept" press="addBalAdjBulkUpload" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_CREATE_STATUS}"/>
+<Button id="balanceimport" text="Template" icon="sap-icon://upload-to-cloud" tooltip="{i18n>Import}" type="Accept" press="onPressBalanceTemplate" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_DOWNLOAD_STATUS}"/>
+ <u:FileUploader id="fileUploaderFS" sameFilenameAllowed="true" iconOnly="false" buttonOnly="true" buttonText="Upload" fileType="XLSX,xlsx"
+   style="Emphasized" change="onUploadFileBalance" visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_UPLOAD_STATUS}"/>
+ 
+</content>
+ </OverflowToolbar>
+</headerToolbar>
+<columns>
+<Column hAlign="End">
+<Text text="{i18n>ProvisionGroup}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentReasonCode}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentDate}"/>
+</Column>
+<Column hAlign="Begin">
+<Text text="{i18n>Description}"/>
+</Column>
+<Column hAlign="End">
+<Text text="{i18n>AdjustmentAmount}"/>
+</Column>
+</columns>
+<items>
+<ColumnListItem type="Active">
+<cells>
+<Text text="{oModel>Provision Group}"/>
+                            <Text text="{oModel>Adjustment Reason Code}"/>
+                            <Text text="{path: 'oModel>Adjustment Date Format', formatter: '.formatter.formatDateimport'}"/>
+                            <!-- <Text text="{localModel>Adjustment Date Format}"/> -->
+                            <Text text="{oModel>Description}"/>
+                            <!-- <Text text="{oModel>Adjustment Amount}"/> -->
+                            <Text text="{path: 'oModel>Adjustment Amount', formatter: '.formatter.formatCurrency'}" />
+
+</cells>
+</ColumnListItem>
+</items>
+</Table>
+ 
+</VBox>
+</Dialog>
+</core:FragmentDefinition>

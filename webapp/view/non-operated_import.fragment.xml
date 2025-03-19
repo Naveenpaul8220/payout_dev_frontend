@@ -1,0 +1,299 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:table="sap.ui.table"
+>
+    <Dialog
+        id="non-operated_import"
+        title="{i18n>NonOperatedPayoutDetails} - {i18n>Import}"
+        draggable="true"
+        resizable="true"
+        contentWidth="100%"
+    >
+        <beginButton>
+            <Button
+                id="ARPAtoolRevision1"
+                text="{i18n>Upload}"
+                type="Accept"
+                icon="sap-icon://upload-to-cloud"
+                press="Upload1"
+            />
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="idClosebtt"
+                text="{i18n>Close}"
+                press=".onCloseErrorLogPopover"
+                type="Reject"
+            />
+        </endButton>
+
+        <table:Table
+            id="idProductsTable1"
+            rows="{localModel>/NonOperatedImport}"
+            width="98%"
+        >
+            <table:extension>
+                <OverflowToolbar>
+                    <content>
+                        <Label text="Operator" />
+                        <ComboBox
+                            id="operator"
+                            items="{path: 'oModeloperators>/data'}"
+                            showSecondaryValues="true"
+                            change="onChangeoperator"
+                        >
+                            <core:ListItem
+                                text="{oModeloperators>Partn}"
+                                key="{oModeloperators>Partn}"
+                                additionalText="{oModeloperators>Name}"
+                            />
+                        </ComboBox>
+                        <ToolbarSpacer />
+                        <Button
+                            text="Download Templete"
+                            icon="sap-icon://excel-attachment"
+                            tooltip="Download Templete for Non-Operated Payout Add"
+                            type="Accept"
+                            press="onPressTemplete"
+                        />
+                        <u:FileUploader
+                            id="fileUploaderFS"
+                            sameFilenameAllowed="true"
+                            iconOnly="false"
+                            buttonOnly="true"
+                            fileType="XLSX,xlsx"
+                            icon="sap-icon://upload"
+                            iconFirst="true"
+                            style="Transparent"
+                            change="onUploadFile"
+                        />
+                    </content>
+                </OverflowToolbar>
+            </table:extension>
+            <table:columns>
+                <table:Column
+                    hAlign="End"
+                    sortProperty="Payout_ID"
+                    filterProperty="Payout_ID"
+                >
+                    <Text
+                        text="{i18n>PayoutID}"
+                        id="Payoutid"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Payout_ID}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Company"
+                    filterProperty="Company"
+                >
+                    <Text
+                        text="{i18n>CompanyCode}"
+                        id="company"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Company}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="End"
+                    sortProperty="Cost_Center"
+                    filterProperty="Cost_Center"
+                >
+                    <Text
+                        text="{i18n>CostCenter}"
+                        id="costcenter"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Cost_Center}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Description"
+                    filterProperty="Description"
+                >
+                    <Text
+                        text="{i18n>Description}"
+                        id="description"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Description}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="End"
+                    sortProperty="API_Number"
+                    filterProperty="API_Number"
+                >
+                    <Text
+                        text="{i18n>APINumber}"
+                        id="apinum"
+                    />
+                    <table:template>
+                        <Text text="{localModel>API_Number}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="End"
+                    sortProperty="Operator_Code"
+                    filterProperty="Operator_Code"
+                >
+                    <Text
+                        text="{i18n>OperatorCode}"
+                        id="ocode"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Operator_Code}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Operator_Name"
+                    filterProperty="Operator_Name"
+                >
+                    <Text
+                        text="{i18n>OperatorName}"
+                        id="oname"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Operator_Name}" />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="End"
+                    sortProperty="Statement_Date"
+                    filterProperty="Statement_Date"
+                >
+                    <Text
+                        text="Statement Date"
+                        id="statmentdate"
+                    />
+                    <table:template>
+                        <Text
+                            text="{path: 'localModel>Statement_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                    </table:template>
+                </table:Column>
+
+                <table:Column
+                    hAlign="End"
+                    sortProperty="Start_Date"
+                    filterProperty="Start_Date"
+                >
+                    <Text
+                        text="{i18n>BeginDate}"
+                        id="sdate"
+                    />
+                    <table:template>
+                        <Text
+                            text="{path: 'localModel>Start_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="End"
+                    sortProperty="End_Date"
+                    filterProperty="End_Date"
+                >
+                    <Text
+                        text="{i18n>EndDate}"
+                        id="edate"
+                    />
+                    <table:template>
+                        <Text
+                            text="{path: 'localModel>End_Date', formatter: '.formatter.formatDateimport'}"
+                        />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Status"
+                    filterProperty="Status"
+                >
+                    <Text
+                        text="{i18n>Status}"
+                        id="status"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Status}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Payout_Basis"
+                    filterProperty="Payout_Basis"
+                >
+                    <Text
+                        text="{i18n>PayoutBasis}"
+                        id="payoutbasis"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Payout_Basis}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Type"
+                    filterProperty="Type"
+                >
+                    <Text
+                        text="{i18n>Type}"
+                        id="type"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Type}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Reason"
+                    filterProperty="Reason"
+                >
+                    <Text
+                        text="{i18n>Reason}"
+                        id="reason"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Reason}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Internal_Comments"
+                    filterProperty="Internal_Comments"
+                >
+                    <Text
+                        text="Internal Comments"
+                        id="internalcomments"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Internal_Comments}" />
+                    </table:template>
+                </table:Column>
+                <table:Column
+                    hAlign="Begin"
+                    sortProperty="Comments"
+                    filterProperty="Comments"
+                >
+                    <Text
+                        text="{i18n>Comments}"
+                        id="comment"
+                    />
+                    <table:template>
+                        <Text text="{localModel>Comments}" />
+                    </table:template>
+                </table:Column>
+                <!--newly added-->
+            </table:columns>
+        </table:Table>
+    </Dialog>
+</core:FragmentDefinition>

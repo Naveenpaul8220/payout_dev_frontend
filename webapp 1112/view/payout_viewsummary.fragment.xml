@@ -1,0 +1,120 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="payout_viewsummary" title="{i18n>ViewSummary}" draggable="true" resizable="true">
+        
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseviewsummary" type="Reject"/>
+        </endButton>
+        
+           <IconTabBar>
+            <items>
+                <IconTabFilter text="{i18n>Payoutview}" key="1">
+                    <f:SimpleForm> 
+                        <Label text="{i18n>PayoutID}" />
+                        <Input id="idPayoutIDview" value="{oModel>/payoutviewsummary/payoutID}" editable="false">
+           				</Input>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idCompanyView" value="{oModel>/payoutviewsummary/companyCode}" editable="false">
+           				</Input>
+                        <!-- <Label text="{i18n>Venture}" />
+                        <Input id="idVentureview" value="{oModel>/payoutviewsummary/venture}" editable="false">
+           				</Input> -->
+                          <Label text="{i18n>JOA}" />
+                        <Input id="idJOAview" value="{oModeladditionalfields>/JOA}" editable="false">
+           				</Input>
+                        <Label text="{i18n>Status}" />
+                        <Input id="idStatusview" value="{oModel>/payoutviewsummary/status}" editable="false">
+           				</Input>
+                        <Label text="{i18n>PayoutType}" />
+                        <Input id="idPayoutTypeview" value="{oModel>/payoutviewsummary/payoutType}" editable="false">
+           				</Input>
+                        <Label text="{i18n>BeginDate}" />
+                       <Input id="idBeginview" value="{oModel>/payoutviewsummary/bdate}" editable="false">
+           				</Input>
+                        <Label text="{i18n>EndDate}" />
+                         <Input id="idEndview" value="{oModel>/payoutviewsummary/edate}" editable="false">
+           				</Input>
+                        <Label text="{i18n>Comments}" />
+                        <TextArea id="idCommentsview" value="{oModel>/payoutviewsummary/comments}" editable="false" growing="true">
+           				</TextArea>
+                        <OverflowToolbar>
+                       </OverflowToolbar>
+                    </f:SimpleForm>
+                </IconTabFilter>
+                <IconTabFilter text="{i18n>ExpenseCostCenter}" key="2">
+                    <f:SimpleForm>
+                        <Label text="{i18n>PayoutID}" />
+                        <Input id="idPayoutIDviewF" value="{oModel>/payoutviewsummary/payoutID}" editable="false"/>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idCompany2View" value="{oModel>/payoutviewsummary/companyCode}" editable="false"/>
+                        <Label text="{i18n>CompanyCodeName}" />
+                        <Input value="{oModel>/payoutviewsummary/companyCodename}" editable="false"/>
+                        <Label text="{i18n>ExpenseVenture}" />
+                         <Input id="idVentureviewF" value="{oModel>/payoutviewsummary/venture}" editable="false"/>
+                          <Label text="{i18n>ExpenseVentureName}" />
+                         <Input id="idVenturename" value="{oModel>/payoutviewsummary/expventurename}" editable="false"/>
+           	
+                    </f:SimpleForm>
+                   <Table inset="true" items="{oModelCost>/}">
+    <columns>
+        <Column hAlign="End">
+            <Text text="{i18n>CostCenter}"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterName}" />
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterDescription}" />
+        </Column>
+    </columns>
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{oModelCost>EXPENSE_COST_CENTER}"/>
+                <Text text="{oModelCost>EXPENSE_COST_CENTER_NAME}" />
+                 <Text text="{oModelCost>EXPENSE_COST_CENTER_DESCRIPTION}" />
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+                </IconTabFilter>
+
+                <IconTabFilter text="{i18n>RevenueCostCenter}" key="2">
+                    <f:SimpleForm>
+                        <Label text="{i18n>PayoutID}" />
+                        <Input value="{oModel>/payoutviewsummary/payoutID}" editable="false"/>
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input value="{oModel>/payoutviewsummary/companyCode}" editable="false"/>
+                        <Label text="{i18n>CompanyCodeName}" />
+                        <Input value="{oModel>/payoutviewsummary/companyCodename}" editable="false"/>
+                        <Label text="{i18n>RevenueVenture}" />
+                         <Input value="{oModel>/payoutviewsummary/revenueventure}" editable="false"/>
+                         <Label text="{i18n>RevenueVentureName}" />
+                         <Input id="idVenturerevenue" value="{oModel>/payoutviewsummary/revenueventurename}" editable="false"/>
+                    </f:SimpleForm>
+                   <Table inset="true" items="{oModelCost>/}">
+    <columns>
+        <Column hAlign="End">
+            <Text text="{i18n>CostCenter}"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterName}" />
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="{i18n>CostCenterDescription}" />
+        </Column>
+    </columns>
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{oModelCost>REVENUE_COST_CENTER}"/>
+                <Text text="{oModelCost>REVENUE_COST_CENTER_NAME}" />
+                 <Text text="{oModelCost>REVENUE_COST_CENTER_DESCRIPTION}" />
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+                </IconTabFilter>
+            </items>
+        </IconTabBar>     
+    </Dialog>
+</core:FragmentDefinition>

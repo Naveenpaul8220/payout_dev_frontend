@@ -1,0 +1,56 @@
+<mvc:View controllerName="payoutdev.controller.recalculation_reasons" height="100%" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:vm="sap.ui.comp.variants">
+    <f:DynamicPage >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<Title text="Recalculation Reasons" level="H3"/>
+					</f:heading>
+                 <f:actions>
+                    <ToolbarSpacer />
+                    <Button tooltip="{i18n>Add}" icon="sap-icon://add" type="Accept" press="onPressReasonAdd" visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_CREATE_STATUS}"/>
+                    <Button tooltip="{i18n>Edit}" icon="sap-icon://edit" type="Accept" press="onPressReasonEdit" enabled="false" id="edit" visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_EDIT_STATUS}"/>
+                    <Button tooltip="{i18n>Delete}" icon="sap-icon://delete" type="Reject" press="onDeleteReasondelete" enabled="false" id="delete" visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_DELETE_STATUS}"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <Table alternateRowColors="true" width="50%" items="{path:'oModelGetReason>/data'}">
+             <noData>
+                        <IllustratedMessage />
+                    </noData>
+                <columns>
+                    <Column visible="false">
+                        <Text text="Reason ID"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="Reasons"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="Created By"/>
+                    </Column>
+                     <Column hAlign="End">
+                        <Text text="Created At"/>
+                    </Column>
+                     <Column hAlign="Begin">
+                        <Text text="Updated By"/>
+                    </Column>
+                     <Column hAlign="End">
+                        <Text text="Updated At"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onPressLineItem">
+                        <cells>
+                            <Text text="{oModelGetReason>ID}"/>
+                            <Text text="{oModelGetReason>REASONS}"/>
+                            <Text text="{oModelGetReason>CREATED_BY}"/>
+                             <Text text="{path: 'oModelGetReason>CREATED_AT', formatter: '.formatter.formatDateTime'}" />
+                             <Text text="{oModelGetReason>UPDATED_BY}"/>
+                             <Text text="{path: 'oModelGetReason>UPDATED_AT', formatter: '.formatter.formatDateTime'}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,85 @@
+<!-- <core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        contentWidth="30%"
+        draggable="true"
+        resizable="true"
+        title="Payout ID"
+        multiSelect="true"
+        growing="true"
+        growingThreshold="25"
+        items="{path: 'oModelPayoutfilter>/PAYOUT_ID'}"
+        liveChange="_handleValueHelpSearchPayoutID"
+        search="_handleValueHelpSearchPayoutID"
+        confirm="onChangePayoutID"
+        rememberSelections="true"
+        cancel="_handleValueHelpClose"
+    >
+        <StandardListItem title="{oModelPayoutfilter>PAYOUT_ID}" />
+    </SelectDialog>
+</core:FragmentDefinition> -->
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="payoutIdDialog"
+        contentWidth="30%"
+        draggable="true"
+        resizable="true"
+        title="Payout ID"
+        class="sapUiContentPadding"
+    >
+        <content>
+            <Table
+                id="payoutIdTable"
+                mode="MultiSelect"
+                items="{path: 'oModelPayoutfilter>/PAYOUT_ID'}"
+            >
+                <headerToolbar>
+                    <Toolbar>
+                        <SearchField
+                            change="_handleValueHelpSearchPayoutID"
+                            liveChange="_handleValueHelpSearchPayoutID"
+                        />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column>
+                        <Text text="Select All" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        vAlign="Middle"
+                        type="Active"
+                    >
+                        <cells>
+                            <Text
+                                text="{oModelPayoutfilter>PAYOUT_ID}"
+                                wrapping="false"
+                            />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <beginButton>
+            <Button
+				type="Emphasized"
+                text="Confirm"
+                press="onChangePayoutID"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                text="Close"
+                press="_handleValueHelpClosePayout"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

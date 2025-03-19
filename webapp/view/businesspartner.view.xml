@@ -1,0 +1,323 @@
+<mvc:View
+    controllerName="payoutdev.controller.businesspartner"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:forms="sap.ui.layout.form"
+    height="100%"
+>
+    <ObjectPageLayout>
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{i18n>BusinessPartner}" />
+                </expandedHeading>
+                <snappedHeading>
+                    <m:HBox>
+                        <m:VBox>
+                            <m:Title text="{i18n>BusinessPartner}" />
+                        </m:VBox>
+                    </m:HBox>
+                </snappedHeading>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+        <headerContent>
+            <fb:FilterBar
+                id="filterbar"
+                reset="onResetfilter"
+                search="onSearch"
+                useToolbar="false"
+                showGoOnFB="false"
+                showClearOnFB="true"
+                clear="onResetfilter"
+            >
+                <fb:filterItems>
+                    <fb:FilterItem
+                        name="Company Code"
+                        label="{i18n>CompanyCode}"
+                    >
+                        <fb:control>
+                            <!-- <m:ComboBox
+                                id="companyCode"
+                                change="onChangeCompanyCode"
+                                showSecondaryValues="true"
+                                items="{path: 'oModelPayoutCompanyName>/data'}"
+                            >
+                                <core:ListItem
+                                    text="{oModelPayoutCompanyName>CompanyCode}"
+                                    key="{oModelPayoutCompanyName>CompanyCode}"
+                                    additionalText="{oModelPayoutCompanyName>CompanyCodeName}"
+                                />
+                            </m:ComboBox> -->
+
+                            <m:Input
+                                id="companyCode"
+                                type="Text"
+                                placeholder="Enter a Company Code"
+                                showValueHelp="true"
+                                valueHelpOnly="true"
+                                valueHelpIconSrc="sap-icon://value-help"
+                                valueHelpRequest="onPressCompanyCode"
+                            />
+                        </fb:control>
+                    </fb:FilterItem>
+
+                    <fb:FilterItem
+                        name="JVBPNumber"
+                        label="JV Partner"
+                    >
+                        <fb:control>
+                            <!-- <m:ComboBox
+                                id="jvbpnumber"
+                                change="onChangeJVBP"
+                                showSecondaryValues="false"
+                                items="{path: 'oModelJVBPNUM>/'}"
+                                filterSecondaryValues="true"
+                            >
+                                <core:ListItem
+                                    text="{oModelJVBPNUM>Partn} - {oModelJVBPNUM>Name}"
+                                    key="{oModelJVBPNUM>Partn}"
+                                /> 
+                            </m:ComboBox> -->
+
+                            <m:Input
+                                id="jvbpnumber"
+                                type="Text"
+                                placeholder="Enter a JV Partner"
+                                showValueHelp="true"
+                                valueHelpOnly="true"
+                                valueHelpIconSrc="sap-icon://value-help"
+                                valueHelpRequest="onPressJVNumber"
+                            />
+                        </fb:control>
+                    </fb:FilterItem>
+                </fb:filterItems>
+            </fb:FilterBar>
+        </headerContent>
+        <sections>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="{i18n>PrimaryContactInformation}"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <forms:SimpleForm
+                                class="sapUxAPObjectPageSubSectionAlignContent"
+                                title="{i18n>PrimaryContactInformation}"
+                                layout="ColumnLayout"
+                                columnsM="2"
+                                columnsL="3"
+                                columnsXL="4"
+                            >
+                                <core:Title text="{i18n>Details}" />
+                                <m:Label text="{i18n>Name1}" />
+                                <m:Link
+                                    text="{oModelPrimaryBADetails>/Name1}"
+                                />
+                                <m:Label text="{i18n>Name2}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/Name2}"
+                                />
+                                <m:Label text="{i18n>Name3}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/Name3}"
+                                />
+                                <m:Label text="{i18n>EMail}" />
+                                <m:Link
+                                    text="{oModelPrimaryBADetails>/Email}"
+                                />
+                                <core:Title text="{i18n>Address}" />
+                                <m:Label text="{i18n>Address1}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/HouseNumber}"
+                                />
+                                <m:Label text="{i18n>Address2}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/Street}"
+                                />
+                                <m:Label text="{i18n>City}" />
+                                <m:Text text="{oModelPrimaryBADetails>/City}" />
+                                <m:Label text="{i18n>State}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/Description}"
+                                />
+                                <m:Label text="{i18n>PostalCode}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/CityPostalCode}"
+                                />
+                                <m:Label text="{i18n>Country}" />
+                                <m:Text
+                                    text="{oModelPrimaryBADetails>/Country_or_Region_Key}"
+                                />
+                            </forms:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <!-- second tab content start	  -->
+            <ObjectPageSection
+                titleUppercase="false"
+                title="{i18n>PayoutContactInformation}"
+                visible="{oModel>/oUserPermissions/BUSINESS_PARTNER_PAYOUT_CONTACT_INFORMATION_READ_STATUS}"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <actions>
+                            <m:Button
+                                icon="sap-icon://edit"
+                                type="Accept"
+                                width="20%"
+                                press="onpressadd"
+                                visible="false"
+                                id="idedit"
+                            />
+                        </actions>
+                        <blocks>
+                            <forms:SimpleForm
+                                class="sapUxAPObjectPageSubSectionAlignContent"
+                                layout="ColumnLayout"
+                                columnsM="2"
+                                columnsL="3"
+                                columnsXL="4"
+                            >
+                                <core:Title text="{i18n>Details}" />
+
+                                <m:Label text="{i18n>Name1}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/NAME_1}"
+                                    id="Vname1"
+                                />
+
+                                <m:Label text="{i18n>Name2}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/NAME_2}"
+                                    id="Vname2"
+                                />
+                                <m:Label text="{i18n>Name3}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/NAME_3}"
+                                    id="Vname3"
+                                />
+                                <m:Label text="{i18n>EMail}" />
+                                <m:Link
+                                    text="{oModelPraBADetails>/E_MAIL}"
+                                    id="Vemail"
+                                />
+
+                                <core:Title text="{i18n>Address}" />
+                                <m:Label text="{i18n>Address1}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/ADDRESS_1}"
+                                    id="Vaddress1"
+                                />
+
+                                <m:Label text="{i18n>Address2}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/ADDRESS_2}"
+                                    id="Vaddress2"
+                                />
+
+                                <m:Label text="{i18n>City}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/CITY}"
+                                    id="Vcity"
+                                />
+
+                                <m:Label text="{i18n>State}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/STATE}"
+                                    id="Vstate"
+                                />
+
+                                <m:Label text="{i18n>PostalCode}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/POSTAL_CODE}"
+                                    id="Vpostalcode"
+                                />
+                                <m:Label text="{i18n>Country}" />
+                                <m:Text
+                                    text="{oModelPraBADetails>/COUNTRY}"
+                                    id="Vcountry"
+                                />
+                            </forms:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <!-- second tab content end  -->
+
+            <!-- third tab content start  -->
+            <ObjectPageSection
+                titleUppercase="false"
+                title="{i18n>CommunicationAddress}"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <m:RadioButtonGroup
+                            columns="2"
+                            id="radiobutton"
+                            selectedIndex="{oModelStatusDetails>/SET_DELIVERY_STATUS_}"
+                        >
+                            <m:RadioButton text="{i18n>Primary}" />
+                            <m:RadioButton text="{i18n>Payout}" />
+                        </m:RadioButtonGroup>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <!-- third tab content start  -->
+
+            <!-- forth tab content start  -->
+            <ObjectPageSection
+                titleUppercase="false"
+                title="{i18n>PayoutStatementPreferences}"
+                visible="{oModel>/oUserPermissions/BUSINESS_PARTNER_PAYOUT_STATEMENT_PREFERENCES_READ_STATUS}"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <actions>
+                            <m:Button
+                                tooltip="{i18n>Save}"
+                                icon="sap-icon://save"
+                                type="Accept"
+                                width="20%"
+                                press="onsavedelivarystatus"
+                                visible="false"
+                                id="idsave"
+                            />
+                        </actions>
+                        <m:HBox>
+                            <m:CheckBox
+                                text="{i18n>Mail}"
+                                id="mail"
+                                selected="{oModelStatusDetails>/SET_DELIVERY_STATUS/Mail}"
+                                select="onPressCheckbox"
+                            />
+                            <m:CheckBox
+                                text="{i18n>EMail}"
+                                id="emails"
+                                selected="{oModelStatusDetails>/SET_DELIVERY_STATUS/E-Mail}"
+                                select="onPressCheckbox"
+                            />
+                            <m:CheckBox
+                                text="{i18n>NoStatement}"
+                                id="nostatement"
+                                selected="{oModelStatusDetails>/SET_DELIVERY_STATUS/No Statement}"
+                                select="onPressCheckbox"
+                            />
+                            <m:CheckBox
+                                text="Energy Link"
+                                id="energylink"
+                                selected="{oModelStatusDetails>/SET_DELIVERY_STATUS/Energy Link}"
+                                select="onPressCheckbox"
+                            />
+                        </m:HBox>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+            <!-- forth tab content start  -->
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

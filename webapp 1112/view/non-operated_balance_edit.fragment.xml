@@ -1,0 +1,33 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="non-operated_balance_edit" title="{i18n>BalanceEdit}" contentWidth="20%" draggable="true" >
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSavebalanceEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onClosebalanceEdit" type="Reject"/>
+        </endButton>
+
+        <f:SimpleForm>
+            <Label text="{i18n>PayoutID}" />
+           <Input id="PayoutIDEdit" value="{oModel>/presslineitem/PAYOUT_ID}" editable="false"/>
+
+           <Label text="{i18n>CostCenter}" required="true"/>
+           <Input id="CostCenterEdit" value="{oModel>/presslineitem/COST_CENTER}" />
+
+           <Label text="{i18n>PayoutBalanceDate}" required="true"/>
+            <DatePicker id="PayoutBalanceDateEdit" value="{oModel>/presslineitem/PAYOUT_BALANCE_DATE}" placeholder="MM/dd/yyyy" valueFormat="MM-dd-yyyy" displayFormat="MM/dd/yyyy"/>
+
+           <Label text="{i18n>PayoutBalance}" required="true"/>
+           <Input id="PayoutBalanceEdit" value="{oModel>/presslineitem/PAYOUT_BALANCE}" />
+
+           <Label text="{i18n>AdjustmentType}" required="true"/>
+           <Input id="AdjustmentTypeEdit" value="{oModel>/presslineitem/ADJUSTMENT_TYPE}" />
+
+           <Label text="{i18n>Description}" />
+           <Input id="DescriptionEdit" value="{oModel>/presslineitem/DESCRIPTION}" />
+
+           <Label text="Payout Current Balance" required="true"/>
+           <Input id="payoutcurrentEdit" value="{oModel>/presslineitem/PAYOUT_CURRENT_BALANCE}" />
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

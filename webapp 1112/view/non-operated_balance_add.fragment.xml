@@ -1,0 +1,33 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="non-operated_balance_add" title="{i18n>BalanceAdd}" contentWidth="20%" draggable="true" >
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSavebalanceAdd" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onClosebalanceAdd" type="Reject"/>
+        </endButton>
+
+        <f:SimpleForm>
+            <Label text="{i18n>PayoutID}" />
+           <Input id="PayoutIDAdd" value="{oModelnanopviewsummary>/payoutID}" editable="false"/>
+
+           <Label text="{i18n>CostCenter}" required="true"/>
+           <Input id="CostCenterAdd" />
+
+           <Label text="{i18n>PayoutBalanceDate}" required="true"/>
+            <DatePicker id="PayoutBalanceDateAdd" placeholder="{i18n>PayoutBalanceDate}" valueFormat="yyyy-MM-dd" displayFormat="MM/dd/yyyy"/>
+
+           <Label text="{i18n>PayoutBalance}" required="true"/>
+           <Input id="PayoutBalanceAdd" />
+
+           <Label text="{i18n>AdjustmentType}" required="true"/>
+           <Input id="AdjustmentTypeAdd" />
+
+           <Label text="{i18n>Description}" />
+           <Input id="DescriptionAdd" />
+
+            <Label text="Payout Current Balance" required="true"/>
+           <Input id="payoutcurrentbalance" />
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

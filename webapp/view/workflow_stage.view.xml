@@ -1,0 +1,45 @@
+<mvc:View controllerName="payoutdev.controller.workflow_stage" height="100%" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:vm="sap.ui.comp.variants">
+    <f:DynamicPage >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<Title text="Workflow Stage" level="H3"/>
+					</f:heading>
+                 <f:actions>
+                    <ToolbarSpacer />
+                    <Button tooltip="{i18n>Add}" icon="sap-icon://add" type="Accept" press="onPressWorkflowStageAdd"  />
+                    <Button tooltip="{i18n>Edit}" icon="sap-icon://edit" type="Accept" press="onPressworkflowstageEdit" enabled="false" id="edit" />
+                    <Button tooltip="{i18n>Delete}" icon="sap-icon://delete" type="Reject" press="onDeleteworkflowstagedelete" enabled="false" id="delete" />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <Table alternateRowColors="true" width="50%" items="{path:'oModelGetStage>/data'}">
+                <columns>
+                    <Column visible="false" >
+                        <Text text="Stage ID"/>
+                    </Column>
+                    <Column>
+                        <Text text="Stage Name"/>
+                    </Column>
+                    <Column >
+                        <Text text="Created By"/>
+                    </Column>
+                     <Column >
+                        <Text text="Created At"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onPressLineItem">
+                        <cells>
+                            <Text text="{oModelGetStage>STAGE_ID}"/>
+                            <Text text="{oModelGetStage>STAGE_NAME}"/>
+                            <Text text="{oModelGetStage>CREATED_BY}"/>
+                             <Text text="{oModelGetStage>CREATED_AT}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

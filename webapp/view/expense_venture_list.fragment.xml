@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<SelectDialog draggable="true" resizable="true"
+title="Expense Venture"
+items="{path: 'oModelPayoutVenture>/data'}"
+liveChange="_handleValueHelpSearch"
+search="_handleValueHelpSearch"
+confirm="onVentureChangeExpense"
+growing="true" growingThreshold="25"
+cancel="_handleValueHelpClose">
+<StandardListItem
+title="{oModelPayoutVenture>JointVenture}"
+info="{oModelPayoutVenture>JointVentureName}" />
+</SelectDialog>
+</core:FragmentDefinition>

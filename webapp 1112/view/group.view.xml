@@ -1,0 +1,92 @@
+<mvc:View controllerName="payoutdev.controller.group" xmlns:m="sap.m"
+	xmlns="sap.f"
+	xmlns:mvc="sap.ui.core.mvc" 
+    xmlns:table="sap.ui.table"
+	xmlns:core="sap.ui.core"
+	height="100%">
+    
+    <FlexibleColumnLayout id="fcl" layout="{/layout}">
+		<beginColumnPages> 
+        <m:Page title="Roles and Users"
+		titleLevel="H2">
+        <m:Table items="{path:'oModelRoles>/'}" id="rolestable">
+            <m:headerToolbar>
+                                        <m:OverflowToolbar>
+                                            <m:content>
+                                                <m:Title text="Role Groups" level="H2"/>
+                                                <m:SearchField liveChange=".onSearchRoleGroup" width="10%" enableSuggestions="true"/>
+                                                
+                                                <!-- <m:ToolbarSpacer/>
+                                               <m:Button icon="sap-icon://add" text="Add" tooltip="Add" type="Accept" press="onPressAdd"/>
+                                                <m:Button icon="sap-icon://edit" text="Edit" tooltip="Edit" type="Accept" press="onPressEdit"/>
+                                              <m:Button icon="sap-icon://delete" text="Delete" tooltip="Delete" type="Reject" press="onPressDelete"/> -->
+                                            </m:content>
+                                        </m:OverflowToolbar>
+                                    </m:headerToolbar>
+                <m:columns>
+                    <m:Column visible="false">
+                        <m:Text text="Role ID"/>
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Role Description"/>
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="BTP Description"/>
+                    </m:Column>
+                     <m:Column hAlign="Begin">
+                        <m:Text text="Created By"/>
+                    </m:Column>
+                    <m:Column hAlign="End">
+                        <m:Text text="Created At"/>
+                    </m:Column>
+                </m:columns>
+                <m:items>
+                    <m:ColumnListItem type="Active" press="onPressLineItem">
+                        <m:cells>
+                            <m:Text text="{oModelRoles>ROLE_ID}"/>
+                            <m:Text text="{oModelRoles>ROLE_DESCRIPTION}"/>
+                            <m:Text text="{oModelRoles>BTP_DESCRIPTION}"/>
+                             <m:Text text="{oModelRoles>CREATED_BY}"/>
+                            <m:Text text="{path: 'oModelRoles>CREATED_AT', formatter: '.formatter.formatDateTime'}" />
+                        </m:cells>
+                    </m:ColumnListItem>
+                </m:items>
+            </m:Table></m:Page>
+		</beginColumnPages>
+
+		<midColumnPages>
+			
+        <table:TreeTable id="idProcessTablePayout" visibleRowCount="23" visibleRowCountMode="Fixed" selectionMode="None" rows="{path: 'oModelUsers>/groups'}" >
+                                                        <table:extension>
+                                                            
+                                                                <m:OverflowToolbar>
+                                                                    <m:content>
+                                                                    <m:Title text="Users" level="H2"/>
+                                                                     <m:SearchField liveChange=".onSearchUsers" width="20%" enableSuggestions="true"/>
+                                                                        <m:ToolbarSpacer />
+                                                                      <!-- <m:Button icon="sap-icon://save" text="Save" tooltip="Save" type="Accept" press="onPressSave"/> -->
+                                              <m:Button icon="sap-icon://reset" text="Cancel" tooltip="Cancel" type="Reject" press="onPressClose"/>
+                                                                    </m:content>
+                                                                </m:OverflowToolbar>
+                                                        </table:extension>
+                                                        <table:columns >
+                                                    
+                                                            <table:Column hAlign="Begin">
+                                                                <m:Label text="E-Mail"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelUsers>email}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                            <table:Column hAlign="Begin">
+                                                                <m:Label text="Name"/>
+                                                                <table:template>
+                                                                    <m:Text text="{oModelUsers>name}"/>
+                                                                </table:template>
+                                                            </table:Column>
+                                                        </table:columns>
+                                                    </table:TreeTable>
+		</midColumnPages>
+
+
+	</FlexibleColumnLayout>
+</mvc:View>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="admin_alert_edit" title="{i18n>AlertEdit}" draggable="true" contentWidth="20%">
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseEdit" type="Reject"/>
+        </endButton>
+        <f:SimpleForm >
+            <Label text="{i18n>AlertMessageID}"/>
+            <Input id="alertmessageid" value="{oModel>/Alertviewsummary/alertmessageid}" editable="false"/>
+            <Label text="{i18n>AlertTypeID}"/>
+            <Input id="alerttypeid" value="{oModel>/Alertviewsummary/alerttypeid}"/>
+            <Label text="{i18n>AlertMessage}"/>
+            <Input id="alertmessage" value="{oModel>/Alertviewsummary/alertmessage}" />
+            <Label text="{i18n>Status}"/>
+            <Input id="status" value="{oModel>/Alertviewsummary/status}"/>
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

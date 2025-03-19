@@ -1,0 +1,37 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="wbs_provision_group_add" title="{i18n>ProvisionGroupAdd}" contentWidth="35%" draggable="true" resizable="true">
+        <beginButton>
+            <Button text="{i18n>Save}" press="onSaveProvisionGroupID" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseProvisionGroupIDAdd" type="Reject"/>
+        </endButton>
+
+        <f:SimpleForm >
+            <Input id="txtPayoutID_Provision" value="{oModel>/PayoutProvison}" visible="false"/>
+            <Input id="txtVentureID_Provision" value="{oModel>/VentureProvison}" visible="false"/>
+            <Label text="{i18n>ProvisionType}" />
+            <Input id="wbsid" value="{i18n>WBS}" editable="false" />
+            <Label text="{i18n>ProvisionGroupID}" />
+            <Input id="txtProvisionGroupID" value="{oModel>/MaxPenaltyGroupID}" editable="false"/>
+            <Label text="{i18n>ProvisionGroupDescription}" required="true"/>
+            <Input id="txtProvisionGroupDesc" value=""/>
+
+        <Label visible="false"/>
+					<CheckBox text="{i18n>CarriedInterest}" select="onpressradio" id="checkbox"/>
+                     <Input id="CarriedInterest" value=""
+ visible="false" liveChange="handleLiveChange" maxLength="10" valueState="Information" valueStateText="Please enter a value less than or equal to 1.00000000 in the 'Carried Interest %' field"/>
+
+            <Label text="{i18n>ProvisionStatus}" />
+            <ComboBox filterSecondaryValues= "true" id="payoutstatus" items="{path: 'oModel>/PayoutAddStatus/data'}" showSecondaryValues="true" required="true">
+                <core:ListItem text="{oModel>STATUS}" key="{oModel>STATUS}" additionalText="{oModel>STATUS_CODE}"/>
+            </ComboBox>
+            <Label text="{i18n>BeginDate}" required="true"/>
+                        <DatePicker id="startdateadd" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy"/>
+            <!-- <DatePicker id="startdate" valueFormat="MM-dd-yyyy" displayFormat="MM-dd-yyyy" value="{oModel>/BeginDate}" minDate="{path:'oModel>/payoutviewsummary/bdate', formatter: '.formatter.getFormatDate'}" maxDate="{path:'oModel>/payoutviewsummary/edate', formatter: '.formatter.getFormatDate'}" /> -->
+            <Label text="{i18n>EndDate}" required="true"/>
+                        <DatePicker id="enddateadd" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy"/>
+            <!-- <DatePicker id="enddate" valueFormat="MM-dd-yyyy" displayFormat="MM-dd-yyyy" value="{oModel>/EndDate}" minDate="{path:'oModel>/payoutviewsummary/bdate', formatter: '.formatter.getFormatDate'}" maxDate="{path:'oModel>/payoutviewsummary/edate', formatter: '.formatter.getFormatDate'}"/> -->
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

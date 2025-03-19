@@ -1,0 +1,744 @@
+<mvc:View 
+controllerName="payoutdev.controller.monthly_process_job" 
+height="100%"
+xmlns:table="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar">
+
+     <f:FlexibleColumnLayout layout="{/layout}">
+        <f:beginColumnPages>
+         <f:DynamicPage showFooter="true">
+                <!-- DynamicPage Title -->
+                <f:title>
+                    <f:DynamicPageTitle>
+                        <f:heading>
+                            <m:Title
+                                text="Management Approval"
+                                level="H3"
+                            />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <f:content>
+                            <fb:FilterBar 
+                                id="filterbar"
+                                reset="onResetfilter"
+                                search="onSearch"
+                                useToolbar="false"
+                                showGoOnFB="true"
+                                showClearOnFB="true"
+                                class="sapUiSmallMarginBottom"
+                                clear="onResetfilter"
+                            >
+                                <fb:filterItems>
+                                 <fb:FilterItem
+                                        name="Select Method"
+                                        label="Select Method"
+                                    >
+                                        <fb:control>
+                                      <m:ComboBox
+                                                id="method"
+                                                selectedKey="Management Approval"
+                                                selectionChange="onChangeMethod"
+                                                valueState="Success"
+                                                valueStateText="Please select the Method"
+                                            >
+                                                <core:ListItem
+                                                    text="Management Approval"
+                                                    key="Management Approval"
+                                                />
+                                                <core:ListItem
+                                                    text="Status Review"
+                                                    key="Status Review"
+                                                />
+                                            </m:ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+                                <fb:FilterItem
+                                        id="filterSource"
+                                        name="Source"
+                                        label="Source"
+                                        visible="true"
+                                    >
+                                        <fb:control>
+                                            <!-- <m:ComboBox id="source" items="{path: 'oModelLoadSource>/'}" showSecondaryValues="false" selectionChange="onChangeSource" valueState="Warning" valueStateText="Please select the Source">
+                                        <core:ListItem text="{oModelLoadSource>}" key="{oModelLoadSource>}" />
+                                    </m:ComboBox> -->
+                                     <m:ComboBox
+                                                id="source"
+                                                selectionChange="onChangeSource"
+                                                valueState="Warning"
+                                                valueStateText="Please select the Source"
+                                            >
+                                                <core:ListItem
+                                                    text="MANUAL"
+                                                    key="MANUAL"
+                                                />
+                                                <core:ListItem
+                                                    text="JOB_SCHEDULE"
+                                                    key="JOB_SCHEDULE"
+                                                />
+                                            </m:ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem
+                                        id="filterGroupid"
+                                        name="Group ID"
+                                        label="Group ID"
+                                        visible="true"
+                                    >
+                                        <fb:control>
+                                            <!-- <m:Input
+                                                id="processid"
+                                                type="Text"
+                                                placeholder="Enter a Process Id"
+                                                showValueHelp="true" 
+                                                valueHelpIconSrc="sap-icon://value-help"
+                                                valueHelpRequest="onProcessList"
+                                            /> -->
+
+                                            <m:MultiComboBox
+                                                id="groupid"
+                                                items="{path: 'oModelLoadGroup>/data'}"
+                                                showSecondaryValues="true"
+                                                selectionFinish="onChangeGroupID"
+                                                valueState="Warning"
+                                                valueStateText="Please select the group to view below data"
+                                            >
+                                                <core:ListItem
+                                                    text="{oModelLoadGroup>GROUP_ID}"
+                                                    key="{oModelLoadGroup>GROUP_ID}"
+                                                    additionalText="{oModelLoadGroup>PROCESSING_MONTH}"
+                                                />
+                                            </m:MultiComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+                                </fb:filterItems>
+                            </fb:FilterBar>
+                        </f:content>
+                    </f:DynamicPageHeader>
+                </f:header>
+
+                <f:content>
+                <m:App>
+                        <m:pages>
+                            <m:Page showHeader="false">
+                                <table:TreeTable
+                                    id="treeTable"
+                                    selectionMode="None"
+                                    visibleRowCount="20"
+                                    rows="{path: 'oModelGetGroup>/data', parameters: {'arrayNames':['PAYOUT']}}"
+                                    ariaLabelledBy="title"
+                                    visible="true"
+                                >
+                                    <table:extension>
+                                        <m:OverflowToolbar style="Clear">
+                                            <m:Title
+                                                id="title"
+                                                text="{i18n>MonthlyProcessDisplay}"
+                                            />
+                                            <m:ToolbarSpacer />
+                                            <!-- <m:Button icon="sap-icon://save" text="Save Comments" press="onSaveComments"/> -->
+                                            <m:Button
+                                                icon="sap-icon://refresh"
+                                                press="onRefresh"
+                                            />
+                                            <m:Button
+                                                tooltip="{i18n>Collapseall}"
+                                                press="onCollapseAll"
+                                                icon="sap-icon://collapse-all"
+                                            />
+                                            <m:Button
+                                                tooltip="{i18n>Expandall}"
+                                                press="onExpandFirstLevel"
+                                                icon="sap-icon://expand-all"
+                                            />
+                                        </m:OverflowToolbar>
+                                    </table:extension>
+                                    <table:noData>
+                                        <m:IllustratedMessage />
+                                    </table:noData>
+    <table:columns>
+      <table:Column width="7rem" hAlign="End" filterProperty="GROUP_ID" sortProperty="GROUP_ID">
+        <table:label>
+          <m:Label text="Group ID" />
+        </table:label>
+        <table:template>
+          <m:Text text="{oModelGetGroup>GROUP_ID}" />
+        </table:template>
+      </table:Column>
+      
+      <table:Column width="7rem" filterProperty="PAYOUT_ID" sortProperty="PAYOUT_ID" hAlign="End">
+        <table:label >
+          <m:Label text="Payout ID" />
+        </table:label>
+        <table:template>
+          <m:Text text="{oModelGetGroup>PAYOUT_ID}" />
+        </table:template>
+      </table:Column>
+
+       <table:Column width="7rem" filterProperty="MONTH_YEAR" sortProperty="MONTH_YEAR" hAlign="End">
+        <table:label>
+          <m:Label text="Accounting Month" wrapping="true"/>
+        </table:label>
+        <table:template>
+          <!-- <m:Text text="{oModelGetGroup>MONTH_YEAR}" /> -->
+           <m:Text text="{path: 'oModelGetGroup>MONTH_YEAR', formatter: '.formatter.formatMonthYear'}" />
+        </table:template>
+      </table:Column>
+
+      <table:Column width="7rem" hAlign="End" filterProperty="PAYOUT_CURRENT_BALANCE" sortProperty="PAYOUT_CURRENT_BALANCE">
+        <table:label>
+          <m:Label text="Payout Current Balance" wrapping="true"/>
+        </table:label>
+        <table:template>
+          <!-- <m:Text text="{oModelGetGroup>PAYOUT_CURRENT_BALANCE}" /> -->
+          <m:Text text="{path: 'oModelGetGroup>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+        </table:template>
+      </table:Column>
+
+       <table:Column width="9rem" hAlign="Begin" filterProperty="SOURCE" sortProperty="SOURCE">
+        <table:label>
+          <m:Label text="Source" wrapping="true"/>
+        </table:label>
+        <table:template>
+          <m:Text text="{oModelGetGroup>SOURCE}" />
+        </table:template>
+      </table:Column>
+
+      <table:Column width="7rem" hAlign="Center" filterProperty="Approve" sortProperty="Approve">
+        <table:label>
+          <m:Label text="Approve" />
+        </table:label>
+        <table:template>
+          <m:CheckBox selected="{oModelGetGroup>Approve}" select="onApproveGroupSelect" />
+        </table:template>
+      </table:Column>
+
+      <table:Column width="7rem" hAlign="Center" filterProperty="FurtherReview" sortProperty="FurtherReview">
+        <table:label>
+          <m:Label text="Further Review Required" wrapping="true"/>
+        </table:label>
+        <table:template>
+          <m:CheckBox selected="{oModelGetGroup>FurtherReview}" select="onFurtherReviewSelect"/>
+        </table:template>
+      </table:Column>
+
+      <table:Column width="10rem" hAlign="Begin" >
+        <table:label>
+          <m:Label text="Comment" />
+        </table:label>
+        <table:template>
+          <m:TextArea
+      value="{oModelGetGroup>COMMENTS}"
+      editable="{= ${oModelGetGroup>FurtherReview} ? true : false }"
+      rows="2"
+      growing="true"
+      width="100%" />
+        </table:template>
+      </table:Column>
+
+
+                            <table:Column width="7rem" hAlign="Begin" filterProperty="COMPANY_CODE" sortProperty="COMPANY_CODE">
+                                <m:Label
+                                    text="{i18n>CompanyCode}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>COMPANY_CODE}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="7rem" hAlign="End" filterProperty="EXPENSE_VENTURE" sortProperty="EXPENSE_VENTURE">
+                                <m:Label
+                                    text="{i18n>ExpenseVenture}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>EXPENSE_VENTURE}"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            
+                            <table:Column width="7rem" hAlign="End" filterProperty="REVENUE_VENTURE" sortProperty="REVENUE_VENTURE">
+                                <m:Label
+                                    text="{i18n>RevenueVenture}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>REVENUE_VENTURE}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="9rem" hAlign="End" filterProperty="PAYOUT_BEGINING_BALANCE" sortProperty="PAYOUT_BEGINING_BALANCE">
+                                <m:Label
+                                    text="{i18n>PayoutBeginingBalance}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>PAYOUT_BEGINING_BALANCE}"
+                                    /> -->
+                                    <m:Text text="{path: 'oModelGetGroup>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="9rem" hAlign="End" filterProperty="ADJUSTMENT_BALANCE" sortProperty="ADJUSTMENT_BALANCE">
+                                <m:Label
+                                    text="{i18n>AdjustedBalance}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>ADJUSTMENT_BALANCE}"
+                                    /> -->
+                                    <m:Text text="{path: 'oModelGetGroup>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="9rem" hAlign="End" filterProperty="PENALTY_TOTAL" sortProperty="PENALTY_TOTAL">
+                                <m:Label
+                                    text="Total"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>PENALTY_TOTAL}"
+                                    /> -->
+                                    <m:Text text="{path: 'oModelGetGroup>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+                            <table:Column width="9rem" hAlign="End" filterProperty="REVENUE" sortProperty="REVENUE">
+                                <m:Label
+                                    text="{i18n>Revenue}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>REVENUE}"
+                                    /> -->
+                                    <m:Text text="{path: 'oModelGetGroup>REVENUE', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="9rem" hAlign="End" filterProperty="PAYOUT_CURRENT_BALANCE" sortProperty="PAYOUT_CURRENT_BALANCE">
+                                <m:Label
+                                    text="{i18n>PayoutCurrentBalance}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>PAYOUT_CURRENT_BALANCE}"
+                                    /> -->
+                                    <m:Text text="{path: 'oModelGetGroup>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- <table:Column width="7rem">
+                                <m:Label
+                                    text="{i18n>Status}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>STATUS}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="7rem">
+                                <m:Label
+                                    text="{i18n>PayoutType}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>PAYOUT_TYPE}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="7rem">
+                                <m:Label
+                                    text="{i18n>BeginDate}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>BEGIN_DATE}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="7rem">
+                                <m:Label
+                                    text="{i18n>EndDate}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>END_DATE}"
+                                    />
+                                </table:template>
+                            </table:Column> -->
+
+                            <table:Column width="7rem" hAlign="End" filterProperty="PARTNER_ID" sortProperty="PARTNER_ID">
+                                <m:Label
+                                    text="{i18n>PartnerID}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Link
+                                        text="{oModelGetGroup>PARTNER_ID}"
+                                        press="handleItemPress"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="11rem" hAlign="Begin" filterProperty="PARTNER_DESCRIPTION" sortProperty="PARTNER_DESCRIPTION">
+                                <m:Label
+                                    text="{i18n>PartnerName}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Link
+                                        text="{oModelGetGroup>PARTNER_DESCRIPTION}"
+                                        press="handleItemPress"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column width="9rem" hAlign="End" filterProperty="GROSS_PRE_PENALTY_SUB_TOTAL" sortProperty="GROSS_PRE_PENALTY_SUB_TOTAL">
+                                <m:Label
+                                    text="{i18n>GrossPrePenaltyTotal}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Link
+                                        text="{oModelGetGroup>GROSS_PRE_PENALTY_SUB_TOTAL}"
+                                        press="handleItemPress"
+                                    /> -->
+                                    <m:Link press="handleItemPress" text="{path: 'oModelGetGroup>GROSS_PRE_PENALTY_SUB_TOTAL', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="7rem" hAlign="End" filterProperty="PENALTY_TOTAL_2" sortProperty="PENALTY_TOTAL_2">
+                                <m:Label
+                                    text="Total"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Link
+                                        text="{oModelGetGroup>PENALTY_TOTAL_2}"
+                                        press="handleItemPress"
+                                    /> -->
+                                    <m:Link press="handleItemPress" text="{path: 'oModelGetGroup>PENALTY_TOTAL_2', formatter: '.formatter.formatCurrency'}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column width="9rem" hAlign="Begin" filterProperty="CREATED_BY" sortProperty="CREATED_BY">
+                                <m:Label
+                                    text="{i18n>Createdby}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <m:Text
+                                        text="{oModelGetGroup>CREATED_BY}"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column width="9rem" hAlign="End" filterProperty="CREATED_DATE" sortProperty="CREATED_DATE">
+                                <m:Label
+                                    text="{i18n>Createdat}"
+                                    wrapping="true"
+                                />
+                                <table:template>
+                                    <!-- <m:Text
+                                        text="{oModelGetGroup>CREATED_DATE_FORMAT}"
+                                    /> -->
+                                     <m:Text text="{path: 'oModelGetGroup>CREATED_DATE', formatter: '.formatter.formatDateTime'}" />
+                                </table:template>
+                            </table:Column>
+    </table:columns>
+
+  </table:TreeTable>
+  
+                            </m:Page>
+                            <m:Page />
+                        </m:pages>
+                    </m:App>
+
+                                                              </f:content>
+           
+        <f:footer>
+            <m:Bar id="footerbar" visible="false">
+                <m:contentLeft>
+                    <m:ToolbarSpacer/>
+                    <m:Button text="Approve" type="Success" press="onPressApprove" visible="true"/>
+                </m:contentLeft>
+            </m:Bar>
+        </f:footer>
+ </f:DynamicPage>
+     </f:beginColumnPages>
+        <f:midColumnPages>
+            <mvc:View
+                displayBlock="true"
+                controllerName="payoutdev.controller.End"
+                height="100%"
+                xmlns:mvc="sap.ui.core.mvc"
+                xmlns="sap.f"
+                xmlns:table="sap.ui.table"
+                xmlns:m="sap.m"
+            >
+                <DynamicPage toggleHeaderOnTitleClick="false">
+                    <title>
+                        <DynamicPageTitle>
+                            <heading>
+                                <m:FlexBox
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <m:Title
+                                        text="Process Details"
+                                        wrapping="true"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                </m:FlexBox>
+                            </heading>
+
+                            <navigationActions>
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://full-screen"
+                                    press="handleFullScreen"
+                                    tooltip="Enter Full Screen Mode"
+                                    visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"
+                                />
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://exit-full-screen"
+                                    press="handleExitFullScreen"
+                                    tooltip="Exit Full Screen Mode"
+                                    visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"
+                                />
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://decline"
+                                    press="handleClose"
+                                    tooltip="Close end column"
+                                    visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"
+                                />
+                            </navigationActions>
+                        </DynamicPageTitle>
+                    </title>
+                    <content>
+                        <table:TreeTable
+                            id="lineitemstable"
+                            rows="{path: 'oModelgetwbsrecords_re>/'}"
+                            visibleRowCount="25"
+                            selectionMode="None"
+                        >
+                            <table:extension>
+                                <m:OverflowToolbar>
+                                    <m:Title
+                                        text="Total Records : {oModelgetwbstotal_records>/total_records}"
+                                    />
+                                    <m:ToolbarSpacer />
+                                    <m:Label
+                                        id="idButtonLabel"
+                                        text="{oView>/currentRange}"
+                                    />
+                                    <m:Button
+                                        tooltip="{i18n>Back}"
+                                        enabled="false"
+                                        press="onBackPage"
+                                        id="idBtnBackFetch"
+                                        icon="sap-icon://close-command-field"
+                                    />
+                                    <m:Button
+                                        tooltip="{i18n>Next}"
+                                        id="idBtnNextFetch"
+                                        press="onNextPage"
+                                        icon="sap-icon://open-command-field"
+                                    />
+                                    <m:Button
+                                        tooltip="{i18n>Export}"
+                                        press="onExportLineItems"
+                                        type="Accept"
+                                        icon="sap-icon://download-from-cloud"
+                                    />
+                                </m:OverflowToolbar>
+                            </table:extension>
+                            <table:columns>
+                               
+                                <table:Column width="7rem" hAlign="Begin" filterProperty="PROVISION_TYPE" sortProperty="PROVISION_TYPE">
+                                    <m:Label
+                                        text="{i18n>ProvisionType}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>PROVISION_TYPE}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="7rem" hAlign="Begin" filterProperty="WBS" sortProperty="WBS">
+                                    <m:Label
+                                        text="{i18n>WBS}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>WBS}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="11rem" hAlign="Begin" filterProperty="WBS_DESCRIPTION" sortProperty="WBS_DESCRIPTION">
+                                    <m:Label
+                                        text="{i18n>WBSDescription}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>WBS_DESCRIPTION}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="7rem" hAlign="End" filterProperty="GL_ACCOUNT" sortProperty="GL_ACCOUNT">
+                                    <m:Label
+                                        text="{i18n>GLAccount}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>GL_ACCOUNT}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="7rem" hAlign="End" filterProperty="AMOUNT" sortProperty="AMOUNT">
+                                    <m:Label
+                                        text="{i18n>Amount}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>AMOUNT}"
+                                        /> -->
+                                        <m:Text text="{path: 'oModelgetwbsrecords_re>AMOUNT', formatter: '.formatter.formatCurrency'}" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="11rem" hAlign="End" filterProperty="EQUITY_GROUP_ID" sortProperty="EQUITY_GROUP_ID">
+                                    <m:Label
+                                        text="{i18n>EquityGroupID}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>EQUITY_GROUP_ID}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="7rem" hAlign="End" filterProperty="EQSHARE" sortProperty="EQSHARE">
+                                    <m:Label
+                                        text="{i18n>EQShare}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>EQSHARE}"
+                                        /> -->
+                                        <m:Text text="{ path: 'oModelgetwbsrecords_re>EQSHARE', formatter: '.formatter.formatInterestPercentage' }"/>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="7rem" hAlign="End" filterProperty="INTEREST_TYPE" sortProperty="INTEREST_TYPE">
+                                    <m:Label
+                                        text="{i18n>InterestType}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>INTEREST_TYPE}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="11rem" hAlign="End" filterProperty="VALUE" sortProperty="VALUE">
+                                    <m:Label
+                                        text="CI Partner Share"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>VALUE}"
+                                        /> -->
+                                        <m:Text text="{path: 'oModelgetwbsrecords_re>VALUE', formatter: '.formatter.formatCurrency'}" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="9rem" hAlign="End" filterProperty="PENALTY_PERCENTAGE" sortProperty="PENALTY_PERCENTAGE">
+                                    <m:Label
+                                        text="{i18n>PenaltyPercentage}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>PENALTY_PERCENTAGE}"
+                                        /> -->
+                                        <m:Text text="{ path: 'oModelgetwbsrecords_re>PENALTY_PERCENTAGE', formatter: '.formatter.formatInterestPercentage' }"/>
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="9rem" hAlign="End" filterProperty="Calculation" sortProperty="Calculation">
+                                    <m:Label
+                                        text="Owner Total"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>Calculation}"
+                                        /> -->
+                                        <m:Text text="{path: 'oModelgetwbsrecords_re>Calculation', formatter: '.formatter.formatCurrency'}" />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column width="9rem" hAlign="End" filterProperty="DOCUMENT_POSTING_DATE" sortProperty="DOCUMENT_POSTING_DATE">
+                                    <m:Label
+                                        text="{i18n>PostingDateintheDocument}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>DOCUMENT_POSTING_DATE}"
+                                        /> -->
+                                         <m:Text text="{path: 'oModelgetwbsrecords_re>DOCUMENT_POSTING_DATE', formatter: '.formatter.formatDate'}" />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:TreeTable>
+                    </content>
+                </DynamicPage>
+            </mvc:View>
+        </f:midColumnPages>
+        <!-- <f:endColumnPages> 
+        		</f:endColumnPages>  -->
+    </f:FlexibleColumnLayout>
+</mvc:View>

@@ -1,0 +1,233 @@
+<mvc:View
+    controllerName="payoutdev.controller.security_role"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    xmlns:rm="sap.ui.table.rowmodes"
+>
+    <Page
+        showHeader="true"
+        title="Security Roles"
+    >
+        <content>
+            <HBox
+                class="sapUiMediumMarginTop sapUiMediumMarginBegin  sapUiMediumMarginBottom"
+                alignContent="Center"
+            >
+                <Label text="Select Security Role" />
+                <ComboBox
+                    width="20rem"
+                    class="sapUiMediumMarginBegin"
+                    id="idComboRoleSelect"
+                    selectedKey="{/SelectedProduct}"
+                    change="onChangeRole"
+                    items="{path: 'oModel>/oSecurityRolesListData'}"
+                >
+                    <core:Item
+                        key="{oModel>BTP_DESCRIPTION}"
+                        text="{oModel>ROLE_DESCRIPTION}"
+                    />
+                </ComboBox>
+            </HBox>
+
+            <table:TreeTable
+                visible="false"
+                id="treeTable"
+                rowMode="Auto"
+                rows="{path: 'oModel>/selectedParentDetails', parameters: {arrayNames: ['Child'],  numberOfExpandedLevels: 1}}"
+                selectionMode="None"
+                enableColumnReordering="true"
+                rowActionCount="20"
+                class="sapUiSmallMargin"
+                width="98%"
+            >
+                <table:rowMode>
+                    <rm:Auto
+                        minRowCount="10"
+                        maxRowCount="20"
+                    />
+                </table:rowMode>
+                <table:extension>
+                    <OverflowToolbar style="Clear">
+                        <Title
+                            id="title"
+                            text=""
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Create"
+                            type="Emphasized"
+                            press="onCreate"
+                            visible="false"
+                        />
+                        <Button
+                            text="Delete"
+                            type="Emphasized"
+                            press="onDelete"
+                            visible="false"
+                        />
+                        <Button
+                            id="idEditButton"
+                            text="Edit"
+                            type="Emphasized"
+                            press="onEdit"
+                            visible="{oModel>/oUserPermissions/ADMIN_SECURITY_ROLES_EDIT_STATUS}"
+                        />
+                        <Button
+                            id="idSaveButton"
+                            text="Save"
+                            type="Emphasized"
+                            press="onSaveTable"
+                            visible="false"
+                        />
+                        <Button
+                            id="idCancelButton"
+                            text="Cancel"
+                            type="Reject"
+                            press="onCancelTable"
+                            visible="false"
+                        />
+                    </OverflowToolbar>
+                </table:extension>
+                <table:columns>
+                    <table:Column label="Name">
+                        <table:template>
+                            <Text text="{oModel>MENU_DESCRIPTION}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Menu">
+                        <table:template>
+                            <Text text="{oModel>ACTION_DESCRIPTION}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column label="Create">
+                        <table:template>
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>CREATE_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>CREATE_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>CREATE_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                            <!-- <CheckBox selected="{= ${oModel>CREATE_STATUS} === true }"   valueState="Success" editable="{oModel>/oSecurityRoleEnableEdit}" /> -->
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Read">
+                        <table:template>
+                            <!-- <CheckBox selected="{= ${oModel>OVERALL_STATUS} === true }" editable="{oModel>/oSecurityRoleEnableEdit}"  /> -->
+                            <!-- <core:Icon src="{= ${oModel>OVERALL_STATUS} === true ? 'sap-icon://accept' : 'sap-icon://decline'}" color="{= ${oModel>OVERALL_STATUS} === true ? 'green' : 'red'}"/> -->
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>READ_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>READ_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>READ_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Edit">
+                        <table:template>
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>EDIT_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>EDIT_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>EDIT_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                            <!-- <CheckBox selected="{= ${oModel>EDIT_STATUS}=== true }" editable="{oModel>/oSecurityRoleEnableEdit}"  /> -->
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Delete">
+                        <table:template>
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>DELETE_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>DELETE_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>DELETE_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Download">
+                        <table:template>
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>DOWNLOAD_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>DOWNLOAD_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>DOWNLOAD_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                    <table:Column label="Upload">
+                        <table:template>
+                            <HBox>
+                                <Text
+                                    text="N/A"
+                                    visible="{= ${oModel>UPLOAD_STATUS} === null }"
+                                />
+                                <Switch
+                                    type="AcceptReject"
+                                    state="{oModel>UPLOAD_STATUS}"
+                                    enabled="{oModel>/oSecurityRoleEnableEdit}"
+                                    visible="{= ${oModel>UPLOAD_STATUS} !== null &amp;&amp; ${oModel>ACTION_DESCRIPTION} ? true : false }"
+                                >
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </HBox>
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:TreeTable>
+        </content>
+    </Page>
+</mvc:View>

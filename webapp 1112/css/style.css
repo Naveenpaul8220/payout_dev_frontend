@@ -1,0 +1,166 @@
+/* Enter your custom styles here */
+.idAccountComboGlLink {
+    bottom: 0px;
+ }
+
+
+ .payoutchange
+{
+padding-right: 35px;
+display: flex;
+flex-direction: row-reverse;
+}
+
+.sapUiUserSelectable
+{
+    bottom: auto !important;
+}
+
+.sapUiShd
+{
+    bottom: auto !important;  
+}
+
+.labelGLText 
+{
+    margin-top: 8px !important;
+}
+
+.provisiontableclass
+{
+    margin-left: auto !important;
+
+}
+.tableinsert
+{
+    position: fixed !important;
+    padding-right: 50px !important;
+}
+
+.tabledisplay
+{
+    display: contents !important;
+    padding-right: 0px !important;
+}
+
+.tablepaddingpayout
+{
+    padding:0rem !important;
+}
+
+.vBOXpadding
+{
+    padding-left:20px !important;
+}
+
+/* tr[aria-level="1"] {
+    background-color: lightgray;
+}
+
+.sapUiTableHeaderDataCell {
+    background-color: rgb(178, 213, 245);
+ } */
+
+ /* tr[aria-level="1"] {
+    background-color: lightgray;
+} */
+
+div[aria-level='2'] {
+    pointer-events: none !important;
+}
+ 
+/* div[aria-level='2'].sapUiTableRowHdr::before {
+    border: none !important;
+} */
+
+.sapUiTableHeaderDataCell {
+    background-color:lightgray;
+ }
+ 
+ /* .sapMColumnHeader {
+    background-color:lightgray;
+ } */
+
+ .customSelect {
+    width: 50px; /* Set the desired width */
+    height: 215px; /* Set the desired height */
+   
+ }
+
+ .weeklyselect {
+    width: 90px; /* Set the desired width */
+    height: 125px; /* Set the desired height */
+ }
+
+ .monthselect {
+    width: 90px; /* Set the desired width */
+    height: 215px; /* Set the desired height */
+ }
+
+ .yearselect {
+        width: 70px; /* Set the desired width */
+        height: 215px; /* Set the desired height */
+ }
+
+ .onExpense {
+    margin-top: 0rem !important;
+ }
+
+ .sapUi-Std-PaddingXL {
+     padding-left: 0rem !important;
+     padding-right: 0rem !important;
+}
+
+/* .sapUiSizeCompact .sapUxAPObjectPageSectionHeader {
+    height: 0rem !important;
+} */
+
+
+.clock-label {
+    font-size: 1rem;
+    text-align: center;
+}
+
+.sapMTB-Transparent-CTX .sapMText {
+    color: red;
+}
+
+.highlight {
+    color: red;
+}
+
+.greenCheckBox .sapMCbBg {
+    background-color: green !important;
+}
+
+.redCheckBox .sapMCbBg {
+    background-color: red !important;
+}
+
+.resultCountCss .sapMObjStatusInverted .sapMObjStatusText {
+    font-size: 0.9rem !important;
+}
+
+.resultCountCss .sapMObjStatusInverted:not(.sapMObjectStatusLarge) .sapMObjStatusText  {
+    font-size: smaller !important;
+}
+
+.resultCountCss .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusText, .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusIcon {
+ 
+    font-size: 0.9rem !important;
+}
+.resultCountCss .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusIcon, .sapMObjStatusInverted.sapMObjStatusInformation .sapMObjStatusText {
+    font-size: 0.9rem !important;
+}
+
+.customWidth {
+    width: 7rem !important; /* Adjust the width as per your requirement */
+}
+
+.boldHeaderTable .sapMColumnHeader {
+    font-weight: bold;
+}
+
+.boldText {
+    font-weight: bold;
+}

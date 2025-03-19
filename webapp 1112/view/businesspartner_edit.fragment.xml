@@ -1,0 +1,49 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="businesspartner_edit" title="Payout Contact Information Update" contentWidth="25%">
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveBusinessPartnerEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseBusinessPartnerEdit" type="Reject"/>
+        </endButton>
+                    <f:SimpleForm>
+
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idcompanycode" value="{oModel>/companyCode}" editable="false"/>
+
+                        <Label text="{i18n>JVBPNumber}" />
+                        <Input id="idjvnum" value="{oModel>/JVBPnum}" editable="false"/>
+
+                        <Label text="{i18n>Name1}" />
+                        <Input id="idname1" value="{oModelPraBADetails>/NAME_1}"/>
+
+                        <Label text="{i18n>Name2}" />
+                        <Input id="idname2" value="{oModelPraBADetails>/NAME_2}"/>
+
+                        <Label text="{i18n>Name3}" />
+                        <Input id="idname3" value="{oModelPraBADetails>/NAME_3}"/>
+
+                        <Label text="{i18n>EMail}" />
+                        <Input id="idemail" value="{oModelPraBADetails>/E_MAIL}"/>
+
+                        <Label text="{i18n>Address1}" />
+                        <Input id="idaddress1" value="{oModelPraBADetails>/ADDRESS_1}"/>
+
+                        <Label text="{i18n>Address2}" />
+                        <Input id="idaddress2" value="{oModelPraBADetails>/ADDRESS_2}"/>
+
+                        <Label text="{i18n>City}" />
+                        <Input id="idcity" value="{oModelPraBADetails>/CITY}"/>
+
+                        <Label text="{i18n>State}" />
+                        <Input id="idstate" value="{oModelPraBADetails>/STATE}"/>
+
+                        <Label text="{i18n>PostalCode}" />
+                        <Input id="idpostalcode" value="{oModelPraBADetails>/POSTAL_CODE}"/>
+
+                        <Label text="{i18n>Country}" />
+                        <Input id="idcountry" value="{oModelPraBADetails>/COUNTRY}"/>
+                        
+                    </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

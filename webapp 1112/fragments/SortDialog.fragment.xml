@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<ViewSettingsDialog
+		confirm="handleSortDialogConfirm">
+		<sortItems>
+			<ViewSettingsItem text="Payout ID" key="PAYOUT_ID" selected="true" />
+			<ViewSettingsItem text="Expense Venture" key="EXPENSE_VENTURE" />
+			<ViewSettingsItem text="Revenue Venture" key="REVENUE_VENTURE" />
+			<ViewSettingsItem text="Begin Date" key="BEGIN_DATE" />
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,56 @@
+<mvc:View controllerName="payoutdev.controller.admin_alert" height="100%" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f">
+    <f:DynamicPage id="dynamicPageId">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<Title text="{i18n>AlertMessages}" level="H3"/>
+					</f:heading>
+                <f:actions>
+                    <ToolbarSpacer/>
+                    <Button tooltip="{i18n>Add}" icon="sap-icon://add" type="Accept" press="onPressAdd" visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_CREATE_STATUS}"/>
+                    <Button tooltip="{i18n>Edit}" icon="sap-icon://edit" type="Accept" press="onEdit" id="edit" enabled="false" visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_EDIT_STATUS}"/>
+                    <Button tooltip="{i18n>Delete}" icon="sap-icon://delete" type="Reject" press="onDelete" id="delete" enabled="false" visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_DELETE_STATUS}"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <Table alternateRowColors="true" width="50%" items="{path:'oModelAlertData>/data'}">
+            <noData>
+                        <IllustratedMessage />
+                    </noData>
+                <columns>
+                    <Column hAlign="End" width="9rem">
+                        <Text text="{i18n>AlertMessageID}"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="{i18n>AlertTypeID}"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="{i18n>AlertMessage}"/>
+                    </Column>
+                    <Column>
+                        <Text text="{i18n>ResponseCode}"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="{i18n>Status}"/>
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="{i18n>CreatedDate}"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onPressLineItem">
+                        <cells>
+                            <Text text="{oModelAlertData>ALERT_MESSAGES_ID}"/>
+                            <Text text="{oModelAlertData>MESSAGE_TYPE}"/>
+                            <Text text="{oModelAlertData>ALERT_MESSAGE}"/>
+                            <Text text=""/>
+                            <Text text="{oModelAlertData>STATUS}"/>
+                            <Text text="{oModelAlertData>CREATED_DATE_FORMAT}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

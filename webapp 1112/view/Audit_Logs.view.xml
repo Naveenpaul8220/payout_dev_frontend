@@ -1,0 +1,156 @@
+<mvc:View controllerName="payoutdev.controller.Audit_Logs" height="100%" 
+    xmlns:t="sap.ui.table" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar">
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<Title text="Audit Logs" level="H3"/>
+					</f:heading>
+                <!-- <f:actions>
+                    <ToolbarSpacer/>
+                    <Button tooltip="{i18n>Add}" icon="sap-icon://add" type="Accept" press="onPressAdd"/>
+                    <Button tooltip="{i18n>Edit}" icon="sap-icon://edit" type="Accept" press="onEdit" id="edit" enabled="false"/>
+                    <Button tooltip="{i18n>Delete}" icon="sap-icon://delete" type="Reject" press="onDelete" id="delete" enabled="false"/>
+                </f:actions> -->
+            </f:DynamicPageTitle>
+        </f:title>
+         <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <f:content>
+                    <fb:FilterBar id="filterbar" reset="onResetfilter" search="onSearch" useToolbar="false" showGoOnFB="true" showClearOnFB="true" clear="onResetfilter">
+                        <fb:filterItems>
+                            <fb:FilterItem name="Search" label="Search">
+                                <fb:control>
+                                   <SearchField liveChange=".onSearchField" width="10%" enableSuggestions="true"/>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <!-- <fb:FilterItem name="Posting Month" label="Posting Month">
+                                <fb:control>
+                                    <m:DatePicker id="postingmonth" placeholder="Posting Month" displayFormat="MM/yyyy" valueFormat="yyyy/MM"/>
+                                </fb:control>
+                            </fb:FilterItem> -->
+      <fb:FilterItem name="Created Date" label="CreatedDate">
+                        <fb:control>
+                            <DateRangeSelection id="idIssueDate1" showCurrentDateButton="true" showFooter="true" placeholder="Search Created Date" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                   
+                          
+
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <!-- <Table alternateRowColors="true" items="{path:'oModelLogs>/'}" id="auditlogs">
+             <headerToolbar>
+                                          <OverflowToolbar>
+                                            <content>
+                                        
+                                                <ToolbarSpacer/>
+                                            <Button icon="sap-icon://download-from-cloud" press="onPressExport"/>
+                                             </content>
+                                        </OverflowToolbar>
+                                        
+                                        </headerToolbar>
+                <columns>
+                    <Column visible="false">
+                        <Text text="Log ID"/>
+                    </Column>
+                    <Column width="10%">
+                        <Text text="Request Mode"/>
+                    </Column>
+                    <Column width="50%">
+                        <Text text="Description"/>
+                    </Column>
+                    <Column width="15%">
+                        <Text text="Created By"/>
+                    </Column>
+                    <Column width="25%">
+                        <Text text="Created At"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem >
+                        <cells>
+                            <Text text="{oModelLogs>LOG_ID}"/>
+                            <Text text="{oModelLogs>REQUEST_MODE}"/>
+                            <Text text="{oModelLogs>DESCRIPTION}"/>
+                            <Text text="{oModelLogs>CREATED_BY}"/>
+                            <Text text="{oModelLogs>CREATED_AT}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table> -->
+
+            <t:Table id="auditlogs" selectionMode="None" visibleRowCount="20" rows="{path:'oModelLogs>/'}">
+                <t:extension>
+                    <OverflowToolbar>
+                        <content>
+                        <!-- <SearchField liveChange=".onSearch" width="10%" enableSuggestions="true"/> -->
+                        <ToolbarSpacer/>
+                        <Label id="idButtonLabel" text="{oView>/currentRange}"/>
+                            <Button tooltip="{i18n>Back}" enabled="false" press="onBackPage" id="idBtnBackFetch" icon="sap-icon://close-command-field"/>
+                            <!-- <Input value="" width="3%"/> -->
+                            <Button tooltip="{i18n>Next}" id="idBtnNextFetch" press="onNextPage" icon="sap-icon://open-command-field"/>
+                            <Button icon="sap-icon://refresh" press="onPressRefresh" type="Emphasized"/>
+                            <Button icon="sap-icon://download-from-cloud" press="onPressExport" type="Accept"/>
+                        </content>
+                    </OverflowToolbar>
+                </t:extension>
+                <t:noData>
+                        <IllustratedMessage />
+                    </t:noData>
+                <t:columns>
+                  <t:Column sortProperty="LOG_ID" filterProperty="LOG_ID" visible="false" >
+                        <Text text="Log ID" />
+                        <t:template>
+                            <Text text="{oModelLogs>LOG_ID}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="10%" sortProperty="REQUEST_MODE" filterProperty="REQUEST_MODE" hAlign="Begin">
+                        <Text text="Request Mode" />
+                        <t:template>
+                            <!-- <Text text="{oModelLogs>REQUEST_MODE}" /> -->
+                            <ObjectStatus class="customWidth" text="{oModelLogs>REQUEST_MODE}" state="{path: 'oModelLogs>REQUEST_MODE', formatter: '.formatter.setStatusStateAudit'}" inverted="true"/>
+                        </t:template>
+                    </t:Column>
+                    
+                    <t:Column width="55%" sortProperty="DESCRIPTION" filterProperty="DESCRIPTION" hAlign="Begin">
+                        <Text text="Description" />
+                        <t:template>
+                            <Text text="{oModelLogs>DESCRIPTION}" />
+                        </t:template>
+                    </t:Column>
+                      <t:Column width="15%" sortProperty="OLD_VALUE" filterProperty="OLD_VALUE" hAlign="Begin">
+                        <Text text="Old Value" />
+                        <t:template>
+                            <Text text="{oModelLogs>OLD_VALUE}" />
+                        </t:template>
+                    </t:Column>
+                      <t:Column width="15%" sortProperty="NEW_VALUE" filterProperty="NEW_VALUE" hAlign="Begin">
+                        <Text text="New Value" />
+                        <t:template>
+                            <Text text="{oModelLogs>NEW_VALUE}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="15%" sortProperty="CREATED_BY" filterProperty="CREATED_BY" hAlign="Begin">
+                        <Text text="Created By" />
+                        <t:template>
+                            <Text text="{oModelLogs>CREATED_BY}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="20%" sortProperty="CREATED_AT" filterProperty="CREATED_AT" hAlign="End">
+                        <Text text="Created At" />
+                        <t:template>
+                            <Text text="{path: 'oModelLogs>CREATED_AT', formatter: '.formatter.formatDateTime'}" />
+                        </t:template>
+                    </t:Column>
+                   
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

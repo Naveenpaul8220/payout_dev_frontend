@@ -1,0 +1,53 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+>
+    <Dialog
+        id="mainDialogViewDoc"
+        contentHeight="100%"
+        contentWidth="100%"
+        resizable="true"
+        draggable="true"
+    >
+        <customHeader>
+            <Bar>
+
+                <contentLeft>
+                    <ObjectStatus icon="sap-icon://image-viewer" state="Success"/>
+                </contentLeft>
+
+                <contentMiddle>
+                    <Title text="View Document"/>
+                </contentMiddle>
+                
+            </Bar>
+        </customHeader>
+        
+        <content>
+            <VBox
+                class="sapUiSmallMargin"
+                id="formContainerViewDoci"
+            >
+                <core:HTML id="idFrame" />
+            </VBox>
+        </content>
+        <footer>
+            <Toolbar>
+                <content>
+                    <ToolbarSpacer />
+                    <Button
+                        text="{i18n>Cancel}"
+                        type="Negative"
+                        press=".onViewCancelPress"
+                        ariaHasPopup="Dialog"
+                    />
+                </content>
+            </Toolbar>
+        </footer>
+    </Dialog>
+
+</core:FragmentDefinition>

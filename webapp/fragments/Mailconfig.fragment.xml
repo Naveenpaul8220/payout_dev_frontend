@@ -1,0 +1,306 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+      xmlns:uxap="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+        xmlns:l="sap.ui.layout"
+    xmlns:main="sap.ui.webc.main"
+    xmlns:f="sap.f"
+ 
+    xmlns:form="sap.ui.layout.form"
+    xmlns:table="sap.ui.table"
+    xmlns:rm="sap.ui.table.rowmodes">
+    <Dialog id="Mailconfig" contentWidth="40%" contentHeight="30rem" draggable="true" title="Mail Configuration" >
+ 
+ 
+ 
+    <buttons>
+   
+     <Button text="Save Approvers" icon="sap-icon://save" type="Emphasized" press="onSelectedApprovers" id="Savebuttonapprovers" enabled="true" ></Button>
+        <Button text="Update Approvers" icon="sap-icon://accept" type="Emphasized" press="handleUpdate" id="updateapprovers" enabled="true" ></Button>
+        <Button text="{i18n>Close}" press=".onCloseMailConfig" type="Reject"/>
+     
+    </buttons>
+    <m:MessageStrip
+                                            text="Note: While adding approvers  kindly click 'Save approvers' before Update"
+                                            type="Information"
+                                            enableFormattedText="true"
+                                            showIcon="true"
+                                            showCloseButton="false"
+                                            class="sapUiMediumMarginBottom"
+                                        />
+       
+      <uxap:ObjectPageLayout
+ 
+        id="ObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+         class="reduce-spacing"
+    >
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+             
+ 
+               
+ 
+                <uxap:navigationActions>
+                    <!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+                            <m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/> -->
+                    <!-- <m:OverflowToolbarButton
+                        id="updateapprovers"
+                        text="Update"
+                        type="Transparent"
+                        icon="sap-icon://accept"
+                        press="handleUpdate"
+                        tooltip="Update"
+                        visible="false"
+                    /> -->
+                   
+                   
+                </uxap:navigationActions>
+ 
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+ 
+        <uxap:sections >
+           
+ 
+            <uxap:ObjectPageSection  
+                title="Approvers"
+                titleUppercase="false"
+               
+            >
+           
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                       
+                            <m:Table
+                                id="tableApprovers"
+                                items="{ path: 'oGlobalWFModel>/approversemail'}"
+                                width="100%"
+                            >
+                                <m:headerToolbar>
+                                    <m:OverflowToolbar>
+                                        <m:ToolbarSpacer />
+                                        <!-- <m:Button
+                                            icon="sap-icon://refresh"
+                                            press="onRefreshApproversPress"
+                                        /> -->
+                                        <m:Button
+                                            text="Add Approvers"
+                                            press="handleAddApproversPressMail"
+                                           
+                                        />
+                                    </m:OverflowToolbar>
+                                </m:headerToolbar>
+                                <m:columns>
+                                    <m:Column hAlign="Begin">
+                                        <m:Text text="Name" />
+                                    </m:Column>
+                                    <m:Column hAlign="Begin">
+                                        <m:Text text="Email" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Actions" />
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem>
+                                        <m:Text
+                                            text="{ path: 'oGlobalWFModel>name', formatter: '.formatter.formatName'}"
+                                        />
+                                        <m:Text
+                                            text="{ parts: ['oGlobalWFModel>emails', 'oGlobalWFModel>mail'], formatter: '.formatter.formatEmail'}"
+                                        />
+                                        <m:Button
+                                            text="Delete"
+                                            icon="sap-icon://delete"
+                                            press="onDeletePress"
+                                        />
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                       
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>  
+     <SplitApp id="splitApp" visible="false">
+     
+        <masterPages >
+            <Page id="masterPage" title="Role Groups">
+                <content>
+                <table:Table
+                    rows="{path:'oModelRoles>/'}"
+                    id="rolestable"
+                    class="sapUiTinyMargin"
+                    alternateRowColors="true"
+                    selectionMode="Single"
+                    selectionBehavior="RowOnly"
+                    rowSelectionChange="onPressLineItem"
+                    width="40rem"
+                >
+                    <table:extension>
+                        <m:OverflowToolbar>
+                            <m:content>
+                               
+                                <!-- <m:SearchField
+                                    liveChange=".onSearchRoleGroup"
+                                    width="10%"
+                                    enableSuggestions="true"
+                                /> -->
+                            </m:content>
+                        </m:OverflowToolbar>
+                    </table:extension>
+ 
+                    <table:rowMode>
+                        <rm:Auto
+                            minRowCount="15"
+                            maxRowCount="{= ${oModelRoles>/}.length || 5}"
+                        />
+                    </table:rowMode>
+ 
+                    <table:columns>
+                        <table:Column
+                            visible="false"
+                            sortProperty="ROLE_ID"
+                            filterProperty="ROLE_ID"
+                        >
+                            <m:Text text="Role ID" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>ROLE_ID}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="Begin"
+                            sortProperty="ROLE_DESCRIPTION"
+                            filterProperty="ROLE_DESCRIPTION"
+                        >
+                            <m:Text text="Role Description" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>ROLE_DESCRIPTION}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="Begin"
+                            sortProperty="BTP_DESCRIPTION"
+                            filterProperty="BTP_DESCRIPTION"
+                        >
+                            <m:Text text="BTP Description" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>BTP_DESCRIPTION}" />
+                            </table:template>
+                        </table:Column>
+                        <!-- <table:Column
+                            hAlign="Begin"
+                            sortProperty="CREATED_BY"
+                            filterProperty="CREATED_BY"
+                        >
+                            <m:Text text="Created By" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>CREATED_BY}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="End"
+                            sortProperty="CREATED_AT"
+                            filterProperty="CREATED_AT"
+                        >
+                            <m:Text text="Created At" />
+                            <table:template>
+                                <m:Text
+                                    text="{path: 'oModelRoles>CREATED_AT', formatter: '.formatter.formatDateTime'}"
+                                />
+                            </table:template>
+                        </table:Column> -->
+                    </table:columns>
+                </table:Table>
+     
+       
+ 
+       
+ 
+     </content>
+            </Page>
+        </masterPages>
+ 
+        <!-- Detail Page -->
+        <detailPages>
+            <Page id="detailPage" title="Role Details" >
+                <content>
+           
+               
+       
+                  <table:TreeTable
+                id="idProcessTablePayoutApproves"
+                selectionMode="MultiToggle"
+                rows="{path: 'oModelUsers>/groups'}"
+                alternateRowColors="true"
+               
+                width="98%"
+            >
+                <table:extension  >
+                    <m:OverflowToolbar>
+                        <m:content>
+                            <m:Title
+                                text="Users"
+                                level="H2"
+                            />
+                           
+                            <!-- <m:SearchField
+                                liveChange=".onSearchUsers"
+                                width="20%"
+                                enableSuggestions="true"
+                            /> -->
+                            <m:ToolbarSpacer />
+                           
+                         
+                        </m:content>
+                    </m:OverflowToolbar>
+                </table:extension>
+ 
+                <table:rowMode >
+                    <rm:Auto
+                        minRowCount="15"
+                        maxRowCount="{= ${oModelUsers>/groups}.length || 5}"
+                    />
+                </table:rowMode>
+ 
+                <table:columns>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="email"
+                        filterProperty="email"
+                    >
+                        <m:Label text="E-Mail" />
+                        <table:template>
+                            <m:Text text="{oModelUsers>email}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="name"
+                        filterProperty="name"
+                    >
+                        <m:Label text="Name" />
+                        <table:template>
+                            <m:Text text="{oModelUsers>name}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:TreeTable>
+                </content>
+            </Page>
+        </detailPages>
+    </SplitApp>
+ 
+    </Dialog>
+</core:FragmentDefinition>

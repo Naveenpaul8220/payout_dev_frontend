@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<SelectDialog contentWidth="30%" draggable="true" resizable="true"
+title="Company Code"
+items="{path: 'oModelPayoutCompanyName>/data'}"
+liveChange="_handleValueHelpSearchCC"
+search="_handleValueHelpSearchCC"
+confirm="onPayoutAddCompanyChange"
+cancel="_handleValueHelpClose">
+<StandardListItem
+title="{oModelPayoutCompanyName>CompanyCode}"
+info="{oModelPayoutCompanyName>CompanyCodeName}"
+				icon="sap-icon://building"
+				iconDensityAware="false"
+				iconInset="false" />
+</SelectDialog>
+</core:FragmentDefinition>

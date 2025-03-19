@@ -1,0 +1,28 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="payout_balance_edit" title="Payout Balance Adjustment Edit" draggable="true">
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveBalanceEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseBalanceEdit" type="Reject"/>
+        </endButton>
+                    <f:SimpleForm>
+
+                        <Label text="{i18n>ProvisionGroup}" />
+                        <Input id="provisiongroupbalance" value="{oModelbalancedata>/provisiongroup}"/>
+
+                        <Label text="{i18n>AdjustmentReasonCode}" />
+                        <Input id="adjcode" value="{oModelbalancedata>/adjreasoncode}"/>
+
+                        <Label text="{i18n>AdjustmentDate}" />
+                        <!-- <Input id="adjdate" value="{oModelbalancedata>/adjdateformat}"/> -->
+                         <DatePicker id="adjdate" value="{oModelbalancedata>/adjdateformat}" valueFormat="MM/dd/yyyy" displayFormat="MM/dd/yyyy" />
+                        <Label text="{i18n>Description}" />
+                        <Input id="adjdesc" value="{oModelbalancedata>/description}"/>
+
+                        <Label text="{i18n>AdjustmentAmount}" />
+                        <Input id="adjamount" value="{oModelbalancedata>/adjamount}"/>
+
+                    </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

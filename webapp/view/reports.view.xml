@@ -1,0 +1,47 @@
+<mvc:View controllerName="payoutdev.controller.reports" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+
+<FlexBox justifyContent="Center" alignContent="SpaceAround">
+
+<Title text="Payout Dashboard" textAlign="End" titleStyle="H2"/></FlexBox >
+
+
+<FlexBox justifyContent="Center">
+
+    <GenericTile class="sapUiLargeMarginBegin sapUiLargeMarginTop" header="Gross Inquiry"
+		frameType="OneByOne" press="onPressGrossInquiry">
+		<TileContent >
+			<ImageContent src="sap-icon://crm-sales" />
+		</TileContent>
+	</GenericTile>
+
+    <GenericTile class="sapUiLargeMarginBegin sapUiLargeMarginTop" header="Owner Expense Inquiry"
+		frameType="OneByOne" press="onPressOwnerInquiry">
+		<TileContent >
+			<ImageContent src="sap-icon://travel-expense-report" />
+		</TileContent>
+	</GenericTile>
+
+    <GenericTile class="sapUiLargeMarginBegin sapUiLargeMarginTop" header="Statments"
+		frameType="OneByOne" press="onPressStatmentInquiry">
+		<TileContent >
+			<ImageContent src="sap-icon://sales-order-item" />
+		</TileContent>
+	</GenericTile>
+
+    <GenericTile class="sapUiLargeMarginBegin sapUiLargeMarginTop" header="History"
+		frameType="OneByOne" press="press">
+		<TileContent >
+			<ImageContent src="sap-icon://history" />
+		</TileContent>
+	</GenericTile>
+
+    <GenericTile class="sapUiLargeMarginBegin sapUiLargeMarginTop" header="Projections"
+		frameType="OneByOne" press="press">
+		<TileContent >
+			<ImageContent src="sap-icon://business-objects-experience" />
+		</TileContent>
+	</GenericTile>
+	
+    </FlexBox>
+	
+</mvc:View>

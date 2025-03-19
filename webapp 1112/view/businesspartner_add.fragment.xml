@@ -1,0 +1,48 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="businesspartner_add" title="Payout Contact Information Update" contentWidth="25%">
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveBusinessPartnerAdd" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseBusinessPartnerAdd" type="Reject"/>
+        </endButton>
+                    <f:SimpleForm >
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="companycode" value="{oModel>/companyCode}" editable="false"/>
+
+                        <Label text="{i18n>JVBPNumber}" />
+                        <Input id="jvnum" value="{oModel>/JVBPnum}" editable="false"/>
+
+                        <Label text="{i18n>Name1}" />
+                        <Input id="name1"/>
+
+                        <Label text="{i18n>Name2}" />
+                        <Input id="name2"/>
+
+                        <Label text="{i18n>Name3}" />
+                        <Input id="name3"/>
+
+                        <Label text="{i18n>EMail}" />
+                        <Input id="email"/>
+
+                        <Label text="{i18n>Address1}" />
+                        <Input id="address1"/>
+
+                        <Label text="{i18n>Address2}" />
+                        <Input id="address2"/>
+
+                        <Label text="{i18n>City}" />
+                        <Input id="city"/>
+
+                        <Label text="{i18n>State}" />
+                        <Input id="state"/>
+
+                        <Label text="{i18n>PostalCode}" />
+                        <Input id="postalcode"/>
+
+                        <Label text="{i18n>Country}" />
+                        <Input id="country"/>
+                        
+                    </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

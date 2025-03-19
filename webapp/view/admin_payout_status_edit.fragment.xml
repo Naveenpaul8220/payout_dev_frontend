@@ -1,0 +1,17 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+<Dialog id="admin_payout_status_edit" title="{i18n>PayoutStatusEdit}" contentWidth="20%" draggable="true">
+<beginButton>
+<Button text="{i18n>Update}" press="onUpdatePayoutStatusEdit" type="Accept"/>
+</beginButton>
+<endButton>
+<Button text="{i18n>Close}" press="onClosePayoutStatusEdit" type="Reject"/>
+</endButton>
+
+<f:SimpleForm>
+<Label text="{i18n>StatusID}" />
+<Input id="status_id" value="{oModel>/statusviewsummary/id}" editable="false"/>
+<Label text="{i18n>StatusType}" />
+<Input id="status_name" value="{oModel>/statusviewsummary/status}" editable="true"/>
+</f:SimpleForm>
+</Dialog>
+</core:FragmentDefinition>

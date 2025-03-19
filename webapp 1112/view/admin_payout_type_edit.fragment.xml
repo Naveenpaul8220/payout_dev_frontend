@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+<Dialog id="admin_payout_type_edit" title="{i18n>PayoutEdit}" draggable="true" contentWidth="20%">
+<beginButton>
+<Button text="{i18n>Update}" press="onUpdated" type="Accept"/>
+</beginButton>
+<endButton>
+<Button text="{i18n>Close}" press=".onClosePayoutTypeEdit" type="Reject"/>
+</endButton>
+<f:SimpleForm>
+<Label text="{i18n>TypeID}" />
+<Input id="id" value="{oModel>/payouttypeviewsummary/id}" editable="false"/>
+<Label text="{i18n>PayoutType}" />
+<Input id="payouttype" value="{oModel>/payouttypeviewsummary/payouttype}" editable="true"/>
+</f:SimpleForm>
+</Dialog>
+</core:FragmentDefinition>

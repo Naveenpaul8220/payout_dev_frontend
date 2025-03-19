@@ -1,0 +1,137 @@
+<mvc:View
+    controllerName="payoutdev.controller.recalculation_reasons"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:vm="sap.ui.comp.variants"
+    xmlns:table="sap.ui.table"
+    xmlns:rm="sap.ui.table.rowmodes"
+>
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title
+                        text="Recalculation Reasons"
+                        level="H3"
+                    />
+                </f:heading>
+                <f:actions>
+                    <ToolbarSpacer />
+                    <Button
+                        tooltip="{i18n>Add}"
+                        icon="sap-icon://add"
+                        type="Accept"
+                        press="onPressReasonAdd"
+                        visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_CREATE_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Edit}"
+                        icon="sap-icon://edit"
+                        type="Accept"
+                        press="onPressReasonEdit"
+                        enabled="false"
+                        id="edit"
+                        visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_EDIT_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Delete}"
+                        icon="sap-icon://delete"
+                        type="Reject"
+                        press="onDeleteReasondelete"
+                        enabled="false"
+                        id="delete"
+                        visible="{oModel>/oUserPermissions/ADMIN_RECALCULATION_REASON_DELETE_STATUS}"
+                    />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <table:Table
+                width="98%"
+                rows="{path:'oModelGetReason>/data'}"
+                alternateRowColors="true"
+                selectionMode="Single"
+                selectionBehavior="RowOnly"
+                rowSelectionChange="onPressLineItem"
+            >
+                <table:rowMode>
+                    <rm:Auto
+                        minRowCount="15"
+                        maxRowCount="{= ${oModelGetReason>/data}.length || 5}"
+                    />
+                </table:rowMode>
+                <table:noData>
+                    <IllustratedMessage />
+                </table:noData>
+                <table:columns>
+                    <table:Column
+                        visible="false"
+                        sortProperty="ID"
+                        filterProperty="ID"
+                    >
+                        <Text text="Reason ID" />
+                        <table:template>
+                            <Text text="{oModelGetReason>ID}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="REASONS"
+                        filterProperty="REASONS"
+                    >
+                        <Text text="Reasons" />
+                        <table:template>
+                            <Text text="{oModelGetReason>REASONS}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="CREATED_BY"
+                        filterProperty="CREATED_BY"
+                    >
+                        <Text text="Created By" />
+                        <table:template>
+                            <Text text="{oModelGetReason>CREATED_BY}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="CREATED_AT"
+                        filterProperty="CREATED_AT"
+                    >
+                        <Text text="Created At" />
+                        <table:template>
+                            <Text
+                                text="{path: 'oModelGetReason>CREATED_AT', formatter: '.formatter.formatDateTime'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="UPDATED_BY"
+                        filterProperty="UPDATED_BY"
+                    >
+                        <Text text="Updated By" />
+                        <table:template>
+                            <Text text="{oModelGetReason>UPDATED_BY}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="UPDATED_AT"
+                        filterProperty="UPDATED_AT"
+                    >
+                        <Text text="Updated At" />
+                        <table:template>
+                            <Text
+                                text="{path: 'oModelGetReason>UPDATED_AT', formatter: '.formatter.formatDateTime'}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

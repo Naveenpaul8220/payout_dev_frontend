@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<SelectDialog contentWidth="30%" draggable="true" resizable="true"
+title="Countries"
+items="{path: 'oModelPayoutCountry>/data'}"
+liveChange="_handleValueHelpSearchCountry"
+search="_handleValueHelpSearchcountry"
+confirm="onchangecountryadd"
+cancel="_handleValueHelpClose">
+<StandardListItem
+title="{oModelPayoutCountry>CountryName}"
+info="{oModelPayoutCountry>Country}"
+                icon="sap-icon://building"
+                iconDensityAware="false"
+                iconInset="false" />
+</SelectDialog>
+</core:FragmentDefinition>

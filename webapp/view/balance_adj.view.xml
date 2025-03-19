@@ -1,0 +1,157 @@
+<mvc:View controllerName="payoutdev.controller.balance_adj" xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar" height="100%">
+    <f:DynamicPage >
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<m:Title text="{i18n>BalanceAdjustments}" level="H3"/>
+					</f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <f:content>
+                    <fb:FilterBar reset="onReset" search="onSearch" useToolbar="true" showGoOnFB="true">
+                        <fb:filterItems>
+
+                            <fb:FilterItem name="Accounting Period" label="{i18n>AccountingPeriod}">
+                                <fb:control>
+                                    <m:DatePicker id="accountingperiod" placeholder="{i18n>AccountingPeriod}" displayFormat="yyyy" valueFormat="yyyy"/>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <TreeTable id="balanceadjtable" visibleRowCountMode="Auto" selectionMode="None" rows="{path: 'oModelGetBalanceAdj>/data', parameters: {'arrayNames':['TREE1', 'TREE2', 'TREE3']}}" ariaLabelledBy="title">
+                <extension>
+                    <m:OverflowToolbar style="Clear">
+                        <m:ToolbarSpacer/>
+                        <m:Button text="{i18n>ExportToExcel}" tooltip="{i18n>ExportToExcel}" press="onExport" icon="sap-icon://download-from-cloud" type="Accept"/>
+                        <m:Button text="{i18n>Collapse}" tooltip="{i18n>Collapse}" press="onCollapseAll" icon="sap-icon://collapse-all"/>
+                        <m:Button text="{i18n>Expand}" tooltip="{i18n>Expand}" press="onExpandFirstLevel" icon="sap-icon://expand-all"/>
+                        <!-- <m:Label text="Total Expense:"/>
+<m:Button width="10%" text="{oModelTotalGross>/TotalGross}" type="Reject"></m:Button> -->
+                    </m:OverflowToolbar>
+                </extension>
+<noData>
+                        <m:IllustratedMessage />
+                    </noData>
+                <columns>
+                    <Column width="8rem">
+                        <m:Label text="{i18n>PayoutID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PAYOUT_ID}"/>
+                        </template>
+                    </Column>
+                    <Column width="6rem">
+                        <m:Label text="{i18n>ProvisionGroup}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PROVISION_GROUP_ID}"/>
+                        </template>
+                    </Column >
+                    <Column width="10rem">
+                        <m:Label text="{i18n>ProvisionGroupDescription}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PROVISION_GROUP_DESCRIPTION}"/>
+                        </template>
+                    </Column >
+                    <Column width="5rem">
+                        <m:Label text="{i18n>CompanyCode}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>COMPANY_CODE}"/>
+                        </template>
+                    </Column>
+                    <Column width="6rem">
+                        <m:Label text="{i18n>Venture}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>VENTURE}"/>
+                        </template>
+                    </Column>
+                    <Column width="6rem">
+                        <m:Label text="{i18n>CostCenter}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>COST_CENTER}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem">
+                        <m:Label text="{i18n>ProcessID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PROCESS_ID}"/>
+                        </template>
+                    </Column>
+                    <Column hAlign="Center" width="8rem">
+                        <m:Label text="{i18n>ProcessDate}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PROCESS_DATE}"/>
+                        </template>
+                    </Column>
+                    
+                    <Column width="6rem">
+                        <m:Label text="{i18n>EquityGroupID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>EQUITY_GROUP_ID}"/>
+                        </template>
+                    </Column>
+                    <Column width="5rem">
+                        <m:Label text="{i18n>PartnerID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PARTNER_ID}"/>
+                        </template>
+                    </Column>
+                    <Column width="12rem">
+                        <m:Label text="{i18n>PartnerDescription}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PARTNER_DESCRIPTION}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>ExpenseAmount}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>AMOUNT}"/>
+                        </template>
+                    </Column>
+                    
+                    <Column width="6rem">
+                        <m:Label text="{i18n>PenaltyPercentage}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>PENALTY_PERCENTAGE}"/>
+                        </template>
+                    </Column>
+                    <Column width="5rem">
+                        <m:Label text="{i18n>Penalty}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>Calculation}"/>
+                        </template>
+                    </Column>
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>PeriodBalance}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>OWNER_PERIOD_BALANCE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>BeginningBalance}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>BEGINGING_BALANCE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" hAlign="Right">
+                        <m:Label text="{i18n>EndingBalance}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelGetBalanceAdj>CUMULATIVE_OWNER_BALANCE}"/>
+                        </template>
+                    </Column>
+                </columns>
+            </TreeTable>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

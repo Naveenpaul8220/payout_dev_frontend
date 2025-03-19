@@ -1,0 +1,25 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="admin_alert_add" title="{i18n>AlertAdd}" contentWidth="20%" draggable="true" >
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveAlertAdd" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseAlertAdd" type="Reject"/>
+        </endButton>
+
+        <f:SimpleForm>
+            <Label text="{i18n>AlertTypeID}"/>
+            <ComboBox filterSecondaryValues= "true" id="alerttype" items="{ path: 'oModelAlertTypeData>/data' }" showSecondaryValues="false">
+                <core:ListItem text="{oModelAlertTypeData>MESSAGE_TYPE}" key="{oModelAlertTypeData>MESSAGE_TYPE_ID}" additionalText="{oModelAlertTypeData>MESSAGE_TYPE_ID}"/>
+            </ComboBox>
+            <Label text="{i18n>AlertMessage}"/>
+            <TextArea id="alertmessage" value="" growing="true"/>
+            <Label text="{i18n>Status}"/>
+            <ComboBox filterSecondaryValues= "true" id="status">
+                <core:ListItem text="{i18n>SelectaStatus}" key="--Select a Status--"/>
+                <core:ListItem text="{i18n>Enable}" key="Enable"/>
+                <core:ListItem text="{i18n>Disable}" key="Disable"/>
+            </ComboBox>
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

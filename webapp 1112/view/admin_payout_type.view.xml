@@ -1,0 +1,48 @@
+<mvc:View controllerName="payoutdev.controller.admin_payout_type" height="100%" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:vm="sap.ui.comp.variants">
+    <f:DynamicPage id="dynamicPageId" headerExpanded="{/headerExpanded}">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<Title text="{i18n>PayoutType}" level="H3"/>
+					</f:heading>
+                <f:actions>
+                    <ToolbarSpacer />
+                    <Button tooltip="{i18n>Add}" icon="sap-icon://add" type="Accept" press="onPressAdd"  visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_CREATE_STATUS}"/>
+                    <Button tooltip="{i18n>Edit}" icon="sap-icon://edit" type="Accept" press="onPressEdit" id="edit" enabled="false" visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_EDIT_STATUS}"/>
+                    <Button tooltip="{i18n>Delete}" icon="sap-icon://delete" type="Reject" press="onPressDelete" id="delete" enabled="false" visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_DELETE_STATUS}"/>
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <Table alternateRowColors="true" width="50%" items="{path:'oModel>/PayoutType'}">
+            <noData>
+                        <IllustratedMessage />
+                    </noData>
+                <columns>
+                    <Column hAlign="End">
+                        <Text text="{i18n>TypeID}"/>
+                    </Column>
+                    <Column hAlign="Begin">
+                        <Text text="{i18n>PayoutType}"/>
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="{i18n>CreatedDate}"/>
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="Updated Date"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onLineItem">
+                        <cells>
+                            <Text text="{oModel>ID}" />
+                            <Text text="{oModel>PAYOUT_TYPE}" />
+                            <Text text="{oModel>CREATED_DATE_FORMAT}"/>
+                            <Text text="{oModel>UPDATED_DATE}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

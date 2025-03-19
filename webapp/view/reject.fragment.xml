@@ -1,0 +1,105 @@
+<core:FragmentDefinition xmlns="sap.ui.table" xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:m="sap.m">
+<m:Dialog id="RejectReasons" title="Reject Reasons" draggable="true" contentWidth="70%" contentHeight="auto">
+<m:beginButton>
+<m:Button text="Reject" press="onSaveReject" type="Accept"/>
+</m:beginButton>
+<m:endButton>
+<m:Button text="{i18n>Close}" press="onCancelReject" type="Reject"/>
+</m:endButton>
+
+<f:DynamicPage id="dynamicPageId3" >
+        <f:content>
+           <Table id="approvalreject" rows="{path: 'oModelPendingReject>/'}" selectionMode="None" visibleRowCount="10">
+    
+    <columns>
+        <Column visible="false">
+            <m:Label text="ID" />
+            <template>
+                <m:Text text="{oModelPendingReject>ID}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="Process ID" />
+            <template>
+                <m:Text text="{oModelPendingReject>PROCESS_ID}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>PayoutID}" />
+            <template>
+                <m:Text text="{oModelPendingReject>PAYOUT_ID}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>Period}" />
+            <template>
+                <m:Text text="{oModelPendingReject>PERIOD}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>CompanyCode}" />
+            <template>
+                <m:Text text="{oModelPendingReject>COMPANY_CODE}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>ExpenseVenture}" />
+            <template>
+                <m:Text text="{oModelPendingReject>EXPENSE_VENTURE}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>RevenueVenture}" />
+            <template>
+                <m:Text text="{oModelPendingReject>REVENUE_VENTURE}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>PayoutBeginingBalance}" />
+            <template>
+                <m:Text text="{path: 'oModelPendingReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>AdjustedBalance}" />
+            <template>
+                <m:Text text="{path: 'oModelPendingReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="Total" />
+            <template>
+                <m:Text text="{path: 'oModelPendingReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>Revenue}" />
+            <template>
+                <m:Text text="{path: 'oModelPendingReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>PayoutCurrentBalance}" />
+            <template>
+                <m:Text text="{path: 'oModelPendingReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}" />
+            </template>
+        </Column>
+        <Column>
+            <m:Label text="{i18n>Status}" />
+            <template>
+                <m:Text text="{oModelPendingReject>APPROVAL_STATUS}" />
+            </template>
+        </Column>
+        <Column width="12rem">
+            <m:Label text="Reason" />
+            <template>
+                <m:TextArea value="" id="rejectreason" class="customTextAreaStyle"/>
+            </template>
+        </Column>
+    </columns>
+</Table>
+ </f:content>
+       
+    </f:DynamicPage>
+</m:Dialog>
+</core:FragmentDefinition>

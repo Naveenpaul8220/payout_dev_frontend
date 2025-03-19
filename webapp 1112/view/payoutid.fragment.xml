@@ -1,0 +1,18 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<SelectDialog contentWidth="30%" draggable="true" resizable="true"
+title="Payout ID"
+multiSelect="true"
+rememberSelections="true"
+growing="true"
+growingThreshold="25"
+items="{path: 'oModelPayoutfilter>/PAYOUT_ID'}"
+liveChange="_handleValueHelpSearchPayoutID"
+search="_handleValueHelpSearchPayoutID"
+confirm="onselectpayoutid"
+cancel="_handleValueHelpClose">
+<StandardListItem
+title="{oModelPayoutfilter>PAYOUT_ID}" />
+</SelectDialog>
+</core:FragmentDefinition>

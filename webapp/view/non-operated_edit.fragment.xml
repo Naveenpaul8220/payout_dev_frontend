@@ -1,0 +1,100 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:table="sap.ui.table" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:f="sap.ui.layout.form" xmlns:layout="sap.ui.layout">
+    <Dialog id="Non-operated_edit" title="Non-Operated Payout Edit" contentWidth="30%" draggable="true">
+        <beginButton>
+            <Button text="{i18n>Save}" press="onSaveNonopedit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Cancel}" press="onCancelNonopedit" type="Reject"/>
+        </endButton>
+        <VBox class="sapUiSmallMargin">
+
+        <f:SimpleForm id="nonopaddform">
+            <Label text="{i18n>PayoutID}" required="true"/>
+           <Input id="idPayoutIDf" width="50%" maxLength="10" value="{oModelnanopviewsummary>/payoutID}" editable="false"/>
+	
+            <Label text="{i18n>CompanyCode}" required="true"/>
+           <ComboBox id="getcompanycodeedit" items="{path: 'oModelPayoutCompanyName>/data'}" showSecondaryValues="true" selectionChange="onchangecompanycodeedit" selectedKey="{oModelnanopviewsummary>/company}">
+                            <core:ListItem text="{oModelPayoutCompanyName>CompanyCode}" key="{oModelPayoutCompanyName>CompanyCode}" additionalText="{oModelPayoutCompanyName>CompanyCodeName}"/>
+                        </ComboBox>
+            <Label text="{i18n>CostCenter}" required="true"/>
+            <!-- <Select id="idCostcenterf" change="onSelectChangeF" items="{oModel>/nanopfilter/COST_CENTER}">
+			<core:Item key="{oModel>COST_CENTER}" text="{oModel>COST_CENTER}"/>
+			</Select> -->
+
+            <ComboBox id="idCostcenterfedit" items="{path: 'oModelCostcenter>/data'}" showSecondaryValues="true" filterSecondaryValues="true" selectedKey="{oModelnanopviewsummary>/CostCenter}">
+                            <core:ListItem text="{oModelCostcenter>CostCenter}" key="{oModelCostcenter>CostCenter}" additionalText="{oModelCostcenter>CostCenter_Text}"/>
+                        </ComboBox>
+
+            <Label text="{i18n>Description}" />
+            <!-- <Input id="idDescf" value="{oModel>/nanopfilter/DESCRIPTION/DESCRIPTION}"/> -->
+            <TextArea id="idDescfedit" maxLength="250" placeholder="Maximum Characters 250" growing="true" value="{oModelnanopviewsummary>/desc}"/>
+
+            <Label text="{i18n>APINumber}" />
+            <!-- <Select id="idAPIf" change="onSelectChangeF" items="{oModel>/nanopfilter/API_NUMBER}">
+										<core:Item key="{oModel>API_NUMBER}" text="{oModel>API_NUMBER}"/>
+									</Select> -->
+                                    <Input id="idAPIfedit" maxLength="10" value="{oModelnanopviewsummary>/APInum}"/>
+
+            <Label text="{i18n>OperatorCode}" required="true"/>
+            <ComboBox id="jvbpnumberedit" change="onChangeJVBPedit" items="{path: 'oModelJVBPNUM>/'}" selectedKey="{oModelnanopviewsummary>/Partn}">
+                            <core:ListItem text="{oModelJVBPNUM>Partn}" key="{oModelJVBPNUM>Partn}" />
+                        </ComboBox>
+
+            <Label text="Operator Name" />
+           <!-- <Select id="idOperatorNamef" change="onSelectChangeF" items="{oModel>/nanopfilter/OPERATOR_NAME}">
+										<core:Item key="{oModel>OPERATOR_NAME}" text="{oModel>OPERATOR_NAME}"/>
+									</Select> -->
+<Input id="idOperatorNamefedit" editable="false" value="{oModelnanopviewsummary>/oname}"/>
+                                   
+                                    <Label text="Statement Date" required="true"/>
+             <DatePicker id="statmentdateedit" valueFormat="yyyy/MM/dd" displayFormat="MM/dd/yyyy" placeholder="Statement Date" value="{oModelnanopviewsummary>/statementdate}"/>
+
+            <Label text="{i18n>BeginDate}" />
+            <DatePicker id="idBeginfedit" valueFormat="yyyy/MM/dd" displayFormat="MM/dd/yyyy" placeholder="{i18n>BeginDate}" value="{oModelnanopviewsummary>/sdate}"/>
+            <Label text="{i18n>EndDate}" />
+            <DatePicker id="idEndfedit" valueFormat="yyyy/MM/dd" displayFormat="MM/dd/yyyy" placeholder="{i18n>EndDate}" value="{oModelnanopviewsummary>/edate}"/>
+
+            <Label text="{i18n>Status}" />
+           <!-- <Select id="idStatusf" change="onSelectChangeF" items="{oModel>/nanopfilter/STATUS}">
+										<core:Item key="{oModel>STATUS}" text="{oModel>STATUS}"/>
+									</Select> -->
+
+            <ComboBox filterSecondaryValues= "true" id="idStatusfedit" items="{path: 'oModelStatus>/data'}" showSecondaryValues="true" selectedKey="{oModelnanopviewsummary>/status}">
+                            <core:ListItem text="{oModelStatus>STATUS}" key="{oModelStatus>STATUS}" additionalText="{oModelStatus>STATUS_CODE}"/>
+                        </ComboBox>
+             <Label text="AFE ID" />
+             <Input value="{oModelnanopviewsummary>/NON_OP_AFE_ID}" id="ideditafe"></Input>
+
+              <Label text="AFE Description" />
+            <TextArea  maxLength="250" placeholder="Maximum Characters 250" id="ideditafedesc" growing="true" value="{oModelnanopviewsummary>/NON_OP_AFE_DESCRIPTION}"/>
+            <Label text="{i18n>PayoutBasis}" />
+           <!-- <Select id="idPayoutBasisf" change="onSelectChangeF" items="{oModel>/nanopfilter/PAYOUT_BASIS}">
+											<core:Item key="{oModel>PAYOUT_BASIS}" text="{oModel>PAYOUT_BASIS}"/>
+									</Select> -->
+            <ComboBox id="idPayoutBasisfedit" items="{path: 'oModel>/nanopfilter/PAYOUT_BASIS'}" selectedKey="{oModelnanopviewsummary>/pbasis}">
+                            <core:ListItem text="{oModel>PAYOUT_BASIS}" key="{oModel>PAYOUT_BASIS}" />
+                        </ComboBox>
+
+            <Label text="{i18n>Type}" />
+           <!-- <Select id="idTypef" items="{oModel>/nanopfilter/TYPE}" forceSelection="false">
+										<core:Item key="{oModel>TYPE}" text="{oModel>TYPE}"/>
+									</Select> -->
+                                     <ComboBox id="idTypefedit" items="{ path: 'oModelPayoutType>/data' }" selectedKey="{oModelnanopviewsummary>/PAYOUT_TYPE}">
+                            <core:ListItem text="{oModelPayoutType>PAYOUT_TYPE}" key="{oModelPayoutType>PAYOUT_TYPE}" />
+                        </ComboBox>
+
+            <Label text="{i18n>Reason}" />
+            <!-- <Input id="idReasonf" value="{oModel>/nanopfilter/REASON/0/REASON}"/> -->
+            <TextArea id="idReasonfedit" maxLength="40" growing="true" value="{oModelnanopviewsummary>/reason}"/>
+
+            <Label text="{i18n>Comments}" />
+            <!-- <TextArea id="idComments" value="{oModel>/nanopfilter/COMMENTS}" growing="true" /> -->
+            <TextArea id="idCommentsedit" maxLength="250" placeholder="Maximum Characters 250" growing="true" value="{oModelnanopviewsummary>/comments}"/>
+            <Label text="{i18n>InternalComments}" />
+            <!-- <TextArea id="idIComments" value="{oModel>/nanopfilter/INTERNAL_COMMENTS}" growing="true" /> -->
+            <TextArea id="idICommentsedit" maxLength="250" placeholder="Maximum Characters 250}" growing="true" value="{oModelnanopviewsummary>/icomments}"/>
+        </f:SimpleForm>
+
+        </VBox>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,44 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar">
+    <Dialog id="recalculation_payout_filter" title="Recalculation Payout Filter" draggable="true" >
+        <content>
+            <fb:FilterBar search=".onSearch" useToolbar="false" showGoOnFB="false" showFilterConfiguration="false">
+                <fb:filterItems>
+                <fb:FilterItem name="PayoutID" label="{i18n>PayoutID}">
+                                <fb:control>
+                                    <!-- <ComboBox filterSecondaryValues= "true" id="payoutid" items="{path: 'oModelPayoutfilter>/PAYOUT_ID'}">
+                                        <core:ListItem text="{oModelPayoutfilter>PAYOUT_ID}" key="{oModelPayoutfilter>PAYOUT_ID}"/>
+                                    </ComboBox> -->
+
+                                    <Input
+				id="payoutidfilter"
+				
+				type="Text"
+				placeholder="Enter a Payout Id"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onPayoutList"/>
+                                </fb:control>
+                            </fb:FilterItem>
+                    
+
+                    <fb:FilterItem name="BeginDate" label="{i18n>BeginDate}">
+                        <fb:control>
+                            <DatePicker id="idIssueDate1" showCurrentDateButton="true" showFooter="true" placeholder="{i18n>EnteraBeginDate}" displayFormat="MM/dd/yyyy" valueFormat="yyyy-MM-dd"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="EndDate" label="{i18n>EndDate}">
+                        <fb:control>
+                            <DatePicker id="idIssueDate2" showCurrentDateButton="true" showFooter="true" placeholder="{i18n>EnteraEndDate}" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                </fb:filterItems>
+            </fb:FilterBar>
+        </content>
+
+    <buttons>
+            <Button text="{i18n>Apply}" tooltip="{i18n>Apply}" press=".onSearch" type="Success"/>
+            <Button text="{i18n>Close}" tooltip="{i18n>Close}" press=".onCancelfilter" type="Negative"/>
+    </buttons>
+    
+    </Dialog>
+</core:FragmentDefinition>

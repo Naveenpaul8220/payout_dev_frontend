@@ -1,0 +1,741 @@
+<mvc:View
+    controllerName="payoutdev.controller.payout"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.uxap"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table"
+    height="100%"
+>
+    <ObjectPageLayout>
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title text="{i18n>PayoutSetupandInquiry}" />
+                </expandedHeading>
+                <snappedHeading>
+                    <m:HBox>
+                        <m:Avatar
+                            src="{imageModel>/path}/images/robot.png"
+                            class="sapUiMediumMarginEnd"
+                            displayShape="Square"
+                        />
+                        <m:VBox>
+                            <m:Title text="{i18n>PayoutSetupandInquiry}" />
+                        </m:VBox>
+                    </m:HBox>
+                </snappedHeading>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <headerContent>
+            <m:HeaderContainer
+                id="headerContainer"
+                scrollStep="100"
+                showDividers="false"
+                width="100%"
+            >
+                <m:Avatar
+                    src="{imageModel>/path}/images/robot.png"
+                    class="sapUiMediumMarginEnd sapUiSmallMarginBottom"
+                    displayShape="Square"
+                    displaySize="L"
+                />
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>PayoutID}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idpayoutProvisionGroup"
+                            text="{oModel>/payoutviewsummary/payoutID}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>CompanyCode}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idcompanyCodeProvision"
+                            text="{oModel>/payoutviewsummary/companyCode}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>CompanyCodeName}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id=""
+                            text="{oModel>/payoutviewsummary/companyCodename}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>ExpenseVenture}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idexpenseventure"
+                            text="{oModel>/payoutviewsummary/venture}"
+                        />
+                    </m:HBox>
+                    <m:HBox>
+                        <m:Label
+                            text="{i18n>ExpenseVentureName}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            text="{oModel>/payoutviewsummary/expventurename}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>RevenueVenture}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idrevenueventure"
+                            text="{oModel>/payoutviewsummary/revenueventure}"
+                        />
+                    </m:HBox>
+
+                    <m:HBox>
+                        <m:Label
+                            text="{i18n>RevenueVentureName}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            text="{oModel>/payoutviewsummary/revenueventurename}"
+                        />
+                    </m:HBox>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>JOA}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idJoaPayoutHeader"
+                            text="{oModel>/additionalfields/JOA}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>Country}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idCountryPayoutHeader"
+                            text="{oModel>/additionalfields/COUNTRY}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>State}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idStatePayoutHeader"
+                            text="{oModel>/additionalfields/STATE}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>County}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="idCountyPayoutHeader"
+                            text="{oModel>/additionalfields/COUNTY}"
+                        />
+                    </m:HBox>
+                    <m:VBox>
+                        <m:HBox
+                            class="sapUiTinyMarginBottom"
+                            renderType="Bare"
+                        >
+                            <m:Label
+                                text="{i18n>AFEID}:"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Text
+                                text="{oModel>/additionalfieldsAFE/AFE_ID}"
+                            />
+                        </m:HBox>
+                        <m:HBox
+                            class="sapUiTinyMarginBottom"
+                            renderType="Bare"
+                        >
+                            <m:Label
+                                text="{i18n>AFEDESCRIPTION}:"
+                                class="sapUiTinyMarginEnd"
+                            />
+                            <m:Text
+                                text="{oModel>/additionalfieldsAFE/AFE_DESCRIPTION}"
+                            />
+                        </m:HBox>
+                    </m:VBox>
+
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>Status}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text text="{oModel>/payoutviewsummary/status}" />
+                    </m:HBox>
+                </m:VBox>
+
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="{i18n>PayoutType}:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text text="{oModel>/payoutviewsummary/payoutType}" />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="Well:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="well"
+                            text="{oModel>/additionalfields/WELL}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="Well Description:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="welldesc"
+                            text="{oModel>/additionalfields/WELL_DESCRIPTION}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="Well Completion:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="wellcompletion"
+                            text="{oModel>/additionalfields/WELL_COMPLETION}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="WC Description:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="wcdesc"
+                            text="{oModel>/additionalfields/WELL_COMPLETION_DESCRIPTION}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="API WC Number:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="API_well_completion_number"
+                            text="{oModel>/additionalfields/API_WELL_COMPLETION_NUMBER}"
+                        />
+                    </m:HBox>
+                    <m:HBox
+                        class="sapUiTinyMarginBottom"
+                        renderType="Bare"
+                    >
+                        <m:Label
+                            text="WC Status:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Text
+                            id="WC_status_code_Description"
+                            text="{oModel>/additionalfields/WC_STATUS}"
+                        />
+                    </m:HBox>
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">
+                    <m:Title
+                        text="{i18n>BeginDate}:"
+                        class="sapUiTinyMarginBottom"
+                    />
+                    <m:ObjectStatus
+                        text="{oModel>/payoutviewsummary/bdate}"
+                        icon="sap-icon://calendar"
+                        class="sapMObjectStatusLarge"
+                    />
+
+                    <m:Title
+                        text="{i18n>EndDate}:"
+                        class="sapUiTinyMarginBottom"
+                    />
+                    <m:ObjectStatus
+                        text="{oModel>/payoutviewsummary/edate}"
+                        icon="sap-icon://calendar"
+                        class="sapMObjectStatusLarge"
+                    />
+
+                    <m:Title
+                        text="{i18n>Comments}:"
+                        class="sapUiTinyMarginBottom"
+                    />
+                    <m:Link
+                        tooltip="{oModel>/payoutviewsummary/comments}"
+                        text="{i18n>Hoverhere}"
+                        class="sapMObjectStatusLarge"
+                    />
+                </m:VBox>
+                <m:VBox class="sapUiLargeMarginEnd">
+                    <m:Title
+                        text="{i18n>User}"
+                        visible="false"
+                    />
+                    <m:Link
+                        text="{oModel>/userinfoo}"
+                        id="iduser"
+                        visible="false"
+                    />
+                </m:VBox>
+                <m:VBox
+                    class="sapUiLargeMarginEnd sapUiSmallMarginBottom tabledisplay"
+                >
+                    <!-- <m:ScrollContainer height='10rem' vertical='true' class="tableinsert"> -->
+                    <m:Switch
+                        id="switch"
+                        state="false"
+                        customTextOn="Rev"
+                        customTextOff="Exp"
+                        change="onPressSwitch"
+                        enabled="false"
+                        tooltip="Expense/Revenue Cost Center"
+                    >
+                        <m:layoutData>
+                            <m:FlexItemData growFactor="1" />
+                        </m:layoutData>
+                    </m:Switch>
+                    <m:Table
+                        width="50%"
+                        id="table23"
+                        alternateRowColors="true"
+                        items="{oModel>/LoadCostCenterViewSummaryList_btp}"
+                        sticky="ColumnHeaders,HeaderToolbar"
+                        visible="true"
+                    >
+                        <m:columns>
+                            <m:Column hAlign="Begin">
+                                <m:Text text="{i18n>CostCenter}" />
+                            </m:Column>
+                            <m:Column hAlign="Begin">
+                                <m:Text text="{i18n>CostCenterName}" />
+                            </m:Column>
+                        </m:columns>
+                        <m:items>
+                            <m:ColumnListItem>
+                                <m:cells>
+                                    <m:Link
+                                        text="{oModel>EXPENSE_COST_CENTER}"
+                                        tooltip="{oModel>EXPENSE_COST_CENTER_DESCRIPTION}"
+                                    />
+                                    <m:Text
+                                        text="{oModel>EXPENSE_COST_CENTER_NAME}"
+                                    />
+                                </m:cells>
+                            </m:ColumnListItem>
+                        </m:items>
+                    </m:Table>
+
+                    <m:Table
+                        width="50%"
+                        id="revnuetable"
+                        alternateRowColors="true"
+                        items="{oModel>/LoadCostCenterViewSummaryList_btp_revenue}"
+                        sticky="ColumnHeaders,HeaderToolbar"
+                        visible="false"
+                    >
+                        <m:columns>
+                            <m:Column hAlign="Begin">
+                                <m:Text text="{i18n>CostCenter}" />
+                            </m:Column>
+                            <m:Column hAlign="Begin">
+                                <m:Text text="{i18n>CostCenterName}" />
+                            </m:Column>
+                        </m:columns>
+                        <m:items>
+                            <m:ColumnListItem>
+                                <m:cells>
+                                    <m:Link
+                                        text="{oModel>REVENUE_COST_CENTER}"
+                                        tooltip="{oModel>REVENUE_COST_CENTER_DESCRIPTION}"
+                                    />
+                                    <m:Text
+                                        text="{oModel>REVENUE_COST_CENTER_NAME}"
+                                    />
+                                </m:cells>
+                            </m:ColumnListItem>
+                        </m:items>
+                    </m:Table>
+                    <!-- </m:ScrollContainer> -->
+                </m:VBox>
+            </m:HeaderContainer>
+        </headerContent>
+        <sections>
+            <ObjectPageSection
+                titleUppercase="false"
+                title="{i18n>PayoutDetails}"
+                showTitle="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection
+                        title="{i18n>PayoutDetails}"
+                        showTitle="false"
+                    >
+                        <blocks>
+                            <m:ScrollContainer
+                                height="50rem"
+                                vertical='true'
+                            >
+                                <table:Table
+                                    
+                                    id="idTablePayout"
+                                    rows="{ path: 'oModelPayout>/data' }"
+                                    alternateRowColors="true"
+                                    selectionMode="Single"
+                                    selectionBehavior="RowOnly"
+                                    rowSelectionChange="onSelectPayoutTable"
+                                    visibleRowCount="15"
+                                >
+                                    <table:extension>
+                                        <m:OverflowToolbar>
+                                            <m:content>
+                                                <m:Title
+                                                    text="{i18n>PayoutDetails}"
+                                                    level="H2"
+                                                />
+                                                <m:SearchField
+                                                    liveChange=".onSearchPayoutID"
+                                                    width="10%"
+                                                    enableSuggestions="true"
+                                                    search=".onGlobalSearch"
+                                                />
+                                                <!-- <m:Button
+                                                    tooltip="Group"
+                                                    icon="sap-icon://group-2"
+                                                    press="handleGroupButtonPressed"
+                                                />
+                                                <m:Button
+                                                    tooltip="Sort"
+                                                    icon="sap-icon://sort"
+                                                    press="handleSortButtonPressed"
+                                                /> -->
+                                                <m:ToolbarSpacer />
+                                                <!-- <m:Button tooltip="{i18n>Back}" enabled="false" press="onFirstPage" id="firstpage" icon="sap-icon://close-command-field"/> -->
+                                                <m:Button
+                                                    tooltip="{i18n>Back}"
+                                                    enabled="false"
+                                                    press="onBackPage"
+                                                    id="idBtnBackFetch"
+                                                    icon="sap-icon://navigation-left-arrow"
+                                                />
+                                                <!-- <m:ObjectStatus icon="sap-icon://activity-items"  inverted="true" state="Information" 	class="resultCountCss"
+						text="{oGlobalModel>/oItemsFrom} to {oGlobalModel>/oItemsTO} of Total Records : {oGlobalModel>/oPaginationObject/totalRecords}"/> -->
+
+                                                <m:HBox>
+                                                    <m:ObjectStatus
+                                                        id="idset"
+                                                        icon="sap-icon://activity-items"
+                                                        inverted="true"
+                                                        state="Information"
+                                                        class="resultCountCss"
+                                                    />
+                                                </m:HBox>
+                                                <m:Button
+                                                    tooltip="{i18n>Next}"
+                                                    id="idBtnNextFetch"
+                                                    press="onNextPage"
+                                                    icon="sap-icon://navigation-right-arrow"
+                                                />
+                                                <!-- <m:Button tooltip="{i18n>Next}" id="lastpage" press="onLastPage" icon="sap-icon://open-command-field"/> -->
+                                                <m:ToolbarSpacer />
+
+                                                <m:Button
+                                                    icon="sap-icon://refresh"
+                                                    tooltip="Refresh"
+                                                    type="Accept"
+                                                    press="onRefresh"
+                                                />
+                                                <m:Button
+                                                    id="nonop_import"
+                                                    text="Upload"
+                                                    icon="sap-icon://upload-to-cloud"
+                                                    tooltip="Upload"
+                                                    type="Accept"
+                                                    press="onImport"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_UPLOAD_STATUS}"
+                                                />
+                                                <!-- <m:Button text="Upload Templete" icon="sap-icon://excel-attachment" tooltip="Upload Templete for Non-Operated Payout Add" type="Accept" press="onPressTemplete"/> -->
+                                                <m:Button
+                                                    id="ARPAtoolRevision2"
+                                                    icon="sap-icon://form"
+                                                    text="{i18n>ViewSummary}"
+                                                    tooltip="{i18n>ViewSummary}"
+                                                    type="Accept"
+                                                    press="onViewSummary"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_VIEW_SUMMARY_READ_STATUS}"
+                                                />
+                                                <m:Button
+                                                    id="wbsprovision"
+                                                    icon="sap-icon://provision"
+                                                    text="{i18n>WBSProvisions}"
+                                                    tooltip="{i18n>WBSProvisions}"
+                                                    type="Accept"
+                                                    press="onWBSProvisions"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_WBS_PROVISIONS_READ_STATUS}"
+                                                />
+                                                <!-- <m:Button id="BalanceAdjustment" icon="sap-icon://compare-2" text="{i18n>AdjustmentsNew}" tooltip="{i18n>Adjustments}" type="Accept" press="onPayoutBalAdjNew"/> -->
+                                                <m:Button
+                                                    id="ARPAtoolRevision"
+                                                    icon="sap-icon://compare-2"
+                                                    text="{i18n>Adjustments}"
+                                                    tooltip="{i18n>Adjustments}"
+                                                    type="Accept"
+                                                    press="onPayoutBalAdj"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_ADJUSTMENTS_READ_STATUS}"
+                                                />
+                                                <!-- <m:Button id="ARPAviewForm" icon="sap-icon://show" text="{i18n>Inquiry}" tooltip="{i18n>Inquiry}" type="Accept" press="onDisplayForm"/> -->
+                                                <m:Button
+                                                    id="payoutfilter"
+                                                    icon="sap-icon://filter"
+                                                    tooltip="{i18n>Filter}"
+                                                    type="Accept"
+                                                    press="onPressfilter"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_READ_STATUS}"
+                                                />
+                                                <m:Button
+                                                    id="cancelfilter"
+                                                    icon="sap-icon://clear-filter"
+                                                    tooltip="{i18n>ClearFilter}"
+                                                    type="Accept"
+                                                    press="onResetfilter"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_READ_STATUS}"
+                                                />
+                                                <m:Button
+                                                    id="ARPAtoolCreate"
+                                                    icon="sap-icon://add"
+                                                    tooltip="{i18n>Add}"
+                                                    type="Accept"
+                                                    press="onPressPayoutAdd"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_CREATE_STATUS}"
+                                                />
+                                                <m:Button
+                                                    id="ARPAmanageForm"
+                                                    icon="sap-icon://edit"
+                                                    tooltip="{i18n>Edit}"
+                                                    type="Accept"
+                                                    press="onPressPayoutEdit"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_EDIT_STATUS}"
+                                                />
+                                                <m:Button
+                                                    id="ARPAtoolDelete"
+                                                    icon="sap-icon://delete"
+                                                    tooltip="{i18n>Delete}"
+                                                    type="Reject"
+                                                    press="onPressPayoutDelete"
+                                                    visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_DELETE_STATUS}"
+                                                />
+                                            </m:content>
+                                        </m:OverflowToolbar>
+                                    </table:extension>
+                                    <table:columns>
+                                        <table:Column hAlign="End" sortProperty="PAYOUT_ID" filterProperty="PAYOUT_ID">
+                                            <m:Text text="{i18n>PayoutID}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>PAYOUT_ID}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Begin" sortProperty="COMPANY_CODE" filterProperty="COMPANY_CODE">
+                                            <m:Text text="{i18n>CompanyCode}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>COMPANY_CODE}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Right" sortProperty="EXPENSE_VENTURE" filterProperty="EXPENSE_VENTURE">
+                                            <m:Text
+                                                text="{i18n>ExpenseVenture}"
+                                            />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>EXPENSE_VENTURE}"
+                                                    tooltip="{oModelPayout>EXPENSE_VENTURE_DESCRIPTION}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="End" sortProperty="REVENUE_VENTURE" filterProperty="REVENUE_VENTURE">
+                                            <m:Text
+                                                text="{i18n>RevenueVenture}"
+                                            />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>REVENUE_VENTURE}"
+                                                    tooltip="{oModelPayout>REVENUE_VENTURE_DESCRIPTION}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Begin" sortProperty="STATUS" filterProperty="STATUS">
+                                            <m:Text text="{i18n>Status}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>STATUS}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Begin" sortProperty="PAYOUT_TYPE" filterProperty="PAYOUT_TYPE">
+                                            <m:Text text="{i18n>PayoutType}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>PAYOUT_TYPE}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+
+                                        <table:Column hAlign="End" sortProperty="BEGIN_DATE_FORMAT" filterProperty="BEGIN_DATE_FORMAT">
+                                            <m:Text text="{i18n>BeginDate}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>BEGIN_DATE_FORMAT}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="End" sortProperty="END_DATE_FORMAT" filterProperty="END_DATE_FORMAT">
+                                            <m:Text text="{i18n>EndDate}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>END_DATE_FORMAT}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Begin" sortProperty="CREATED_BY" filterProperty="CREATED_BY">
+                                            <m:Text text="{i18n>Createdby}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>CREATED_BY}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="End" sortProperty="CREATED_DATE_FORMAT" filterProperty="CREATED_DATE_FORMAT">
+                                            <m:Text text="{i18n>Createdat}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>CREATED_DATE_FORMAT}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="Begin" sortProperty="UPDATED_BY" filterProperty="UPDATED_BY">
+                                            <m:Text text="{i18n>Updatedby}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>UPDATED_BY}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="End" sortProperty="UPDATED_DATE_FORMAT" filterProperty="UPDATED_DATE_FORMAT">
+                                            <m:Text text="{i18n>Updatedat}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>UPDATED_DATE_FORMAT}"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column
+                                            hAlign="End"
+                                            visible="false"
+                                            sortProperty="AFE_ID" filterProperty="AFE_ID"
+                                        >
+                                            <m:Text text="{i18n>AFEID}" />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>AFE_ID}"
+                                                    visible="false"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                        <table:Column hAlign="End" sortProperty="AFEDESCRIPTION" filterProperty="AFEDESCRIPTION">
+                                            <m:Text
+                                                text="{i18n>AFEDESCRIPTION}"
+                                                visible="false"
+                                            />
+                                            <table:template>
+                                                <m:Text
+                                                    text="{oModelPayout>AFE_DESCRIPTION}"
+                                                    visible="false"
+                                                />
+                                            </table:template>
+                                        </table:Column>
+                                    </table:columns>
+                                </table:Table>
+                            </m:ScrollContainer>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,36 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:f="sap.ui.layout.form">
+    <Dialog id="recalculation_provision_group_edit" title="Recalculation Provision Group Edit" contentWidth="40%" draggable="true">
+        <beginButton>
+            <Button text="{i18n>Save}" press="onSaveProvisionEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseProvisionEdit" type="Reject"/>
+        </endButton>
+
+        <f:SimpleForm >
+            <Input id="txtPayoutID_Provision" value="{oModel>/PayoutProvison}" visible="false"/>
+            <Input id="txtVentureID_Provision" value="{oModel>/VentureProvison}" visible="false"/>
+            <Label text="{i18n>ProvisionType}" />
+            <Input id="wbsid" value="{oModel>/selectedprovision/type}" editable="false"/>
+            <Label text="{i18n>ProvisionGroupID}" />
+            <Input id="txtProvisionGroupID" value="{oModel>/selectedprovision/provisionid}" editable="false"/>
+            <Label text="{i18n>ProvisionGroupDescription}" required="true"/>
+            <Input id="txtProvisionGroupDesc" value="{oModel>/selectedprovision/provisiondesc}"/>
+
+            <Label text="{i18n>CarriedInterest}" required="true"/>
+            <!-- <Input id="carriedintrest" value="{oModel>/selectedprovision/carriedintrest}" liveChange="handleLiveChange" maxLength="10" valueState="Information" valueStateText="Please enter a value less than or equal to 1.00000000 in the 'Carried Interest %' field"/> -->
+    <!-- <CheckBox text="{i18n>CarriedInterest}" select="onpressradio" id="checkboxedit"/> -->
+                     <Input id="CarriedInterestedit" value="{oModel>/selectedprovision/carriedintrest}" visible="true" liveChange="handleLiveChange" maxLength="10" valueState="Information" valueStateText="Please enter a value less than or equal to 1.00000000 in the 'Carried Interest %' field"/>
+            <Label text="{i18n>ProvisionStatus}" required="true"/>
+            <ComboBox filterSecondaryValues= "true" id="payoutstatusedit" selectedKey="{oModel>/selectedprovision/status}" items="{ path: 'oModel>/PayoutAddStatus/data' }" showSecondaryValues="true">
+                            <core:ListItem text="{oModel>STATUS}" key="{oModel>STATUS}" additionalText="{oModel>STATUS_CODE}"/>
+                        </ComboBox>
+            <Label text="{i18n>BeginDate}" required="true"/>
+            <DatePicker id="startdate" valueFormat="yyyy-MM-dd" displayFormat="MM-dd-yyyy" />
+            <!-- <DatePicker id="startdate" placeholder="{i18n>EnteraBeginDate}" valueFormat="MM-dd-yyyy" displayFormat="MM-dd-yyyy"  value="{oModel>/selectedprovision/startdate}" minDate="{path:'oModel>/selectedprovision/startdate'}" maxDate="{path:'oModel>/selectedprovision/enddate'}"/> -->
+            <Label text="{i18n>EndDate}" required="true"/>
+            <DatePicker id="enddate" valueFormat="yyyy-MM-dd" displayFormat="MM-dd-yyyy"/>
+            <!-- <DatePicker id="enddate" placeholder="{i18n>EnteraEndDate}" valueFormat="MM-dd-yyyy" displayFormat="MM-dd-yyyy" value="{oModel>/selectedprovision/enddate}" minDate="{path:'oModel>/selectedprovision/startdate'}" maxDate="{path:'oModel>/selectedprovision/enddate'}"/> -->
+        </f:SimpleForm>
+    </Dialog>
+</core:FragmentDefinition>

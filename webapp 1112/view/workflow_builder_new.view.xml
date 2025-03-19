@@ -1,0 +1,207 @@
+<mvc:View
+    controllerName="payoutdev.controller.workflow_builder_new"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.f"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <DynamicPage toggleHeaderOnTitleClick="false">
+        <title>
+            <DynamicPageTitle>
+                <heading>
+                    <m:FlexBox
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:Title
+                            text="Workflow Builder"
+                            wrapping="true"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </m:FlexBox>
+                </heading>
+
+                <!-- <navigationActions>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press="handleClose"  tooltip="Close end column" visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"/>
+				</navigationActions> -->
+            </DynamicPageTitle>
+        </title>
+        <content>
+            
+            <m:Table
+                id="overall"
+                items="{ path: 'oGlobalWFModel>/oWFList' }"
+                sticky="ColumnHeaders,HeaderToolbar"
+                mode="SingleSelectMaster"
+                selectionChange="onSelectrow"
+            >
+                <m:headerToolbar>
+                    <m:OverflowToolbar>
+                        <m:content>
+                            <m:SearchField
+                                liveChange=".onSearchPayoutID"
+                                enableSuggestions="true"
+                                width="25%"
+                            />
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                text="Add"
+                                tooltip="Add New Workflow"
+                                press="onPressNewWorkflow"
+                                enabled="true"
+                            />
+                            <m:Button
+                                text="Assign"
+                                tooltip="Assign"
+                                id="Assign"
+                                enabled="true"
+                                visible="false"
+                                press="onAssignPress"
+                            />
+                            <m:Button
+                                text="Edit"
+                                tooltip="Edit Workflow"
+                                press="onPressEditWorkflow"
+                                id="edit"
+                                visible="false"
+                            />
+                            <m:Button
+                                text="Activate"
+                                tooltip="Activate Workflow"
+                                press="onPressActivateWorkflow"
+                                id="activate"
+                                visible="false"
+                            />
+                             <m:Button
+                                text="Delete"
+                                tooltip="Delete Workflow"
+                                press="onPressDeleteWorkflow"
+                                id="delete"
+                                visible="false"
+                            />
+                            <!-- <m:Button text="Delete" tooltip="Delete Workflow" press="onPressDeleteWorkflow" type="Reject" visible="{oModel>/oUserPermissions/ADMIN_WORKFLOW_BUILDER_DELETE_STATUS}"/> -->
+                        </m:content>
+                    </m:OverflowToolbar>
+                </m:headerToolbar>
+                <m:infoToolbar>
+                    <m:OverflowToolbar id="infoToolBar" >
+                        <m:Label id="infoLabel" text="Clear Selection"  />
+                     <m:Button icon="sap-icon://clear-all" id="clear" press="onClear" />
+                    </m:OverflowToolbar>
+                </m:infoToolbar>
+                <m:columns>
+                    <m:Column visible="false">
+                        <m:Text text="ID" />
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Name" />
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Description" />
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Type" />
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Created By" />
+                    </m:Column>
+                    <m:Column hAlign="End">
+                        <m:Text text="Created At" />
+                    </m:Column>
+                    <m:Column hAlign="Begin">
+                        <m:Text text="Updated By" />
+                    </m:Column>
+                    <m:Column hAlign="End">
+                        <m:Text text="Updated At" />
+                    </m:Column>
+                     <m:Column hAlign="Center">
+                        <m:Text text="Status" />
+                    </m:Column>
+                </m:columns>
+                <m:items>
+                    <m:ColumnListItem
+                        type="Active"
+                        press="onLineItemPress"
+                    >
+                        <m:Text text="{oGlobalWFModel>id}" />
+                        <m:Text text="{oGlobalWFModel>name}" />
+                        <m:Text text="{oGlobalWFModel>description}" />
+                        <m:Text text="{oGlobalWFModel>workflow_type}" />
+                        <m:Text text="{oGlobalWFModel>created_by}" />
+                        <!-- <m:Text text="{oGlobalWFModel>created_on}" /> -->
+                        <m:Text text="{path: 'oGlobalWFModel>created_on', formatter: '.formatter.formatDateTime'}" />
+                        <m:Text text="{oGlobalWFModel>updated_by}" />
+                        <!-- <m:Text text="{oGlobalWFModel>updated_on}" /> -->
+                        <m:Text text="{path: 'oGlobalWFModel>updated_on', formatter: '.formatter.formatDateTime'}" />
+                       <m:Switch enabled="false"
+    state="{= ${oGlobalWFModel>status} === 'Active'}"
+    class="{path: 'oGlobalWFModel>status', formatter: '.formatter.statusToColor'}"
+/>
+                    </m:ColumnListItem>
+                    <!-- <m:ColumnListItem >
+                                            <m:Text text="Naveen" />
+                                            <m:Text text="" />
+											 <m:Text text="" />
+                                            <m:Text text="" />
+                                        </m:ColumnListItem>
+										<m:ColumnListItem >
+                                            <m:Text text="Karthi" />
+                                            <m:Text text="" />
+											 <m:Text text="" />
+                                            <m:Text text="" />
+                                        </m:ColumnListItem> -->
+                </m:items>
+            </m:Table>
+        </content>
+    </DynamicPage>
+    <m:Dialog
+        id="assignDialog"
+        title="Assign Workflow"
+        draggable="true"
+        resizable="true"
+        afterClose="onDialogClose"
+        stretchOnPhone="true"
+    >
+        <m:content>
+            <m:VBox
+                justifyContent="Center"
+                class="sapUiSmallMargin"
+            >
+                <m:Label text="Select Assignment Type" />
+                <m:Select
+                    id="assignmentSelect"
+                    width="100%"
+                >
+                    <core:Item
+                        key="allPayout"
+                        text="All Payout"
+                    />
+                    <!-- <core:Item
+                        key="asset"
+                        text="Based on Asset"
+                    />
+                    <core:Item
+                        key="venture"
+                        text="Based on Venture"
+                    /> -->
+                </m:Select>
+            </m:VBox>
+        </m:content>
+        <m:beginButton>
+            <m:Button
+                text="Assign"
+                press="onAssign"
+            />
+        </m:beginButton>
+        <m:endButton>
+            <m:Button
+                text="Cancel"
+                press="onCancel"
+            />
+        </m:endButton>
+    </m:Dialog>
+</mvc:View>

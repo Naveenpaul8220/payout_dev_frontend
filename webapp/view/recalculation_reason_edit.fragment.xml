@@ -1,0 +1,17 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+<Dialog id="recalculation_reason_edit" title="Recalculation Reason Edit" contentWidth="20%" draggable="true">
+<beginButton>
+<Button text="{i18n>Update}" press="onUpdateReasonEdit" type="Accept"/>
+</beginButton>
+<endButton>
+<Button text="{i18n>Close}" press="onCloseReasonEdit" type="Reject"/>
+</endButton>
+
+<f:SimpleForm>
+<Label text="Reason ID" visible="false"/>
+<Input id="reason_id" value="{oModelLineItem>/id}" editable="false" visible="false"/>
+<Label text="Reason" />
+<Input id="reason_name" value="{oModelLineItem>/stage}" editable="true"/>
+</f:SimpleForm>
+</Dialog>
+</core:FragmentDefinition>

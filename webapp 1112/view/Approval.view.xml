@@ -1,0 +1,871 @@
+<mvc:View
+    controllerName="payoutdev.controller.Approval"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:table="sap.ui.table"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+>
+    <f:DynamicPage showFooter="true">
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title
+                        text="Management Approval"
+                        level="H3"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <f:content>
+                    <fb:FilterBar
+                        id="filterbar"
+                        reset="onResetfilter"
+                        search="onSearch"
+                        useToolbar="false"
+                        showGoOnFB="true"
+                        showClearOnFB="true"
+                        class="sapUiSmallMarginBottom"
+                        clear="onResetfilter"
+                    >
+                        <fb:filterItems>
+                            <fb:FilterItem
+                                name="Select Method"
+                                label="Select Method"
+                            >
+                                <fb:control>
+                                    <ComboBox
+                                        id="methodApproval"
+                                        selectedKey="Status Review"
+                                        selectionChange="onChangeMethod"
+                                        valueState="Success"
+                                        valueStateText="Please select the Method"
+                                    >
+                                        <core:ListItem
+                                            text="Management Approval"
+                                            key="Management Approval"
+                                        />
+                                        <core:ListItem
+                                            text="Status Review"
+                                            key="Status Review"
+                                        />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <Page
+                title="Approval"
+                titleLevel="H1"
+            >
+                <IconTabBar
+                    id="idIconTabBarStretchContent"
+                    stretchContentHeight="true"
+                    select=".onloadApprovaldata"
+                    backgroundDesign="Solid"
+                    class="sapUiResponsivePadding--header sapUiResponsivePadding--content"
+                >
+                    <items>
+                    <IconTabFilter
+                            text="All"
+                            key="All"
+                            icon="sap-icon://accept"
+                            id="all"
+                            iconColor="Positive"
+                            design="Horizontal"
+                        >
+                            <f:DynamicPage id="dynamicPageId12">
+                                <f:content>
+                                    <table:Table
+                                        rows="{ path: 'oModelAllData>/' }"
+                                        visibleRowCount="17"
+                                        selectionMode="None"
+                                    >
+                                        <table:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title
+                                                        text="Process List"
+                                                        level="H3"
+                                                    />
+                                                    <ToolbarSpacer />
+                                                    <Button
+                                                        icon="sap-icon://refresh"
+                                                        press="onRefresh"
+                                                    />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </table:extension>
+                                        <table:noData>
+                                            <IllustratedMessage />
+                                        </table:noData>
+                                        <table:columns>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PROCESS_ID"
+                                                sortProperty="PROCESS_ID">
+                                                <Label text="Process ID" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>PROCESS_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_ID"
+                                                sortProperty="PAYOUT_ID">
+                                                <Label text="{i18n>PayoutID}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>PAYOUT_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PERIOD"
+                                                sortProperty="PERIOD">
+                                                <Label text="{i18n>Period}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>PERIOD}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="COMPANY_CODE"
+                                                sortProperty="COMPANY_CODE">
+                                                <Label
+                                                    text="{i18n>CompanyCode}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>COMPANY_CODE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="EXPENSE_VENTURE"
+                                                sortProperty="EXPENSE_VENTURE">
+                                                <Label
+                                                    text="{i18n>ExpenseVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>EXPENSE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE_VENTURE"
+                                                sortProperty="REVENUE_VENTURE">
+                                                <Label
+                                                    text="{i18n>RevenueVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>REVENUE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_BEGINING_BALANCE"
+                                                sortProperty="PAYOUT_BEGINING_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutBeginingBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelAllData>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="ADJUSTMENT_BALANCE"
+                                                sortProperty="ADJUSTMENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>AdjustedBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelAllData>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PENALTY_TOTAL"
+                                                sortProperty="PENALTY_TOTAL">
+                                                <Label text="Total" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelAllData>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE"
+                                                sortProperty="REVENUE">
+                                                <Label text="{i18n>Revenue}" />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelAllData>REVENUE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_CURRENT_BALANCE"
+                                                sortProperty="PAYOUT_CURRENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutCurrentBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelAllData>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_STATUS"
+                                                sortProperty="APPROVAL_STATUS">
+                                                <Label text="{i18n>Status}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelAllData>APPROVAL_STATUS}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                        </table:columns>
+                                    </table:Table>
+                                </f:content>
+                            </f:DynamicPage>
+                        </IconTabFilter>
+                        <IconTabFilter
+                            text="Pending"
+                            key="Pending"
+                            icon="sap-icon://pending"
+                            id="pending"
+                            iconColor="Default"
+                            design="Horizontal"
+                        >
+                            <f:DynamicPage
+                                id="dynamicPageId"
+                                showFooter="true"
+                            >
+                                <f:content>
+                                    <table:Table
+                                        id="approval"
+                                        selectionMode="MultiToggle"
+                                        visibleRowCount="17"
+                                        rows="{ path: 'oModelPending>/' }"
+                                        rowSelectionChange="onpresscellclick"
+                                    >
+                                        <!-- <table:toolbar>
+                                <Toolbar>
+                                    <ToolbarSpacer/>
+                                    <Button icon="sap-icon://refresh" press="onRefresh"/>
+                                </Toolbar>
+                            </table:toolbar> -->
+                                        <table:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title
+                                                        text="Pending List"
+                                                        level="H3"
+                                                    />
+                                                    <ToolbarSpacer />
+                                                    <Button
+                                                        icon="sap-icon://refresh"
+                                                        press="onRefresh"
+                                                    />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </table:extension>
+                                        <table:noData>
+                                            <IllustratedMessage />
+                                        </table:noData>
+                                        <table:columns>
+                                            <table:Column visible="false">
+                                                <Label text="ID" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End"
+                                                filterProperty="PROCESS_ID"
+                                                sortProperty="PROCESS_ID"
+                                            >
+                                                <Label text="Process ID" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>PROCESS_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End"
+                                                filterProperty="PAYOUT_ID"
+                                                sortProperty="PAYOUT_ID"
+                                            >
+                                                <Label text="{i18n>PayoutID}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>PAYOUT_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PERIOD"
+                                                sortProperty="PERIOD">
+                                                <Label text="{i18n>Period}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>PERIOD}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="COMPANY_CODE"
+                                                sortProperty="COMPANY_CODE">
+                                                <Label
+                                                    text="{i18n>CompanyCode}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>COMPANY_CODE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="EXPENSE_VENTURE"
+                                                sortProperty="EXPENSE_VENTURE">
+                                                <Label
+                                                    text="{i18n>ExpenseVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>EXPENSE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE_VENTURE"
+                                                sortProperty="REVENUE_VENTURE">
+                                                <Label
+                                                    text="{i18n>RevenueVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>REVENUE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_BEGINING_BALANCE"
+                                                sortProperty="PAYOUT_BEGINING_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutBeginingBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelPending>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="ADJUSTMENT_BALANCE"
+                                                sortProperty="ADJUSTMENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>AdjustedBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelPending>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PENALTY_TOTAL"
+                                                sortProperty="PENALTY_TOTAL">
+                                                <Label text="Total" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelPending>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE"
+                                                sortProperty="REVENUE">
+                                                <Label text="{i18n>Revenue}" />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelPending>REVENUE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_CURRENT_BALANCE"
+                                                sortProperty="PAYOUT_CURRENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutCurrentBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelPending>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_STATUS"
+                                                sortProperty="APPROVAL_STATUS">
+                                                <Label text="{i18n>Status}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelPending>APPROVAL_STATUS}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <!-- <table:Column>
+                                    <Label text="Created By" />
+                                    <table:template>
+                                        <Text text="{oModelPending>CREATED_BY}" />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column>
+                                    <Label text="Created At" />
+                                    <table:template>
+                                        <Text text="{oModelPending>CREATED_AT}" />
+                                    </table:template>
+                                </table:Column> -->
+                                        </table:columns>
+                                    </table:Table>
+                                </f:content>
+                                <f:footer>
+                                    <OverflowToolbar>
+                                        <ToolbarSpacer />
+                                        <Button
+                                            type="Accept"
+                                            text="Approve"
+                                            press="onPressApprove"
+                                            id="approve"
+                                            visible="{= ${oModel>/oUserPermissions/APPROVAL_APPROVAL_CREATE_STATUS} || ${oModel>/oUserPermissions/APPROVAL_APPROVAL_EDIT_STATUS} }"
+                                        />
+                                        <Button
+                                            type="Reject"
+                                            text="Reject"
+                                            press="onPressReject"
+                                            id="reject"
+                                            visible="{= ${oModel>/oUserPermissions/APPROVAL_APPROVAL_CREATE_STATUS} || ${oModel>/oUserPermissions/APPROVAL_APPROVAL_EDIT_STATUS} }"
+                                        />
+                                    </OverflowToolbar>
+                                </f:footer>
+                            </f:DynamicPage>
+                        </IconTabFilter>
+                        <IconTabFilter
+                            text="Approved"
+                            key="Approved"
+                            icon="sap-icon://accept"
+                            id="approved"
+                            iconColor="Positive"
+                            design="Horizontal"
+                        >
+                            <f:DynamicPage id="dynamicPageId1">
+                                <f:content>
+                                    <table:Table
+                                        rows="{ path: 'oModelApprove>/' }"
+                                        visibleRowCount="17"
+                                        selectionMode="None"
+                                    >
+                                        <table:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title
+                                                        text="Approved List"
+                                                        level="H3"
+                                                    />
+                                                    <ToolbarSpacer />
+                                                    <Button
+                                                        icon="sap-icon://refresh"
+                                                        press="onRefresh"
+                                                    />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </table:extension>
+                                        <table:noData>
+                                            <IllustratedMessage />
+                                        </table:noData>
+                                        <table:columns>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PROCESS_ID"
+                                                sortProperty="PROCESS_ID">
+                                                <Label text="Process ID" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>PROCESS_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_ID"
+                                                sortProperty="PAYOUT_ID">
+                                                <Label text="{i18n>PayoutID}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>PAYOUT_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PERIOD"
+                                                sortProperty="PERIOD">
+                                                <Label text="{i18n>Period}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>PERIOD}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="COMPANY_CODE"
+                                                sortProperty="COMPANY_CODE">
+                                                <Label
+                                                    text="{i18n>CompanyCode}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>COMPANY_CODE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="EXPENSE_VENTURE"
+                                                sortProperty="EXPENSE_VENTURE">
+                                                <Label
+                                                    text="{i18n>ExpenseVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>EXPENSE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE_VENTURE"
+                                                sortProperty="REVENUE_VENTURE">
+                                                <Label
+                                                    text="{i18n>RevenueVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>REVENUE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_BEGINING_BALANCE"
+                                                sortProperty="PAYOUT_BEGINING_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutBeginingBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelApprove>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="ADJUSTMENT_BALANCE"
+                                                sortProperty="ADJUSTMENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>AdjustedBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelApprove>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PENALTY_TOTAL"
+                                                sortProperty="PENALTY_TOTAL">
+                                                <Label text="Total" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelApprove>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE"
+                                                sortProperty="REVENUE">
+                                                <Label text="{i18n>Revenue}" />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelApprove>REVENUE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_CURRENT_BALANCE"
+                                                sortProperty="PAYOUT_CURRENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutCurrentBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelApprove>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_STATUS"
+                                                sortProperty="APPROVAL_STATUS">
+                                                <Label text="{i18n>Status}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>APPROVAL_STATUS}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_BY"
+                                                sortProperty="APPROVAL_BY">
+                                                <Label text="Approved By" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>APPROVAL_BY}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="APPROVAL_AT"
+                                                sortProperty="APPROVAL_AT">
+                                                <Label text="Approved At" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelApprove>APPROVAL_AT}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                        </table:columns>
+                                    </table:Table>
+                                </f:content>
+                            </f:DynamicPage>
+                        </IconTabFilter>
+                        <IconTabFilter
+                            text="Rejected"
+                            key="Rejected"
+                            icon="sap-icon://decline"
+                            id="rejected"
+                            iconColor="Negative"
+                            design="Horizontal"
+                        >
+                            <f:DynamicPage id="dynamicPageId2">
+                                <f:content>
+                                    <table:Table
+                                        rows="{ path: 'oModelReject>/' }"
+                                        visibleRowCount="17"
+                                        selectionMode="None"
+                                    >
+                                        <table:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <Title
+                                                        text="Rejected List"
+                                                        level="H3"
+                                                    />
+                                                    <ToolbarSpacer />
+                                                    <Button
+                                                        icon="sap-icon://refresh"
+                                                        press="onRefresh"
+                                                    />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </table:extension>
+                                        <table:noData>
+                                            <IllustratedMessage />
+                                        </table:noData>
+                                        <table:columns>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PROCESS_ID"
+                                                sortProperty="PROCESS_ID">
+                                                <Label text="Process ID" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>PROCESS_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_ID"
+                                                sortProperty="PAYOUT_ID">
+                                                <Label text="{i18n>PayoutID}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>PAYOUT_ID}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PERIOD"
+                                                sortProperty="PERIOD">
+                                                <Label text="{i18n>Period}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>PERIOD}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="COMPANY_CODE"
+                                                sortProperty="COMPANY_CODE">
+                                                <Label
+                                                    text="{i18n>CompanyCode}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>COMPANY_CODE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="EXPENSE_VENTURE"
+                                                sortProperty="EXPENSE_VENTURE">
+                                                <Label
+                                                    text="{i18n>ExpenseVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>EXPENSE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE_VENTURE"
+                                                sortProperty="REVENUE_VENTURE">
+                                                <Label
+                                                    text="{i18n>RevenueVenture}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>REVENUE_VENTURE}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_BEGINING_BALANCE"
+                                                sortProperty="PAYOUT_BEGINING_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutBeginingBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelReject>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="ADJUSTMENT_BALANCE"
+                                                sortProperty="ADJUSTMENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>AdjustedBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelReject>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PENALTY_TOTAL"
+                                                sortProperty="PENALTY_TOTAL">
+                                                <Label text="Total" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelReject>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="REVENUE"
+                                                sortProperty="REVENUE">
+                                                <Label text="{i18n>Revenue}" />
+                                                <table:template>
+                                                    <Text 
+                                                        text="{path: 'oModelReject>REVENUE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="PAYOUT_CURRENT_BALANCE"
+                                                sortProperty="PAYOUT_CURRENT_BALANCE">
+                                                <Label
+                                                    text="{i18n>PayoutCurrentBalance}"
+                                                />
+                                                <table:template>
+                                                    <Text
+                                                        text="{path: 'oModelReject>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_STATUS"
+                                                sortProperty="APPROVAL_STATUS">
+                                                <Label text="{i18n>Status}" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>APPROVAL_STATUS}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_REASON"
+                                                sortProperty="APPROVAL_REASON">
+                                                <Label text="Rejected Reason" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>APPROVAL_REASON}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="Begin" 
+                                                filterProperty="APPROVAL_BY"
+                                                sortProperty="APPROVAL_BY">
+                                                <Label text="Rejected By" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>APPROVAL_BY}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column hAlign="End" 
+                                                filterProperty="APPROVAL_AT"
+                                                sortProperty="APPROVAL_AT">
+                                                <Label text="Rejected At" />
+                                                <table:template>
+                                                    <Text
+                                                        text="{oModelReject>APPROVAL_AT}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                        </table:columns>
+                                    </table:Table>
+                                </f:content>
+                            </f:DynamicPage>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+            </Page>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

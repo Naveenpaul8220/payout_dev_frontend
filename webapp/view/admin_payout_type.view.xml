@@ -1,0 +1,99 @@
+<mvc:View
+    controllerName="payoutdev.controller.admin_payout_type"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:vm="sap.ui.comp.variants"
+    xmlns:table="sap.ui.table"
+    xmlns:rm="sap.ui.table.rowmodes"
+>
+    <f:DynamicPage
+        id="dynamicPageId"
+        headerExpanded="{/headerExpanded}"
+    >
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title
+                        text="{i18n>PayoutType}"
+                        level="H3"
+                    />
+                </f:heading>
+                <f:actions>
+                    <ToolbarSpacer />
+                    <Button
+                        tooltip="{i18n>Add}"
+                        icon="sap-icon://add"
+                        type="Accept"
+                        press="onPressAdd"
+                        visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_CREATE_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Edit}"
+                        icon="sap-icon://edit"
+                        type="Accept"
+                        press="onPressEdit"
+                        id="edit"
+                        enabled="false"
+                        visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_EDIT_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Delete}"
+                        icon="sap-icon://delete"
+                        type="Reject"
+                        press="onPressDelete"
+                        id="delete"
+                        enabled="false"
+                        visible="{oModel>/oUserPermissions/ADMIN_PAYOUT_TYPE_DELETE_STATUS}"
+                    />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <table:Table
+                alternateRowColors="true"
+                rows="{path:'oModel>/PayoutType'}"
+                selectionMode="Single"
+                selectionBehavior="RowOnly"
+                rowSelectionChange="onLineItem"
+            >
+            <table:rowMode>
+                    <rm:Auto
+                        minRowCount="10"
+                        maxRowCount="{= ${oModel>/PayoutType}.length || 5}"
+                    />
+                </table:rowMode>
+                <table:noData>
+                    <IllustratedMessage />
+                </table:noData>
+                <table:columns>
+                    <!-- <table:Column hAlign="End" sortProperty="ID" filterProperty="ID">
+                        <Text text="{i18n>TypeID}" />
+                        <table:template>
+                            <Text text="{oModel>ID}" />
+                        </table:template>
+                    </table:Column> -->
+                    <table:Column hAlign="Begin" sortProperty="PAYOUT_TYPE" filterProperty="PAYOUT_TYPE">
+                        <Text text="{i18n>PayoutType}" />
+                        <table:template>
+                            <Text text="{oModel>PAYOUT_TYPE}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="End" sortProperty="CREATED_DATE_FORMAT" filterProperty="CREATED_DATE_FORMAT">
+                        <Text text="{i18n>CreatedDate}" />
+                        <table:template>
+                            <Text text="{oModel>CREATED_DATE_FORMAT}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column hAlign="End" sortProperty="UPDATED_DATE" filterProperty="UPDATED_DATE">
+                        <Text text="Updated Date" />
+                        <table:template>
+                            <Text text="{oModel>UPDATED_DATE}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

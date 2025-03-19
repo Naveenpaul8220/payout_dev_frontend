@@ -1,0 +1,304 @@
+<mvc:View
+    controllerName="payoutdev.controller.workflow_stageconfigure"
+    displayBlock="true"
+    height="100%"
+    xmlns="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:main="sap.ui.webc.main"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+<!-- <f:FlexibleColumnLayout layout="{layoutMod>/layout}">
+<f:midColumnPages>  -->
+    <ObjectPageLayout
+        id="ObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title
+                        text="Configure Stage Node"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <!-- <m:Avatar src="../../../../../../../{products>ProductPicUrl}" displaySize="S" displayShape="Square"/> -->
+                            <m:Title
+                                text="Configure Stage Node"
+                                wrapping="true"
+                                class="sapUiTinyMarginEnd"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+							<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/> -->
+                    <m:OverflowToolbarButton
+                        id="updateStage"
+                        text="Update"
+                        type="Transparent"
+                        icon="sap-icon://accept"
+                        press="handleUpdate"
+                        tooltip="Update"
+                        visible="false"
+                    />
+                    <m:OverflowToolbarButton
+                        id="saveStage"
+                        text="Save"
+                        type="Transparent"
+                        icon="sap-icon://save"
+                        press="handleSave"
+                        tooltip="Save"
+                       visible="false"
+                    />
+                    <m:OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        text="Cancel"
+                        press="handleClose"
+                        tooltip="Close middle column"
+                        visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <sections>
+            <ObjectPageSection
+                title="Basic Details"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label
+                                        text="Name"
+                                        required="true"
+                                        
+                                    />
+                                    <m:Input
+                                        id="stageName"
+                                         valueStateText="Name is required"
+                                    />
+                                    <m:Label text="Description" />
+                                    <m:TextArea
+                                        id="stageDesc"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <ObjectPageSection
+                title="Approvers"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <m:Table
+                                id="tableApprovers"
+                                items="{ path: 'oGlobalWFModel>/approvers'}"
+                            >
+                                <m:headerToolbar>
+                                    <m:OverflowToolbar>
+                                        <m:ToolbarSpacer />
+                                        <m:Button
+                                            text="Refresh"
+                                            icon="sap-icon://refresh"
+                                            press="onRefreshApproversPress"
+                                        />
+                                        <m:Button
+                                            text="Add Approvers"
+                                            press="handleAddApproversPress"
+                                        />
+                                    </m:OverflowToolbar>
+                                </m:headerToolbar>
+                                <m:columns>
+                                    <m:Column hAlign="Begin">
+                                        <m:Text text="Name" />
+                                    </m:Column>
+                                    <m:Column hAlign="Begin">
+                                        <m:Text text="Email" />
+                                    </m:Column>
+                                    <m:Column>
+                                        <m:Text text="Actions" />
+                                    </m:Column>
+                                </m:columns>
+                                <m:items>
+                                    <m:ColumnListItem>
+                                        <m:Text
+                                            text="{ path: 'oGlobalWFModel>name', formatter: '.formatter.formatName'}"
+                                        />
+                                        <m:Text
+                                            text="{ parts: ['oGlobalWFModel>emails', 'oGlobalWFModel>mail'], formatter: '.formatter.formatEmail'}"
+                                        />
+                                        <m:Button
+                                            text="Delete"
+                                            icon="sap-icon://delete"
+                                            press="onDeletePress"
+                                        />
+                                    </m:ColumnListItem>
+                                </m:items>
+                            </m:Table>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <ObjectPageSection
+                title="Flow Config"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <m:VBox>
+                                <m:HBox
+                                    class="sapUiSmallMarginBottom"
+                                    alignItems="Center"
+                                >
+                                    <m:Text
+                                        text="Sequence"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <m:Switch
+                                        id="sequenceSwitch"
+                                        state="{/isParallel}"
+                                        customTextOn="P"
+                                        customTextOff="S"
+                                        change="onSequenceSwitchChange"
+                                    />
+                                    <m:Text
+                                        text="Parallel"
+                                        class="sapUiTinyMarginStart"
+                                    />
+                                </m:HBox>
+
+                                <m:HBox
+                                    id="limitUsersHBox"
+                                    alignItems="Center"
+                                    visible="{/isParallel}"
+                                >
+                                    <m:Text
+                                        text="All Users"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <m:Switch
+                                        id="limitUsersSwitch"
+                                        state="{/isLimitUsers}"
+                                        customTextOn="L"
+                                        customTextOff="A"
+                                        change="onLimitUsersSwitchChange"
+                                    />
+                                    <m:Text
+                                        text="Limit Users"
+                                        class="sapUiTinyMarginStart"
+                                    />
+                                </m:HBox>
+
+                                <m:HBox
+                                    id="approversHBox"
+                                    alignItems="Center"
+                                    class="sapUiSmallMarginTop"
+                                    visible="{/isLimitUsers}"
+                                >
+                                    <m:Label text="Total Approvers" />
+                                    <main:StepInput
+                                        id="stepInputApprovers"
+                                        placeholder="Enter number"
+                                        width="100px"
+                                        value="{/tot_approvers}"
+                                        class="sapUiTinyMarginBegin"
+                                        change="handleChange"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <ObjectPageSection
+                title="Due Date"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <m:VBox>
+                                <m:Label
+                                    text="Priority:"
+                                    labelFor="idComboBoxSuccess"
+                                />
+                                <m:RadioButtonGroup
+                                    id="priority1"
+                                    valueState="Information"
+                                >
+                                    <m:RadioButton
+                                        text="Low"
+                                        selected="{= ${/priority} === 'low' }"
+                                    />
+                                    <m:RadioButton
+                                        text="Medium"
+                                        selected="{= ${/priority} === 'medium' }"
+                                    />
+                                    <m:RadioButton
+                                        text="High"
+                                        selected="{= ${/priority} === 'high' }"
+                                    />
+                                </m:RadioButtonGroup>
+
+                     
+
+                                <m:VBox
+                                    id="idVBox"
+                                    class="sapUiSmallMarginTop"
+                                />
+                            </m:VBox>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+    <!-- </f:midColumnPages> </f:FlexibleColumnLayout> -->
+</mvc:View>

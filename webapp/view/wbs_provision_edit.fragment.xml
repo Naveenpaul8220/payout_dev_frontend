@@ -1,0 +1,108 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:t="sap.ui.table" xmlns:mvc="sap.ui.core.mvc">
+    <m:Dialog id="assignprovision_edit" title="Edit Provision" draggable="true" >
+        <m:beginButton>
+            <m:Button text="{i18n>Save}" press=".onSaveEditProvision" type="Accept"/>
+        </m:beginButton>
+        <m:endButton>
+            <m:Button text="{i18n>Close}" press=".onCloseEditProvision" type="Reject"/>
+        </m:endButton>
+       <t:TreeTable id="idwbsprovisiontableedit" selectionMode="None" rows="{path: 'oModel>/loadprovisionedit', parameters: {'arrayNames':['PARENT']}}" toggleOpenState="onchildopen">
+                                   <t:extension>
+                                        <m:OverflowToolbar>
+                                            <m:Title text="{i18n>AssignProvision}" level="H2" />
+                                            <m:ToolbarSpacer />
+                                            <m:HBox>
+                                                <m:Label text="{i18n>ProvisionGroupID}: {oModel>/ProvisionGroupId}" class="sapUiTinyMarginEnd" />
+                                            </m:HBox>
+                                            
+                                            <m:ToolbarSpacer />
+                                            <m:HBox>
+                                                <m:Label text="{i18n>OverrideSignatoryPercentage}:" visible="true" id="idSign1edit" class="labelGLText" />
+                                                <m:Input id="idSignedit" value="{oModel>/SignPercentage}" width="70px" visible="true" type="Number" />
+                                            </m:HBox>
+                                            <m:HBox>
+                                                <m:Label text="{i18n>OverrideNonSignatoryPercentage}:" visible="true" id="idNonSign1edit" class="labelGLText" />
+                                                <m:Input id="idNonSignedit" value="{oModel>/NonSignPercentage}" width="70px" visible="true" type="Number"/>
+                                            </m:HBox>
+                                            <m:OverflowToolbarButton tooltip="{i18n>OverrideDefaultPercentageValues}" press="onCheckedEdit" type="Transparent" icon="sap-icon://pull-down" id="overrideedit" visible="true" />
+                                            <!-- <m:OverflowToolbarButton tooltip="{i18n>ClearFilter}" press="onCancelFilterProvision" type="Transparent" icon="sap-icon://clear-filter" id="clearedit" enabled="false"/> -->
+                                            <m:Button tooltip="{i18n>Collapse}" press="onCollapseAlledit" icon="sap-icon://collapse-all"/>
+                                            <m:Button tooltip="{i18n>Expand}" press="onExpandedit" icon="sap-icon://expand-all"/>
+                                            <!-- <m:OverflowToolbarButton icon="sap-icon://download-from-cloud" tooltip="{i18n>GetAccounts}" type="Accept" press="onAddLineItemProvision" id="getaccedit" enabled="true" /> -->
+                                            <!-- <m:OverflowToolbarButton tooltip="{i18n>Save}" icon="sap-icon://save" press="onSaveProvision" enabled="false" id="saveedit" /> -->
+                                        </m:OverflowToolbar>
+                                    </t:extension>
+                                   <t:columns>
+                                                             
+                                                            <t:Column width="16rem" hAlign="End">
+                                                                <m:Label text="{i18n>WBSElement}"/>
+                                                                <t:template>
+                                                                    <m:Text text="{oModel>WBSElement}"/>
+                                                                </t:template>
+                                                            </t:Column>
+                                                            <t:Column width="18rem" hAlign="Begin">
+                                                                <m:Label text="{i18n>WBSDescription}"/>
+                                                                <t:template>
+                                                                    <m:Text text="{oModel>WBSDescription}"/>
+                                                                </t:template>
+                                                            </t:Column>
+                                                           <t:Column width="15rem" filterProperty="ResponsibleCostCenter" sortProperty="ResponsibleCostCenter" hAlign="End">
+                                                                <m:Label text="{i18n>CostCenter}" />
+                                                                <t:template>
+                                                                    <m:Text text="{oModel>ResponsibleCostCenter}"/>
+                                                                </t:template>
+                                                            </t:Column>
+                                                            <t:Column width="15rem" hAlign="End">
+                                                                <m:Label text="{i18n>SignatoryPercentage}"/>
+                                                                <t:template>
+                                                                    <m:Input value="{oModel>SIGNATORY_PERCENTAGE}" id="signperedit" />
+                                                                </t:template>
+                                                            </t:Column>
+                                                            <t:Column width="15rem" hAlign="End">
+                                                                <m:Label text="{i18n>NonSignatoryPercentage}"/>
+                                                                <t:template>
+                                                                    <m:Input value="{oModel>NON_SIGNATORY_PERCENTAGE}" id="nonsignperedit" />
+                                                                </t:template>
+                                                            </t:Column>
+                                                            <t:Column width="4rem" hAlign="Center" id="pulldownedit" >
+                                                                <m:Label />
+                                                                <t:template>
+                                                                    <m:Button icon="sap-icon://pull-down" press="onpresssignEdit" visible="{oModel>arrowdown}" tooltip="Override percentage"/>
+                                                                </t:template>
+                                                            </t:Column>
+                                                            <t:Column hAlign="Center">
+                                                                <m:Label text="{i18n>Exempt}" id="exemptedit"/>
+                                                                <t:template>
+                                                                    <m:CheckBox selected="{oModel>EXEMPT}" id="exempttedit" select="onselectcheckbox"/>
+                                                                </t:template>
+                                                            </t:Column>
+
+                                                            <t:Column width="0rem">
+                                        <m:Label text="" />
+                                        <t:template>
+                                            <m:Text
+                                                text="{oModel>WBSElementHierarchyLevel}"
+                                            />
+                                        </t:template>
+                                    </t:Column>
+                                    <!-- <t:Column width="0rem">
+                                        <m:Label text="" />
+                                        <t:template>
+                                            <m:Text
+                                                text="{oModel>TEMP_WBSELEMENT}"
+                                            />
+                                        </t:template>
+                                    </t:Column> -->
+                                    <t:Column width="0rem">
+                                        <m:Label text="" />
+                                        <t:template>
+                                            <m:Text
+                                                text="{oModel>newIndex}"
+                                            />
+                                        </t:template>
+                                    </t:Column>
+        
+                                                            </t:columns>
+                                </t:TreeTable>
+    </m:Dialog>
+</core:FragmentDefinition>

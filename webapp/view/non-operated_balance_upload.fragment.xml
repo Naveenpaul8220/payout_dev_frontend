@@ -1,0 +1,108 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+>
+    <Dialog
+        id="non-operated_balance_upload"
+        title="{i18n>Import}"
+        resizable="true"
+        draggable="true"
+        contentWidth="50%"
+    >
+        <beginButton>
+            <Button
+                id="ARPAtoolRevision1"
+                text="{i18n>Upload}"
+                type="Accept"
+                icon="sap-icon://upload-to-cloud"
+                press="onUploadBalance"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="idClosebtt"
+                text="{i18n>Close}"
+                type="Reject"
+                press=".onCloseErrorLogPopover1"
+            />
+        </endButton>
+ 
+        <Table
+            id="idTableARPABudgetItems"
+            inset="true"
+            items="{oModelnanopbalance>/}"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <ToolbarSpacer />
+                        <ToolbarSpacer />
+                        <Button
+                            text="Download Templete"
+                            icon="sap-icon://excel-attachment"
+                            tooltip="Upload Templete for Balance"
+                            type="Accept"
+                            press="onPressBalanceTemplate"
+                        />
+                        <u:FileUploader
+                            id="fileUploaderFS"
+                            sameFilenameAllowed="true"
+                            iconOnly="false"
+                            buttonOnly="true"
+                            fileType="XLSX,xlsx"
+                            icon="sap-icon://upload"
+                            iconFirst="true"
+                            style="Transparent"
+                            change="onUploadFile1"
+                        />
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <!-- <Column >
+<Text text="{i18n>PayoutID}"/>
+</Column> -->
+                <Column hAlign="End">
+                    <Text text="{i18n>CostCenter}" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="{i18n>PayoutBalanceDate}" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="{i18n>PayoutBalance}" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="{i18n>AdjustmentType}" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="{i18n>Description}" />
+                </Column>
+ 
+                <Column hAlign="End">
+                    <Text text="Payout Current Balance" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <!-- <Text text="{oModelnanopbalance>PAYOUT_ID}"/> -->
+                        <Text text="{oModelnanopbalance>COST_CENTER}" />
+                        <Text text="{oModelnanopbalance>PAYOUT_BALANCE_DATE}" />
+                        <!-- <Text text="{oModelnanopbalance>PAYOUT_BALANCE}"/> -->
+                        <Text
+                            text="{path: 'oModelnanopbalance>PAYOUT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                        />
+                        <Text text="{oModelnanopbalance>ADJUSTMENT_TYPE}" />
+                        <Text text="{oModelnanopbalance>DESCRIPTION}" />
+                        <!-- <Text text="{oModelnanopbalance>PAYOUT_CURRENT_BALANCE}"/> -->
+                        <Text
+                            text="{path: 'oModelnanopbalance>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Dialog>
+</core:FragmentDefinition>

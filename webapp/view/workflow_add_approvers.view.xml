@@ -1,0 +1,54 @@
+<mvc:View controllerName="payoutdev.controller.workflow_add_approvers"
+    displayBlock="true"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+		xmlns="sap.f"
+		xmlns:m="sap.m">
+<!-- <FlexibleColumnLayout layout="{layoutMod>/layout}">
+<endColumnPages>  -->
+	<DynamicPage toggleHeaderOnTitleClick="false">
+		<title>
+			<DynamicPageTitle>
+				<heading>
+					<m:FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+						<m:Title text="Add Approvers" wrapping="true" class="sapUiTinyMarginEnd"/>
+					</m:FlexBox>
+				</heading>
+
+				<navigationActions>
+					<!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen"   tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"/> -->
+					
+                    <!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press="handleClose"  tooltip="Close end column" visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"/> -->
+				</navigationActions>
+
+			</DynamicPageTitle>
+		</title>
+		<content>
+			 <m:Table mode="MultiSelect" id="approvers" items="{ path: 'oGlobalWFModel>/oUsers/groups'}" selectionChange=".onListItemPress">
+             <m:headerToolbar>
+                                        <!-- <m:OverflowToolbar>
+                                            <m:content>
+                                                <m:SearchField liveChange=".onSearchPayoutID" enableSuggestions="true"/>
+                                            </m:content>
+                                        </m:OverflowToolbar> -->
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column hAlign="Begin">
+                                            <m:Text text="Name" />
+                                        </m:Column>
+                                        <m:Column hAlign="Begin">
+                                            <m:Text text="Email" />
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem >
+                                            <m:Text text="{oGlobalWFModel>name}" />
+                                            <m:Text text="{oGlobalWFModel>email}" />
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+		</content>
+	</DynamicPage>
+<!-- </endColumnPages> </FlexibleColumnLayout> -->
+</mvc:View>

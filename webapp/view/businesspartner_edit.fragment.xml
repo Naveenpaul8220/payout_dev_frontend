@@ -1,0 +1,56 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="businesspartner_edit" title="Payout Contact Information Update" contentWidth="35%">
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveBusinessPartnerEdit" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseBusinessPartnerEdit" type="Reject"/>
+        </endButton>
+        <HBox >
+                    <f:SimpleForm>
+ 
+                        <Label text="{i18n>CompanyCode}" />
+                        <Input id="idcompanycode" value="{oModel>/companyCode}" editable="false"/>
+ 
+                        <Label text="{i18n>JVBPNumber}" />
+                        <Input id="idjvnum" value="{oModel>/JVBPnum}" editable="false"/>
+ 
+                        <Label text="{i18n>Name1}" required="true"/>
+                        <Input id="idname1" value="{oModelPraBADetails>/NAME_1}"/>
+ 
+                        <Label text="{i18n>Name2}" required="true"/>
+                        <Input id="idname2" value="{oModelPraBADetails>/NAME_2}"/>
+ 
+                        <Label text="{i18n>Name3}" />
+                        <Input id="idname3" value="{oModelPraBADetails>/NAME_3}"/>
+ 
+                        <Label text="{i18n>EMail}" />
+                        <Input id="idemail" value="{oModelPraBADetails>/E_MAIL}"/>
+                    </f:SimpleForm>
+                    <f:SimpleForm>
+                        <Label text="{i18n>Address1}" required="true"/>
+                        <Input id="idaddress1" value="{oModelPraBADetails>/ADDRESS_1}"/>
+ 
+                        <Label text="{i18n>Address2}" required="true"/>
+                        <Input id="idaddress2" value="{oModelPraBADetails>/ADDRESS_2}"/>
+ 
+                       
+                        <Label text="{i18n>Country}" />
+                        <Input id="idcountry" value="{oModelPraBADetails>/COUNTRY}"  showValueHelp="true"  valueHelpIconSrc="sap-icon://value-help" valueHelpRequest="onPressCountryfragment"/>
+ 
+                        <Label text="{i18n>State}" />
+                        <Input id="idstate" value="{oModelPraBADetails>/STATE}" showValueHelp="true"  valueHelpIconSrc="sap-icon://value-help" valueHelpRequest="onPressstatefragment"/>
+ 
+                         <Label text="{i18n>City}" />
+                        <Input id="idcity" value="{oModelPraBADetails>/CITY}"  showValueHelp="true"  valueHelpIconSrc="sap-icon://value-help" valueHelpRequest="onPresscityfragment"/>
+ 
+ 
+                        <Label text="{i18n>PostalCode}" required="true"/>
+                        <Input id="idpostalcode" value="{oModelPraBADetails>/POSTAL_CODE}" type="Number"/>
+ 
+                       
+                       
+                    </f:SimpleForm>
+                    </HBox>
+    </Dialog>
+</core:FragmentDefinition>

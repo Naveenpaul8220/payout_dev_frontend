@@ -1,0 +1,41 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="assignowners_edit" title="Edit Owners" draggable="true" >
+        <beginButton>
+            <Button text="{i18n>Save}" press=".onSaveEditOwners" type="Accept"/>
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseEditOwners" type="Reject"/>
+        </endButton>
+       <m:Table class="sapUxAPObjectPageSubSectionAlignContent provisiontableclass" width="auto" id="idProvisionAssignOwnersTableedit" mode="MultiSelect" items="{ path: 'oModelglAssignOwnerDataa>/' }" sticky="ColumnHeaders,HeaderToolbar">
+                                    <noData>
+                        <IllustratedMessage />
+                    </noData>
+                                    <m:columns>
+                                        <m:Column hAlign="End">
+                                            <m:Text text="{i18n>JVPartner}" />
+                                        </m:Column>
+                                        <m:Column hAlign="Begin">
+                                            <m:Text text="{i18n>PartnerDescription}" />
+                                        </m:Column>
+                                        <m:Column hAlign="End">
+                                            <m:Text text="{i18n>EquityGroupID}" />
+                                        </m:Column>
+                                        <m:Column hAlign="Begin">
+                                            <m:Text text="{i18n>EquityGroupDescription}" />
+                                        </m:Column>
+                                        <m:Column id="vieweqitygrpedit" visible="true" hAlign="Center">
+                                            <m:Text text="{i18n>ViewEquityGroup}" />
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem selected="{oModelglAssignOwnerDataa>checked}" visible="{oModelglAssignOwnerDataa>STATUS}">
+                                            <m:Link text="{oModelglAssignOwnerDataa>JointVenturePartner}" />
+                                            <m:Text text="{oModelglAssignOwnerDataa>JointVenturePartnerName}" />
+                                            <m:Text text="{oModelglAssignOwnerDataa>JntOpgAgrmtEquityGrp}" />
+                                            <m:Text text="{oModelglAssignOwnerDataa>JntOpgAgrmtEquityGrpText}" />
+                                            <m:OverflowToolbarButton tooltip="{i18n>ViewEquityGroup}" icon="sap-icon://company-view" press="onViewEquityGroupPopup" />
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+    </Dialog>
+</core:FragmentDefinition>

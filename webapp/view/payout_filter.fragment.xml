@@ -1,0 +1,143 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:fb="sap.ui.comp.filterbar">
+    <Dialog id="payout_filter" title="{i18n>PayoutFilter}" contentWidth="70%" draggable="true" icon="sap-icon://nav-back">
+        <content>
+            <fb:FilterBar search=".onSearch" useToolbar="false" showGoOnFB="false" showFilterConfiguration="false">
+                <fb:filterItems>
+                <fb:FilterItem name="PayoutID" label="{i18n>PayoutID}">
+                                <fb:control>
+                                    <!-- <ComboBox filterSecondaryValues= "true" id="payoutid" items="{path: 'oModelPayoutfilter>/PAYOUT_ID'}">
+                                        <core:ListItem text="{oModelPayoutfilter>PAYOUT_ID}" key="{oModelPayoutfilter>PAYOUT_ID}"/>
+                                    </ComboBox> -->
+
+                                    <Input
+				id="payoutid"
+				
+				type="Text"
+				placeholder="Enter a Payout Id"
+				showValueHelp="true" valueHelpOnly="true"
+				valueHelpIconSrc="sap-icon://value-help"
+				valueHelpRequest="onPayoutList"/>
+                                </fb:control>
+                            </fb:FilterItem>
+                    <fb:FilterItem name="Company" label="{i18n>CompanyCode}">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="addPayoutCompanySelect" change="onCompanyChange" items="{path: 'oModel>/odatacompanycode'}">
+                                        <core:ListItem text="{oModel>CompanyCode}" key="{oModel>CompanyCode}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                             <fb:FilterItem name="venture" label="{i18n>ExpenseVenture}">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="ventureselect" change="onChangeVenture" items="{path: 'oModelExpenseVenture>/data'}">
+                                        <core:ListItem text="{oModelExpenseVenture>EXPENSE_VENTURE}" key="{oModelExpenseVenture>EXPENSE_VENTURE}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="revenueventure" label="{i18n>RevenueVenture}">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="venturerevenue" change="onChangeVenture" items="{path: 'oModelRevenueVenture>/data'}">
+                                        <core:ListItem text="{oModelRevenueVenture>REVENUE_VENTURE}" key="{oModelRevenueVenture>REVENUE_VENTURE}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                    <fb:FilterItem name="Costcenter1" label="{i18n>CostCenter}">
+                        <fb:control>
+                            <ComboBox filterSecondaryValues= "true" id="costcenter_filter" showSecondaryValues="true" items="{ path: 'oModel>/PayoutCostcenterall/data' }">
+                                <core:ListItem text="{oModel>EXPENSE_COST_CENTER}" key="{oModel>EXPENSE_COST_CENTER}" additionalText="{oModel>EXPENSE_COST_CENTER_NAME}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+
+
+
+<fb:FilterItem name="JOA" label="JOA">
+                                <fb:control>
+                                    <ComboBox id="joafilter" items="{ path: 'oModel>/PayoutFilterAll/JOA'}">
+                                         <core:ListItem text="{oModel>JOA}" key="{oModel>JOA}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                    <fb:FilterItem name="Country" label="Country">
+                                <fb:control>
+                                    <ComboBox id="countryfilter" items="{ path: 'oModel>/PayoutFilterAll/COUNTRY'}" change="onChangeCounty">
+                                        <core:ListItem text="{oModel>COUNTRY}" key="{oModel>COUNTRY}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                             <fb:FilterItem name="State" label="State">
+                                <fb:control>
+                                    <ComboBox id="statefilter" items="{ path: 'oModelState>/'}" change="onChangeState">
+                                        <core:ListItem text="{oModelState>}" key="{oModelState>}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="County" label="County">
+                                <fb:control>
+                                    <ComboBox id="countyfilter" items="{ path: 'oModelCountry>/'}" >
+                                        <core:ListItem text="{oModelCountry>}" key="{oModelCountry>}"/>
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                    <fb:FilterItem name="Well" label="Well">
+                        <fb:control>
+                            <ComboBox id="wellfilter" items="{ path: 'oModel>/PayoutFilterAll/WELL'}">
+                                <core:ListItem text="{oModel>WELL}" key="{oModel>WELL}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+
+                    <!-- <fb:FilterItem name="Well Completion" label="Well Completion">
+                        <fb:control>
+                            <ComboBox >
+                                <core:ListItem text="" key=""/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem> -->
+
+
+
+                    <fb:FilterItem name="C" label="{i18n>Status}">
+                        <fb:control>
+                            <ComboBox filterSecondaryValues= "true" id="selectstatussel" items="{ path: 'oModel>/PayoutFilterAll/STATUS' }">
+                                <core:ListItem text="{oModel>STATUS}" key="{oModel>STATUS}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+
+                    <fb:FilterItem name="E" label="{i18n>PayoutType}">
+                        <fb:control>
+                            <ComboBox filterSecondaryValues= "true" id="payouttypesel" items="{path: 'oModel>/PayoutFilterAll/PAYOUT_TYPE'}">
+                                <core:ListItem text="{oModel>PAYOUT_TYPE}" key="{oModel>PAYOUT_TYPE}"/>
+                            </ComboBox>
+                        </fb:control>
+                    </fb:FilterItem>
+
+                    <fb:FilterItem name="BeginDate" label="{i18n>BeginDate}">
+                        <fb:control>
+                            <DatePicker id="idIssueDate1" showCurrentDateButton="true" placeholder="{i18n>EnteraBeginDate}" displayFormat="MM/dd/yyyy" valueFormat="yyyy-MM-dd"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                    <fb:FilterItem name="EndDate" label="{i18n>EndDate}">
+                        <fb:control>
+                            <DatePicker id="idIssueDate2" showCurrentDateButton="true" placeholder="{i18n>EnteraEndDate}" displayFormat="MM/dd/yyyy" valueFormat="MM/dd/yyyy"/>
+                        </fb:control>
+                    </fb:FilterItem>
+                </fb:filterItems>
+            </fb:FilterBar>
+        </content>
+
+    <buttons>
+            <Button text="{i18n>ClearFilter}" tooltip="{i18n>ClearFilter}" press="onClearFilter" type="Attention"/>
+            <Button text="{i18n>LastFilteredItems}" tooltip="{i18n>LastFilteredItems}" press="onGetLatestFilter" type="Ghost"/>
+            <Button text="{i18n>Apply}" tooltip="{i18n>Apply}" press=".onSearch" type="Success"/>
+            <Button text="{i18n>Close}" tooltip="{i18n>Close}" press=".onCancelfilter" type="Negative"/>
+    </buttons>
+    
+    </Dialog>
+</core:FragmentDefinition>

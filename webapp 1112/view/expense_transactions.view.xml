@@ -1,0 +1,469 @@
+<mvc:View
+    controllerName="payoutdev.controller.expense_transactions"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:vm="sap.ui.comp.variants"
+    xmlns:forms="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+>
+    <f:DynamicPage id="dynamicPageId" headerExpanded="{/headerExpanded}">
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <vm:VariantManagement standardItemText="Revenue Transactions" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader pinnable="false">
+                <f:content>
+                    <fb:FilterBar id="filterbar" reset="onReset" search="onSearch" useToolbar="false" showGoOnFB="false" showFilterConfiguration="false">
+                        <fb:filterItems>
+                            <fb:FilterItem name="Company Code" label="Company Code" mandatory="true">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="GetCompanyCode" change="onGetVenture" items="{path: 'oModelGetCompanyCode>/data'}" showSecondaryValues="true">
+                                        <core:ListItem text="{oModelGetCompanyCode>CompanyCode}" key="{oModelGetCompanyCode>CompanyCode}" additionalText="{oModelGetCompanyCode>CompanyCodeName}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="Venture" label="Venture" mandatory="true">
+                                <fb:control>
+                                    <ComboBox filterSecondaryValues= "true" id="GetVenture" change="onGetVentureReplication" items="{path: 'oModelGetVenture>/data'}" showSecondaryValues="true">
+                                        <core:ListItem text="{oModelGetVenture>JointVenture}" key="{oModelGetVenture>JointVenture}" additionalText="{oModelGetVenture>JointVentureName}" />
+                                    </ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="Date" label="Date">
+                                <fb:control>
+                                    <DateRangeSelection id="idDate" valueFormat="yyyy/MM/dd" displayFormat="MM/dd/yyyy" placeholder="Enter a Date" />
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="button" class="onhidecolan">
+                                <fb:control>
+                                    <Button text="Run Revenue Replication" type="Emphasized" press="onACDOCApress" class="onhidecolan" id="pressacdoca" />
+                                </fb:control>
+                            </fb:FilterItem>
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+             <t:Table id="idACDOCAtable" selectionMode="None" visibleRowCount="17" rows="{path:'oModelRunACDOCAGet>/data'}">
+                <t:extension>
+                    <OverflowToolbar>
+                        <content>
+                            <HBox>
+                                <Label class="labelGLText" text="Number of rows replicated from ACCT_DOC: {oModelRunACDOCA>/data replicated}" />
+                            </HBox>
+                            <ToolbarSpacer />
+                            <ProgressIndicator id="progressIndicator" width="50%" percentValue="0" displayValue="" state="Information" visible="false"/>
+                        </content>
+                    </OverflowToolbar>
+                </t:extension>
+                <t:columns>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Client" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>MANDT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Company Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BUKRS}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Venture" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>VNAME}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Center">
+                        <Text text="Accounting Period" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ACCT_PERIOD_FORMAT}"/>
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Document Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>DOC_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Accounting Document Line Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Currency Key" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>WAERS}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="GL Account Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ACCT_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Account Type" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ACCT_TYPE_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Account Category Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ACCT_CAT_CD}" />
+                        </t:template>
+                    </t:Column>
+                    
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Division Of Interest" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>DOI_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Unit Venture" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>UNIT_VNAME}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Product Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PD_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Well ID Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>WL_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Well Completion Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>WC_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Measurement Point Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>MP_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Contract Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>VBELN}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Center">
+                        <Text text="Sales Date / Month" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>SALE_DT_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Delivery Network Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>DN_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Cost Center" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>KOSTL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Volume Base Unit of Measure" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>VOL_UOM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Purchaser Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PUR_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Accounting Document Clearing" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>CLRNG_FL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Accounting Reverse Flag" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>RVRS_FL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Originating Measurement Point Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ORIG_MP_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Affiliated Company" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>INTERCOCD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Tax Class" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TAX_CLS}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Adjustment Reason Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PPA_RSN_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="County Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>COUNC}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="100px" hAlign="Begin">
+                        <Text text="Region" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>REGIO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="160px" hAlign="Begin">
+                        <Text text="Contract Type" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>CT_TYPE_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Remitter" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>REMT_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Owner Gross Value" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OWNER_GROSS_VAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="PRA Owner" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OWN_NO}" />
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Participant Interest Type" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OWN_INT_TYPE_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Owner Interest Sequence Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OWN_ISQ_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Suspense Reason Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>SUSP_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Pay Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>PAY_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Disbursement Decimal" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>DISB_DECIMAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Net Revenue Interest Percent" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>NRI_DECIMAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Entity Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ENTY_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Tax Free Code" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TAX_FREE_CD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Reallocated Flag" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>REALLOC_FL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Owner Net Volume" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>NET_VOL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Total Gross Volume" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>GROSS_VOL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Owner Net Value" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>NET_VAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Gross Value" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>GROSS_VAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Item Net Tax Amount" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_TAX_AM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Item Net Tax Reimbursement Amount" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_RMB_AM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Net Marketing Cost - Internal" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_INT_MKT_VAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Net Marketing Cost - External" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_EXT_MKT_VAL}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Net Marketing Cost Reimbursement" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_DED_RMB_AM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Line Other deducts amount" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>LINE_OTH_DED_AM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="JIB Venture" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>JVA_NAME}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Equity Type" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>ETYPE}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Equity Group" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>EGRUP}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Accounting Trace Period" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TRACE_ACCT_PRD}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Value Document Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TRACE_VL_DOC_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Center">
+                        <Text text="Document Year" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TRACE_VL_DOC_YR}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Document Line Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TRACE_VL_LINE_NO}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Accounting Document Trace Line Number" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>TRACE_VL_LN_NUM}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Booking/Reversal Indicator" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>BOOK_REV_IND}" />
+                        </t:template>
+                    </t:Column>
+                     <t:Column width="200px" hAlign="Begin">
+                        <Text text="Name of Person who Created the Object" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OIU_CRUSER}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Center">
+                        <Text text="Time Stamp" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>OIU_TIMESTAMP_FORMAT}" />
+                        </t:template>
+                    </t:Column>
+                    <t:Column width="200px" hAlign="Begin">
+                        <Text text="Time Stamp" />
+                        <t:template>
+                            <Text text="{oModelRunACDOCAGet>CHANGE_TIMESTAMP}" />
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

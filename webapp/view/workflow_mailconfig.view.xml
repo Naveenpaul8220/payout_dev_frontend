@@ -1,0 +1,228 @@
+<mvc:View
+    controllerName="payoutdev.controller.workflow_mailconfig"
+    displayBlock="true"
+    height="100%"
+    xmlns="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:main="sap.ui.webc.main"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <ObjectPageLayout
+        id="ObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title
+                        text="Configure Mail"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+ 
+                <snappedHeading>
+                    <m:FlexBox
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <!-- <m:Avatar src="../../../../../../../{products>ProductPicUrl}" displaySize="S" displayShape="Square"/> -->
+                            <m:Title
+                                text="Configure Stage Node"
+                                wrapping="true"
+                                class="sapUiTinyMarginEnd"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+ 
+                <navigationActions>
+                    <!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+                            <m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/> -->
+                    <m:OverflowToolbarButton
+                        id="updateMail"
+                        text="Update"
+                        type="Transparent"
+                        icon="sap-icon://accept"
+                        press="handleUpdate"
+                        tooltip="Update"
+                        enabled="true"
+                    />
+                    <m:OverflowToolbarButton
+                        id="saveMail"
+                        text="Save"
+                        type="Transparent"
+                        icon="sap-icon://save"
+                        press="handleSave"
+                        tooltip="Save"
+                        enabled="true"
+                    />
+                    <m:OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press="handleClose"
+                        tooltip="Close middle column"
+                        visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+ 
+        <sections>
+            <ObjectPageSection
+                title="Mail"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label
+                                        text="To"
+                                        required="true"
+                                    />
+                                    <m:Input
+                                        id="tomail"
+                                        value="{oGlobalWFModel>/wf_stagetoMail}"
+                                        editable="false"
+                                        liveChange="onNameLiveChange"
+                                    />
+ 
+                                    <m:Label
+                                        text="CC"
+                                        required="true"
+                                    />
+                                    <m:Input
+                                        id="ccMail"
+                                        value="{oGlobalWFModel>/wf_Mail/cc}"
+                                    />
+                                    <m:Label text="BCC" />
+                                    <m:Input
+                                        id="bccMail"
+                                        value="{oGlobalWFModel>/wf_Mail/bcc}"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+ 
+            <ObjectPageSection
+                title="Additional Options"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label text="Subject" />
+                                    <m:TextArea
+                                        id="subject"
+                                        value="{oGlobalWFModel>/wf_Mail/subject}"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+ 
+            <ObjectPageSection
+                title="Mail Body"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                        
+                                    <m:VBox>
+                                        <!-- <m:MessageStrip
+                                            text="Don't include Best Regards in mail body."
+                                            type="Error"
+                                            enableFormattedText="true"
+                                            showIcon="true"
+                                            showCloseButton="false"
+                                            class="sapUiMediumMarginBottom"
+                                        /> -->
+                                        <m:HBox >
+                                        <m:Button id="idPayoutQUillJS" text="Payout ID" type="Accept"  press="onClickQuillJS" class="sapUiTinyMargin"></m:Button>
+                                         <m:Button id="idPayoutQUillJScreatedby" text="Created By" type="Accept"  press="onClickQuillJSCreatedby" class="sapUiTinyMargin" visible="false"></m:Button>
+                                          <m:Button id="idPayoutQUillJSventure" text="Venture" type="Accept"  press="onClickQuillJSventure" class="sapUiTinyMargin" visible="false"></m:Button>
+                                           <m:Button id="idPayoutQUillJSBeginDate" text="Begin Date" type="Accept" press="onClickQuillJSBeginDate" class="sapUiTinyMargin" visible="false"></m:Button>
+                                           <m:Button id="idPayoutQUillJSStatus" text="Status" type="Accept" press="onClickQuillJSStatus" class="sapUiTinyMargin" visible="false"></m:Button>
+                                             <m:Button id="idPayoutQUillJSMonthlyprocessavedby" text="Monthly Process Saved by" type="Accept"  press="onClickQuillJSMonthlyProcesssavedby" class="sapUiTinyMargin" visible="false"></m:Button>
+                                              <m:Button id="idPayoutQUillJSLink" text="Link" type="Accept"  press="onClickQuillJSlink" class="sapUiTinyMargin" visible="false"></m:Button>
+                                               <m:Button id="idPayoutQUillJSGroupuid" text="Group Id" type="Accept" press="onClickQuillJSGroupid" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                <m:Button id="idPayoutQUillJSProcessId" text="Process Id" type="Accept"  press="onClickQuillJSProcessId" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                 <m:Button id="idPayoutQUillJSWBSDetails" text="WBS Details" type="Accept"  press="onClickQuillJSWBSDetails" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                   <m:Button id="idPayoutQUillJSRecalculationChangedDate" text="Changed Date" type="Accept"  press="onClickQuillJSRecalculationchangeddate" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                     <m:Button id="idPayoutQUillJSApprovedBy" text="Approved By" type="Accept" press="onClickQuillJSApprovedBy" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                      <m:Button id="idPayoutQUillJSStatusRjectReason" text="Status Reject Reason" type="Accept"  press="onClickQuillJSStatusRejectReason" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                        <m:Button id="idPayoutQUillJSListofPayoutIdCreatedBy" text="Created By" type="Accept"  press="onClickQuillJSListofPayoutIdCreatedBy" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                        <m:Button id="idPayoutQUillJScomment" text="Comments" type="Accept"  press="onClickQuillJSCOMMENTS" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                         <!-- <m:Button id="idPayoutQUillJSPayoutIdCreatedBy" text="Created By" type="Accept"  press="onClickQuillJSPayoutIdCreatedBy" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                          <m:Button id="idPayoutQUillJSPayoutIdApprovedBy" text="Approved By" type="Accept"  press="onClickQuillJSPayoutIdApprovedBy" class="sapUiTinyMargin" visible="false"></m:Button> -->
+                                                           <m:Button id="idPayoutQUillJSPayoutIdRejectBy" text="Rejected By" type="Accept"  press="onClickQuillJSPayoutIdRejectBy" class="sapUiTinyMargin" visible="false"></m:Button>
+                                                           </m:HBox>
+                                        <m:VBox id="QuilJSimplement" />
+ 
+                                    </m:VBox>
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

@@ -1,0 +1,90 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+<Dialog id="operated-payout_import" title="{i18n>Import}" draggable="true"  resizable="true">
+ 
+<beginButton>
+<Button id="ARPAtoolRevision1" text="{i18n>Upload}" type="Accept" icon="sap-icon://upload" press="onBulkUpload"/>
+</beginButton>
+ 
+<endButton>
+<Button id="idClosebtt" text="{i18n>Close}" press=".onCloseErrorLogPopover"/>
+</endButton>
+<!--
+    <content>
+<OverflowToolbar style="Clear">
+    <ToolbarSpacer width="45%"/>
+ 
+ 
+</OverflowToolbar>
+</content> -->
+ 
+<Table id="idProductsTable1" width="auto" inset="false" items="{localModel>/OperatedPayoutData}">
+    <headerToolbar>
+        <OverflowToolbar>
+            <content>
+                <Title text="{i18n>Payout ID}" visible="false" level="H2"/>
+                <Label id="labelPayoutID" text="{ path: 'oModel>/PayoutID' }" visible="false" />
+                <ToolbarSpacer ></ToolbarSpacer>
+                <Button text="Download Template" icon="sap-icon://excel-attachment" tooltip="Download Template for Operated Payout Add" type="Accept" press="onPressTemplate" visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_DOWNLOAD_STATUS}"/>
+                <u:FileUploader id="fileUploaderFS" sameFilenameAllowed="true" iconOnly="false" buttonOnly="true" fileType="XLSX,xlsx"
+                                icon="sap-icon://upload" iconFirst="true" style="Transparent" change="onUploadFileBalance" visible="{oModel>/oUserPermissions/PAYOUT_PAYOUT_UPLOAD_STATUS}"/>
+            </content>
+        </OverflowToolbar>
+    </headerToolbar>
+    <columns>
+        <Column hAlign="Begin">
+            <Text text="Company Code" wrapping="true"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="Status"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="Payout Type"/>
+        </Column>
+        <Column hAlign="End">
+            <Text text="Begin Date"/>
+        </Column>
+        <Column hAlign="End">
+            <Text text="Expense Venture" wrapping="true"/>
+        </Column>
+        <Column hAlign="End">
+            <Text text="Expense Cost Center" wrapping="true"/>
+        </Column>
+         <Column hAlign="Begin">
+            <Text text="Expense Cost Center Description" wrapping="true"/>
+        </Column>
+        <Column hAlign="End">
+            <Text text="Revenue Venture"/>
+        </Column>
+        <Column hAlign="End">
+            <Text text="Revenue Cost Center" wrapping="true"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="Revenue Cost Center Description" wrapping="true"/>
+        </Column>
+        <Column hAlign="Begin">
+            <Text text="Comments"/>
+        </Column>
+        
+    </columns>
+    <items>
+        <ColumnListItem>
+            <cells>
+                <Text text="{localModel>Company Code}"/>
+                <Text text="{localModel>Status}"/>
+                <Text text="{localModel>Payout Type}"/>
+                <Text text="{path: 'localModel>Begin Date', formatter: '.formatter.formatDateimport'}"/>
+                <Text text="{localModel>Expense Venture}"/>
+                <Text text="{localModel>Expense Cost Center}"/>
+                  <Text text="{localModel>Expense Cost Center Description}"/>
+                <Text text="{localModel>Revenue Venture}"/>
+                <Text text="{localModel>Revenue Cost Center}"/>
+                  <Text text="{localModel>Revenue Cost Center Description}"/>
+                <Text text="{localModel>Comments}"/>
+            </cells>
+        </ColumnListItem>
+    </items>
+</Table>
+ 
+ 
+</Dialog>
+</core:FragmentDefinition>

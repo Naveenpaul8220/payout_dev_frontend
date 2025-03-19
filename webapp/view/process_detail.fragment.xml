@@ -1,0 +1,43 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="processdetail" title="Statement Logs Details">
+        <endButton>
+            <Button text="{i18n>Cancel}" press=".onStatmentCancel" type="Reject"/>
+        </endButton>
+        <Table items="{path: 'oModelProcessDetail>/data'}">
+            <columns>
+            <Column hAlign="End">
+                    <Text text="Process ID" />
+                </Column>
+            <Column hAlign="End">
+                    <Text text="Process Deatil ID" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="Partner ID" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="{i18n>PartnerName}" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="Partner Mail" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="Status" />
+                </Column>
+                
+                
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                    <Text text="{oModelProcessDetail>PROCESS_ID}" />
+                        <Text text="{oModelProcessDetail>PROCESS_DETAIL_ID}" />
+                        <Text text="{oModelProcessDetail>PARTNER_ID}" />
+                        <Text text="{oModelProcessDetail>PARTNER_NAME}" />
+                        <Text text="{oModelProcessDetail>PARTNER_MAIL}" />
+                        <ObjectStatus text="{oModelProcessDetail>STATUS}" icon="{path: 'oModelProcessDetail>STATUS', formatter: '.formatter.setStatusColor'}" state="{path: 'oModelProcessDetail>STATUS', formatter: '.formatter.setStatusState'}"/>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Dialog>
+</core:FragmentDefinition>

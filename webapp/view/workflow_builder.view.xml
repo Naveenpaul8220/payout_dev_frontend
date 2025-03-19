@@ -1,0 +1,125 @@
+<mvc:View
+    displayBlock="true"
+    controllerName="payoutdev.controller.workflow_builder"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.f"
+    xmlns:m="sap.m"
+>
+    <DynamicPage toggleHeaderOnTitleClick="false">
+        <title>
+            <DynamicPageTitle>
+                <heading>
+                    <m:FlexBox
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:Title
+                            text="Workflow Builder"
+                            wrapping="true"
+                            class="sapUiTinyMarginEnd"
+                        />
+                    </m:FlexBox>
+                </heading>
+
+                <!-- <navigationActions>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"/>
+					<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press="handleClose"  tooltip="Close end column" visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"/>
+				</navigationActions> -->
+            </DynamicPageTitle>
+        </title>
+        <content>
+            <m:Table
+                id="overall"
+                items="{ path: 'oModelGetMailFlow>/' }"
+                sticky="ColumnHeaders,HeaderToolbar"
+            >
+                <m:headerToolbar>
+                    <m:OverflowToolbar>
+                        <m:content>
+                            <m:SearchField
+                                liveChange=".onSearchPayoutID"
+                                enableSuggestions="true"
+                                width="25%"
+                            />
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                text="Add"
+                                tooltip="Add New Workflow"
+                                press="onPressNewWorkflow"
+                                enabled="false"
+                                visible="{oModel>/oUserPermissions/ADMIN_WORKFLOW_BUILDER_CREATE_STATUS}"
+                            />
+                            <m:Button
+                                text="Edit"
+                                tooltip="Edit Workflow"
+                                press="onPressEditWorkflow"
+                                enabled="false"
+                                id="edit"
+                                visible="{oModel>/oUserPermissions/ADMIN_WORKFLOW_BUILDER_EDIT_STATUS}"
+                            />
+                            <m:Button
+                                text="Delete"
+                                tooltip="Delete Workflow"
+                                press="onPressDeleteWorkflow"
+                                type="Reject"
+                                visible="{oModel>/oUserPermissions/ADMIN_WORKFLOW_BUILDER_DELETE_STATUS}"
+                            />
+                        </m:content>
+                    </m:OverflowToolbar>
+                </m:headerToolbar>
+                <m:columns>
+                    <m:Column visible="false">
+                        <m:Text text="ID" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Name" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Description" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Created By" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Created At" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Updated By" />
+                    </m:Column>
+                    <m:Column>
+                        <m:Text text="Updated At" />
+                    </m:Column>
+                </m:columns>
+                <m:items>
+                    <m:ColumnListItem
+                        type="Active"
+                        press="onLineItemPress"
+                    >
+                        <m:Text text="{oModelGetMailFlow>ID}" />
+                        <m:Text text="{oModelGetMailFlow>NAME}" />
+                        <m:Text text="{oModelGetMailFlow>DESCRIPTION}" />
+                        <m:Text text="{oModelGetMailFlow>CREATED_BY}" />
+                        <m:Text text="{oModelGetMailFlow>CREATED_AT}" />
+                        <m:Text text="{oModelGetMailFlow>UPDATED_BY}" />
+                        <m:Text text="{oModelGetMailFlow>UPDATED_AT}" />
+                    </m:ColumnListItem>
+                    <!-- <m:ColumnListItem >
+                                            <m:Text text="Naveen" />
+                                            <m:Text text="" />
+											 <m:Text text="" />
+                                            <m:Text text="" />
+                                        </m:ColumnListItem>
+										<m:ColumnListItem >
+                                            <m:Text text="Karthi" />
+                                            <m:Text text="" />
+											 <m:Text text="" />
+                                            <m:Text text="" />
+                                        </m:ColumnListItem> -->
+                </m:items>
+            </m:Table>
+        </content>
+    </DynamicPage>
+</mvc:View>

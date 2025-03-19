@@ -1,0 +1,143 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar">
+    <Dialog id="non-operated_filter" title="Filter" contentWidth="500px" draggable="true" resizable="true">
+        <beginButton>
+            <Button text="{i18n>Apply}" press=".onSearch" />
+        </beginButton>
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCancelfilter" />
+        </endButton>
+        
+            <!-- <f:DynamicPageHeader pinnable="false"> -->
+                <content>
+                    <fb:FilterBar id="filterbarr" reset="onCancel" search=".onSearch" useToolbar="false" showGoOnFB="false" showFilterConfiguration="false"> 
+                        <fb:filterItems>
+                               <fb:FilterItem name="w" label="{i18n>PayoutID}">
+								<fb:control>
+									<Select id="slpayoutID" change="onSelectChange" items="{oModel>/nanopfilterID}" >
+                                        <core:Item key="{oModel>PAYOUT_ID}" text="{oModel>PAYOUT_ID}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+                            
+                            <fb:FilterItem name="A" label="{i18n>CompanyCode}">
+								<fb:control>
+									<Input id="selectCompany" value="{oModel>/nanopfilterCompany/0/COMPANY}"  showSuggestion="true" showValueHelp="true" editable="false">
+									</Input>
+								</fb:control>
+							</fb:FilterItem>
+                             
+                             <fb:FilterItem name="B" label="{i18n>CostCenter}">
+								<fb:control>
+									<Select id="idCostcenter" change="onSelectChange" items="{oModel>/nanopfilterCost}">
+										<core:Item key="{oModel>COST_CENTER}" text="{oModel>COST_CENTER}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+
+                           <fb:FilterItem name="D" label="{i18n>APINumber}">
+								<fb:control>
+									<Select id="idAPI" change="onSelectChange" items="{oModel>/nanopfilterAPI}">
+										<core:Item key="{oModel>API_NUMBER}" text="{oModel>API_NUMBER}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+
+                            <fb:FilterItem name="E" label="{i18n>OperatorCode}">
+								<fb:control>
+									<Select id="idOperation" change="onSelectChange" items="{oModel>/nanopfilterOCode}">
+										<core:Item key="{oModel>OPERATOR_CODE}" text="{oModel>OPERATOR_CODE}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+ 
+							<fb:FilterItem name="F" label="{i18n>OperatorName}">
+								<fb:control>
+									<Select id="idOperatorName" change="onSelectChange" items="{oModel>/nanopfilterOName}">
+										<core:Item key="{oModel>OPERATOR_NAME}" text="{oModel>OPERATOR_NAME}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+
+                            <fb:FilterItem name="I" label="{i18n>BeginDate}">
+                                <fb:control>
+                                    <!-- <DatePicker id="idIssueDate1" displayFormat="MM/dd/yyyy" valueFormat="yyyy-MM-dd" placeholder="Start Date" change="onChangeIssueDate" /> -->
+                                    	<DateRangeSelection
+                                        id="idIssueDate1"
+                                        showCurrentDateButton="true"
+                                        showFooter="true"
+                                        change="handleChange"
+                                        value= "{
+                                            'type': 'sap.ui.model.type.DateInterval',
+                                            	'formatOptions': {
+					'pattern': 'MM-dd-yyyy'
+				        },
+                                            'parts': [
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/oDRS3Start'
+                                                },
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/oDRS3End'
+                                                }
+                                            ]
+                                        }"/>
+
+                                </fb:control>
+                            </fb:FilterItem>
+                            <fb:FilterItem name="issueDate" label="{i18n>EndDate}">
+                                <fb:control>
+                                    <!-- <DatePicker id="idIssueDate2" displayFormat="MM/dd/yyyy" valueFormat="yyyy-MM-dd" placeholder="End Date" change="onChangeIssueDate" /> -->
+                                    <DateRangeSelection
+                                        id="idIssueDate2"
+                                        showCurrentDateButton="true"
+                                        showFooter="true"
+                                        change="handleChange"
+                                        value= "{
+                                            'type': 'sap.ui.model.type.DateInterval',
+                                            	'formatOptions': {
+                                                'pattern': 'MM/dd/yyyy'
+                                                    },
+                                                'parts': [
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/oDRS3Start'
+                                                },
+                                                {
+                                                    'type': 'sap.ui.model.type.Date',
+                                                    'path': '/oDRS3End'
+                                                }
+                                            ]
+                                        }"/>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                             <fb:FilterItem name="G" label="{i18n>Status}">
+								<fb:control>
+									<Select id="idStatus" change="onSelectChange" items="{oModel>/nanopfilterStatus}">
+										<core:Item key="{oModel>STATUS}" text="{oModel>STATUS}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+							<!-- <fb:FilterItem name="H" label="Payout Basis">
+								<fb:control>
+									<Select id="idPayoutBasis" change="onSelectChange" items="{oModel>/nanopfilterPBasis}">
+											<core:Item key="{oModel>PAYOUT_BASIS}" text="{oModel>PAYOUT_BASIS}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem> -->
+							
+							<fb:FilterItem name="balAdj" label="{i18n>Type}">
+								<fb:control>
+									<Select id="idType" items="{oModel>/nanopfilterType}" >
+										<core:Item key="{oModel>TYPE}" text="{oModel>TYPE}"/>
+									</Select>
+								</fb:control>
+							</fb:FilterItem>
+                           
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </content>
+            <!-- </f:DynamicPageHeader> -->
+    </Dialog>
+</core:FragmentDefinition>

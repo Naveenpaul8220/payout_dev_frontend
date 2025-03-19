@@ -1,0 +1,133 @@
+<mvc:View
+    controllerName="payoutdev.controller.admin_alert"
+    height="100%"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:table="sap.ui.table"
+    xmlns:rm="sap.ui.table.rowmodes"
+>
+    <f:DynamicPage id="dynamicPageId">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title
+                        text="{i18n>AlertMessages}"
+                        level="H3"
+                    />
+                </f:heading>
+                <f:actions>
+                    <ToolbarSpacer />
+                    <Button
+                        tooltip="{i18n>Add}"
+                        icon="sap-icon://add"
+                        type="Accept"
+                        press="onPressAdd"
+                        visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_CREATE_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Edit}"
+                        icon="sap-icon://edit"
+                        type="Accept"
+                        press="onEdit"
+                        id="edit"
+                        enabled="false"
+                        visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_EDIT_STATUS}"
+                    />
+                    <Button
+                        tooltip="{i18n>Delete}"
+                        icon="sap-icon://delete"
+                        type="Reject"
+                        press="onDelete"
+                        id="delete"
+                        enabled="false"
+                        visible="{oModel>/oUserPermissions/ADMIN_ALERT_MESSAGES_DELETE_STATUS}"
+                    />
+                </f:actions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:content>
+            <table:Table
+                alternateRowColors="true"
+                rows="{path:'oModelAlertData>/data'}"
+                selectionMode="Single"
+                selectionBehavior="RowOnly"
+                rowSelectionChange="onPressLineItem"
+            >
+                <table:rowMode>
+                    <rm:Auto
+                        minRowCount="10"
+                        maxRowCount="{= ${oModelAlertData>/data}.length || 5}"
+                    />
+                </table:rowMode>
+                <table:noData>
+                    <IllustratedMessage />
+                </table:noData>
+                <table:columns>
+                    <table:Column
+                        hAlign="End"
+                        width="9rem"
+                        sortProperty="ALERT_MESSAGES_ID"
+                        filterProperty="ALERT_MESSAGES_ID"
+                    >
+                        <Text text="{i18n>AlertMessageID}" />
+                        <table:template>
+                            <Text text="{oModelAlertData>ALERT_MESSAGES_ID}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="MESSAGE_TYPE"
+                        filterProperty="MESSAGE_TYPE"
+                    >
+                        <Text text="{i18n>AlertTypeID}" />
+                        <table:template>
+                            <Text text="{oModelAlertData>MESSAGE_TYPE}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="ALERT_MESSAGE"
+                        filterProperty="ALERT_MESSAGE"
+                    >
+                        <Text text="{i18n>AlertMessage}" />
+                        <table:template>
+                            <Text text="{oModelAlertData>ALERT_MESSAGE}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        sortProperty=""
+                        filterProperty=""
+                    >
+                        <Text text="{i18n>ResponseCode}" />
+                        <table:template>
+                            <Text text="" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="STATUS"
+                        filterProperty="STATUS"
+                    >
+                        <Text text="{i18n>Status}" />
+                        <table:template>
+                            <Text text="{oModelAlertData>STATUS}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="End"
+                        sortProperty="CREATED_DATE_FORMAT"
+                        filterProperty="CREATED_DATE_FORMAT"
+                    >
+                        <Text text="{i18n>CreatedDate}" />
+                        <table:template>
+                            <Text
+                                text="{oModelAlertData>CREATED_DATE_FORMAT}"
+                            />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:Table>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

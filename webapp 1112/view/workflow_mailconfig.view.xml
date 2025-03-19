@@ -1,0 +1,218 @@
+<mvc:View
+    controllerName="payoutdev.controller.workflow_mailconfig"
+    displayBlock="true"
+    height="100%"
+    xmlns="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:main="sap.ui.webc.main"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+>
+    <ObjectPageLayout
+        id="ObjectPageLayout"
+        showTitleInHeaderContent="true"
+        alwaysShowContentHeader="false"
+        preserveHeaderStateOnScroll="false"
+        headerContentPinnable="true"
+        isChildPage="true"
+        upperCaseAnchorBar="false"
+    >
+        <headerTitle>
+            <ObjectPageDynamicHeaderTitle>
+                <expandedHeading>
+                    <m:Title
+                        text="Configure Mail"
+                        wrapping="true"
+                        class="sapUiSmallMarginEnd"
+                    />
+                </expandedHeading>
+
+                <snappedHeading>
+                    <m:FlexBox
+                        wrap="Wrap"
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <m:FlexBox
+                            wrap="NoWrap"
+                            fitContainer="true"
+                            alignItems="Center"
+                            class="sapUiTinyMarginEnd"
+                        >
+                            <!-- <m:Avatar src="../../../../../../../{products>ProductPicUrl}" displaySize="S" displayShape="Square"/> -->
+                            <m:Title
+                                text="Configure Stage Node"
+                                wrapping="true"
+                                class="sapUiTinyMarginEnd"
+                            />
+                        </m:FlexBox>
+                    </m:FlexBox>
+                </snappedHeading>
+
+                <navigationActions>
+                    <!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="enterFullScreenBtn" tooltip="Enter Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/fullScreen} !== null }"/>
+							<m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/> -->
+                    <m:OverflowToolbarButton
+                        id="updateMail"
+                        text="Update"
+                        type="Transparent"
+                        icon="sap-icon://accept"
+                        press="handleUpdate"
+                        tooltip="Update"
+                        enabled="true"
+                    />
+                    <m:OverflowToolbarButton
+                        id="saveMail"
+                        text="Save"
+                        type="Transparent"
+                        icon="sap-icon://save"
+                        press="handleSave"
+                        tooltip="Save"
+                        enabled="true"
+                    />
+                    <m:OverflowToolbarButton
+                        type="Transparent"
+                        icon="sap-icon://decline"
+                        press="handleClose"
+                        tooltip="Close middle column"
+                        visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"
+                    />
+                </navigationActions>
+            </ObjectPageDynamicHeaderTitle>
+        </headerTitle>
+
+        <sections>
+            <ObjectPageSection
+                title="Mail"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label
+                                        text="To"
+                                        required="true"
+                                    />
+                                    <m:Input
+                                        id="tomail"
+                                        value="{oGlobalWFModel>/wf_stagetoMail}"
+                                        editable="false"
+                                        liveChange="onNameLiveChange"
+                                    />
+
+                                    <m:Label
+                                        text="CC"
+                                        required="true"
+                                    />
+                                    <m:Input
+                                        id="ccMail"
+                                        value="{oGlobalWFModel>/wf_Mail/cc}"
+                                    />
+                                    <m:Label text="BCC" />
+                                    <m:Input
+                                        id="bccMail"
+                                        value="{oGlobalWFModel>/wf_Mail/bcc}"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <ObjectPageSection
+                title="Additional Options"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <m:Label text="Subject" />
+                                    <m:TextArea
+                                        id="subject"
+                                        value="{oGlobalWFModel>/wf_Mail/subject}"
+                                    />
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+
+            <ObjectPageSection
+                title="Mail Body"
+                titleUppercase="false"
+            >
+                <subSections>
+                    <ObjectPageSubSection>
+                        <blocks>
+                            <form:SimpleForm
+                                maxContainerCols="2"
+                                editable="false"
+                                layout="ResponsiveGridLayout"
+                                labelSpanL="12"
+                                labelSpanM="12"
+                                emptySpanL="0"
+                                emptySpanM="0"
+                                columnsL="1"
+                                columnsM="1"
+                            >
+                                <form:content>
+                                    <!-- <m:Button text="Open Mail Body Editor" press="onPressOpenMailBody"/> -->
+                                    <!-- <rte:RichTextEditor
+                                        id="myRTE"
+                                        value="{oGlobalWFModel>/wf_Mail/mailbody}"
+                                        width="750px"
+                                        height="200px"
+                                        customToolbar="true"
+                                        showGroupFont="true"
+                                        showGroupLink="true"
+                                        showGroupInsert="true"
+                                    />  -->
+                                    <m:VBox>
+                                        <m:MessageStrip
+                                            text="Don't include Best Regards in mail body."
+                                            type="Error"
+                                            enableFormattedText="true"
+                                            showIcon="true"
+                                            showCloseButton="false"
+                                            class="sapUiMediumMarginBottom"
+                                        />
+                                        <m:Button text="Payout ID" type="Accept" press="onClickQuillJS" class="sapUiTinyMargin"></m:Button>
+                                        <m:VBox id="QuilJSimplement" />
+                                    </m:VBox>
+                                </form:content>
+                            </form:SimpleForm>
+                        </blocks>
+                    </ObjectPageSubSection>
+                </subSections>
+            </ObjectPageSection>
+        </sections>
+    </ObjectPageLayout>
+</mvc:View>

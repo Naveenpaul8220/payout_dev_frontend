@@ -1,0 +1,113 @@
+<core:FragmentDefinition
+    class="sapUiSizeCompact"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="non-operated_balance"
+        title="{i18n>PayoutBalance}"
+        resizable="true"
+        draggable="true"
+        contentWidth="50%"
+    >
+        <endButton>
+            <Button
+                text="{i18n>Cancel}"
+                press=".onCloseBalance"
+                type="Reject"
+            />
+        </endButton>
+        <Table
+            id="idTableARPABudgetItems"
+            items="{path: 'oModelnanopbalance>/data'}"
+            class="sapUiTinyMargin"
+            width="98%"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                        <ToolbarSpacer />
+                        <Button
+                            text="{i18n>Import}"
+                            tooltip="{i18n>Import}"
+                            icon="sap-icon://upload-to-cloud"
+                            press="onImport1"
+                            type="Accept"
+                            visible="{oModel>/oUserPermissions/NON_OPERATED_PAYOUT_BALANCE_UPLOAD_STATUS}"
+                        />
+                        <Button
+                            icon="sap-icon://add"
+                            text="{i18n>Add}"
+                            tooltip="{i18n>Add}"
+                            type="Accept"
+                            press="onPressBalanceAdd"
+                            visible="{oModel>/oUserPermissions/NON_OPERATED_PAYOUT_BALANCE_CREATE_STATUS}"
+                        />
+                        <Button
+                            icon="sap-icon://edit"
+                            text="{i18n>Edit}"
+                            tooltip="{i18n>Edit}"
+                            type="Accept"
+                            press="onPressBalanceEdit"
+                            visible="{oModel>/oUserPermissions/NON_OPERATED_PAYOUT_BALANCE_EDIT_STATUS}"
+                        />
+                        <Button
+                            icon="sap-icon://delete"
+                            text="{i18n>Delete}"
+                            tooltip="{i18n>Delete}"
+                            type="Reject"
+                            press="onPressBalanceDelete"
+                            visible="{oModel>/oUserPermissions/NON_OPERATED_PAYOUT_BALANCE_DELETE_STATUS}"
+                        />
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column hAlign="End">
+                    <Text text="{i18n>PayoutID}" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="{i18n>CostCenter}" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="{i18n>PayoutBalanceDate}" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="{i18n>PayoutBalance}" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="{i18n>AdjustmentType}" />
+                </Column>
+                <Column hAlign="Begin">
+                    <Text text="{i18n>Description}" />
+                </Column>
+ 
+                <Column hAlign="End">
+                    <Text text="Payout Current Balance" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem
+                    type="Active"
+                    press="onPressLineItem"
+                >
+                    <cells>
+                        <Text text="{oModelnanopbalance>PAYOUT_ID}" />
+                        <Text text="{oModelnanopbalance>COST_CENTER}" />
+                        <Text text="{oModelnanopbalance>PAYOUT_BALANCE_DATE}" />
+                        <!-- <Text text="{oModelnanopbalance>PAYOUT_BALANCE}"/> -->
+                        <Text
+                            text="{path: 'oModelnanopbalance>PAYOUT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                        />
+                        <Text text="{oModelnanopbalance>ADJUSTMENT_TYPE}" />
+                        <Text text="{oModelnanopbalance>DESCRIPTION}" />
+                        <!-- <Text text="{oModelnanopbalance>PAYOUT_CURRENT_BALANCE}"/> -->
+                        <Text
+                            text="{path: 'oModelnanopbalance>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Dialog>
+</core:FragmentDefinition>

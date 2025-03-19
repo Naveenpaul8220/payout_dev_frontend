@@ -1,0 +1,100 @@
+<mvc:View controllerName="payoutdev.controller.payout_report" xmlns="sap.ui.table" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar" height="100%">
+    <f:DynamicPage>
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+						<m:Title text="{i18n>PayoutReport}" level="H3"/>
+				</f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader>
+                <f:content>
+                    <fb:FilterBar search="onSearch" useToolbar="true" showGoOnFB="true">
+                        <fb:filterItems>
+                            <fb:FilterItem name="Company" label="{i18n>CompanyCode}" mandatory="true">
+                                <fb:control>
+                                    <m:ComboBox id="addPayoutCompanySelect" change="onCompanyChange" items="{path: 'oModelPayoutCompanyName>/data'}" showSecondaryValues="true" required="true">
+                                        <core:ListItem text="{oModelPayoutCompanyName>CompanyCode}" key="{oModelPayoutCompanyName>CompanyCode}" additionalText="{oModelPayoutCompanyName>CompanyCodeName}"/>
+                                    </m:ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="venture" label="{i18n>Venture}" mandatory="true">
+                                <fb:control>
+                                    <m:ComboBox id="ventureselect" change="onVentureChange" items="{path: 'oModelPayoutVenture>/data'}" showSecondaryValues="true" required="true">
+                                        <core:ListItem text="{oModelPayoutVenture>JointVenture}" key="{oModelPayoutVenture>JointVenture}" additionalText="{oModelPayoutVenture>JointVentureName}"/>
+                                    </m:ComboBox>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                            <fb:FilterItem name="Production Month" label="{i18n>ProductionMonth}">
+                                <fb:control>
+                                    <m:DatePicker id="productionmonth" displayFormat="MM/yyyy" valueFormat="yyyy/MM" placeholder="{i18n>ProductionMonth}"/>
+                                </fb:control>
+                            </fb:FilterItem>
+
+                        </fb:filterItems>
+                    </fb:FilterBar>
+                </f:content>
+            </f:DynamicPageHeader>
+        </f:header>
+
+        <f:content>
+            <TreeTable id="payoutreport" visibleRowCountMode="Auto" selectionMode="None" rows="{path: 'oModelGetTableData>/data', parameters: {'arrayNames':['TREE1']}}">
+                <extension>
+                    <m:OverflowToolbar style="Clear">
+                        <m:ToolbarSpacer/>
+                        <m:Button text="{i18n>ExportToExcel}" tooltip="{i18n>ExportToExcel}" press="onExport" icon="sap-icon://download-from-cloud" type="Accept"/>
+                        <m:Button text="{i18n>Collapse}" tooltip="{i18n>Collapse}" press="onCollapseAll" icon="sap-icon://collapse-all"/>
+                        <m:Button text="{i18n>Expand}" tooltip="{i18n>Expand}" press="onExpandFirstLevel" icon="sap-icon://expand-all"/>
+                    </m:OverflowToolbar>
+                </extension>
+                <columns>
+                    <Column>
+                        <m:Label text="{i18n>PayoutID}" />
+                        <template>
+                            <m:Text text="{oModelGetTableData>PAYOUT_ID}"/>
+                        </template>
+                    </Column>
+                    <Column>
+                        <m:Label text="{i18n>ProvisionGroupID}" />
+                        <template>
+                            <m:Text text="{oModelGetTableData>PROVISION_GROUP_ID}"/>
+                        </template>
+                    </Column>
+                    <Column >
+                        <m:Label text="{i18n>ProvisionGroupDescription}"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PROVISION_GROUP_DESCRIPTION}"/>
+                        </template>
+                    </Column>
+                    <Column hAlign="Right">
+                        <m:Label text="{i18n>Provision}"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PENALTY_TOTAL}"/>
+                        </template>
+                    </Column>
+                    <Column hAlign="Right">
+                        <m:Label text="{i18n>ExpenseBalance}"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>TOTAL_GROSS_EXPENSE}"/>
+                        </template>
+                    </Column>
+                    <Column hAlign="Right">
+                        <m:Label text="{i18n>Revenue}"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>TOTAL_NET}"/>
+                        </template>
+                    </Column >
+                    <Column hAlign="Right">
+                        <m:Label text="{i18n>PayoutBalance}"/>
+                        <template>
+                            <m:Text text="{oModelGetTableData>PAYOUT_BALANCE}"/>
+                        </template>
+                    </Column>
+                </columns>
+            </TreeTable>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

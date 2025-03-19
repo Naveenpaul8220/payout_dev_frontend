@@ -1,0 +1,1106 @@
+<mvc:View
+    controllerName="payoutdev.controller.monthly_process_display"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    height="100%"
+>
+    <f:FlexibleColumnLayout layout="{/layout}">
+        <f:beginColumnPages>
+            <f:DynamicPage>
+                <!-- DynamicPage Title -->
+                <f:title>
+                    <f:DynamicPageTitle>
+                        <f:heading>
+                            <m:Title
+                                text="Process History"
+                                level="H3"
+                            />
+                        </f:heading>
+                    </f:DynamicPageTitle>
+                </f:title>
+
+                <f:header>
+                    <f:DynamicPageHeader pinnable="false">
+                        <f:content>
+                            <fb:FilterBar
+                                id="filterbar"
+                                reset="onResetfilter"
+                                search="onSearch"
+                                useToolbar="false"
+                                showGoOnFB="false"
+                                showClearOnFB="true"
+                                class="sapUiSmallMarginBottom"
+                                clear="onResetfilter"
+                            >
+                                <fb:filterItems>
+                                    <fb:FilterItem
+                                        name="Process ID"
+                                        label="Process ID"
+                                    >
+                                        <fb:control>
+                                            <m:Input
+                                                id="processid"
+                                                type="Text"
+                                                placeholder="Enter a Process Id"
+                                                showValueHelp="true"
+                                                valueHelpIconSrc="sap-icon://value-help"
+                                                valueHelpRequest="onProcessList"
+                                            />
+
+                                            <!-- <m:MultiComboBox id="processid" items="{path: 'oModelLoadData>/process'}" showSecondaryValues="true" selectionFinish="onChangeProcessID">
+                                        <core:ListItem text="{oModelLoadData>PROCESS_ID}" key="{oModelLoadData>PROCESS_ID}" additionalText="{oModelLoadData>MONTH_YEAR}"/>
+                                    </m:MultiComboBox> -->
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <!-- <fb:FilterItem name="Posting Month" label="Posting Month">
+                                <fb:control>
+                                    <m:DatePicker id="postingmonth" placeholder="Posting Month" displayFormat="MM/yyyy" valueFormat="yyyy/MM"/>
+                                </fb:control>
+                            </fb:FilterItem> -->
+
+                                    <fb:FilterItem
+                                        name="Payout ID"
+                                        label="Payout ID"
+                                    >
+                                        <fb:control>
+                                            <m:Input
+                                                id="payoutid"
+                                                type="Text"
+                                                placeholder="Enter a Payout Id"
+                                                showValueHelp="true"
+                                                valueHelpIconSrc="sap-icon://value-help"
+                                                valueHelpRequest="onPayoutList"
+                                            />
+                                            <!-- <m:MultiComboBox id="payoutid" items="{path: 'oModelLoadData>/payout'}" selectionFinish="onChangePayoutID">
+                                        <core:ListItem text="{oModelLoadData>PAYOUT_ID}" key="{oModelLoadData>PAYOUT_ID}" />
+                                    </m:MultiComboBox> -->
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem
+                                        name="Company Code"
+                                        label="Company Code"
+                                    >
+                                        <fb:control>
+                                            <m:ComboBox
+                                                id="ccode"
+                                                items="{path: 'oModelLoadData>/comp_code'}"
+                                                change="onChangeCompanyCode"
+                                            >
+                                                <core:ListItem
+                                                    text="{oModelLoadData>COMPANY_CODE}"
+                                                    key="{oModelLoadData>COMPANY_CODE}"
+                                                />
+                                            </m:ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+
+                                    <fb:FilterItem
+                                        name="Venture"
+                                        label="Joint Venture"
+                                    >
+                                        <fb:control>
+                                            <m:ComboBox
+                                                id="venture"
+                                                items="{path: 'oModelLoadVenture>/exp_ven'}"
+                                                change="onChangeJVenture" valueState="Error" valueStateText="Please select the Company Code"
+                                            >
+                                                <core:ListItem
+                                                    text="{oModelLoadVenture>EXPENSE_VENTURE}"
+                                                    key="{oModelLoadVenture>EXPENSE_VENTURE}"
+                                                />
+                                            </m:ComboBox>
+                                        </fb:control>
+                                    </fb:FilterItem>
+                                </fb:filterItems>
+                            </fb:FilterBar>
+                        </f:content>
+                    </f:DynamicPageHeader>
+                </f:header>
+
+                <f:content>
+                    <TreeTable
+                        id="TreeTableBasic"
+                        selectionMode="None"
+                        visibleRowCount="15"
+                        rows="{path: 'oModelMonthlyDisplay>/data', parameters: {'arrayNames':['PAYOUT']}}"
+                        ariaLabelledBy="title"
+                    >
+                        <extension>
+                            <m:OverflowToolbar style="Clear">
+                                <m:Title
+                                    id="title"
+                                    text="{i18n>MonthlyProcessDisplay}"
+                                />
+                                <m:ToolbarSpacer />
+                                
+                                <!-- <m:Button id="cancelfilter" text="{i18n>CancelFilter}" icon="sap-icon://clear-filter" tooltip="Clear Filter" type="Accept" press="onResetfilter"/> -->
+                                <m:HBox>
+                                <m:Input
+        id="monthYearInput"
+        placeholder="e.g., 01/2022" />
+    <m:Button
+        text="Filter"
+        press="onFilterByYear" />
+</m:HBox>
+                                <m:Button
+                                    text="Sort Ascending"
+                                    tooltip="Sort Ascending"
+                                    press="onSortAscending"
+                                    icon="sap-icon://sort-ascending"
+                                />
+                                <m:Button
+                                    text="Sort Descending"
+                                    tooltip="Sort Descending"
+                                    press="onSortDescending"
+                                    icon="sap-icon://sort-descending"
+                                />
+                                
+                                <m:Button
+                                    tooltip="{i18n>Collapseall}"
+                                    press="onCollapseAll"
+                                    icon="sap-icon://collapse-all"
+                                />
+                                <m:Button
+                                    tooltip="{i18n>Expandall}"
+                                    press="onExpandFirstLevel"
+                                    icon="sap-icon://expand-all"
+                                />
+                                <m:Button 
+                                    press="onExport"
+                                    icon="sap-icon://download-from-cloud" tooltip="Download to Excel" type="Accept"
+                                    visible="{oModel>/oUserPermissions/REPORTS_PROCESS_HISTORY_DOWNLOAD_STATUS}"
+                                />
+                                <!-- <m:Button text="Sort and Filter" press="onSortAndFilter" /> -->
+                                <!-- <m:Button text="{i18n>GatherData}" tooltip="{i18n>GatherData}" press="" /> -->
+                                <!-- <m:Button text="{i18n>Back}" tooltip="{i18n>Back}" icon="sap-icon://fallback" press="onPressBack" type="Reject"/> -->
+                            </m:OverflowToolbar>
+                        </extension>
+                        <noData>
+                            <m:IllustratedMessage />
+                        </noData>
+                        <columns>
+                            <Column
+                                width="8rem"
+                                hAlign="End"
+                                sortProperty="PROCESS_ID"
+                                filterProperty="PROCESS_ID"
+                            >
+                                <m:Label
+                                    text="Process ID"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>PROCESS_ID}"
+                                        wrapping="false"
+                                    />
+                                </template>
+                            </Column>
+                            <Column
+                                width="9rem"
+                                hAlign="End"
+                            >
+                                <m:Label
+                                    text="Accounting Month"
+                                    wrapping="true"
+                                />
+                                <template>
+                                <m:Text 
+                                        text="{oModelMonthlyDisplay>MONTH_YEAR}"/>
+                                    <!-- <m:Text 
+                                        text="{path: 'oModelMonthlyDisplay>MONTH_YEAR', formatter: '.formatter.formatAccMonth'}"
+                                    /> -->
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/PAYOUT_ID}"
+                                hAlign="End"
+                                sortProperty="PAYOUT_ID"
+                                filterProperty="PAYOUT_ID"
+                            >
+                                <m:Label
+                                    text="{i18n>PayoutID}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>PAYOUT_ID}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/COMPANY_CODE}"
+                                hAlign="Begin"
+                                sortProperty="COMPANY_CODE"
+                                filterProperty="COMPANY_CODE"
+                            >
+                                <m:Label
+                                    text="{i18n>CompanyCode}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>COMPANY_CODE}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/EXPENSE_VENTURE}"
+                                hAlign="End"
+                                sortProperty="EXPENSE_VENTURE"
+                                filterProperty="EXPENSE_VENTURE"
+                            >
+                                <m:Label
+                                    text="{i18n>ExpenseVenture}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>EXPENSE_VENTURE}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <!-- <Column width="7rem">
+                        <m:Label text="{i18n>ExpenseCostCenter}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>EXPENSE_COST_CENTER}" />
+                        </template>
+                    </Column>
+
+                      <Column width="11rem">
+                        <m:Label text="{i18n>ExpenseCostCenterName}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>EXPENSE_COST_CENTER_NAME}" />
+                        </template>
+                    </Column> -->
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/REVENUE_VENTURE}"
+                                hAlign="End"
+                                sortProperty="REVENUE_VENTURE"
+                                filterProperty="REVENUE_VENTURE"
+                            >
+                                <m:Label
+                                    text="{i18n>RevenueVenture}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>REVENUE_VENTURE}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <!-- <Column width="7rem">
+                        <m:Label text="{i18n>RevenueCostCenter}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>REVENUE_COST_CENTER}" />
+                        </template>
+                    </Column>
+
+                      <Column width="11rem">
+                        <m:Label text="{i18n>RevenueCostCenterName}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>REVENUE_COST_CENTER_NAME}" />
+                        </template>
+                    </Column> -->
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/PAYOUT_BEGINING_BALANCE}"
+                                hAlign="End"
+                                sortProperty="PAYOUT_BEGINING_BALANCE"
+                                filterProperty="PAYOUT_BEGINING_BALANCE"
+                            >
+                                <m:Label
+                                    text="{i18n>PayoutBeginingBalance}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>PAYOUT_BEGINING_BALANCE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>PAYOUT_BEGINING_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/ADJUSTMENT_BALANCE}"
+                                hAlign="End"
+                                sortProperty="ADJUSTMENT_BALANCE"
+                                filterProperty="ADJUSTMENT_BALANCE"
+                            >
+                                <m:Label
+                                    text="{i18n>AdjustedBalance}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>ADJUSTMENT_BALANCE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>ADJUSTMENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/GROSS_PRE_PENALTY_SUB_TOTAL}"
+                                hAlign="End"
+                                sortProperty="GROSS_PRE_PENALTY_SUB_TOTAL"
+                                filterProperty="GROSS_PRE_PENALTY_SUB_TOTAL"
+                            >
+                                <m:Label
+                                    text="{i18n>GrossPrePenaltyTotal}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Link
+                                        text="{oModelMonthlyDisplay>GROSS_PRE_PENALTY_SUB_TOTAL}"
+                                        press="handleItemPress"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>GROSS_PRE_PENALTY_SUB_TOTAL', formatter: '.formatter.formatCurrency'}"
+                        
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="7rem"
+                                hAlign="End"
+                                sortProperty="PENALTY_TOTAL"
+                                filterProperty="PENALTY_TOTAL"
+                            >
+                                <m:Label
+                                    text="Total"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>PENALTY_TOTAL}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>PENALTY_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                    />
+                                </template>
+                            </Column>
+                            <Column
+                                width="7rem"
+                                hAlign="End"
+                                sortProperty="REVENUE"
+                                filterProperty="REVENUE"
+                            >
+                                <m:Label
+                                    text="{i18n>Revenue}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>REVENUE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>REVENUE', formatter: '.formatter.formatCurrency'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/PAYOUT_CURRENT_BALANCE}"
+                                hAlign="End"
+                                sortProperty="PAYOUT_CURRENT_BALANCE"
+                                filterProperty="PAYOUT_CURRENT_BALANCE"
+                            >
+                                <m:Label
+                                    text="{i18n>PayoutCurrentBalance}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>PAYOUT_CURRENT_BALANCE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>PAYOUT_CURRENT_BALANCE', formatter: '.formatter.formatCurrency'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/STATUS}"
+                                hAlign="Begin"
+                                sortProperty="STATUS"
+                                filterProperty="STATUS"
+                            >
+                                <m:Label
+                                    text="{i18n>Status}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>STATUS}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/PAYOUT_TYPE}"
+                                hAlign="Begin"
+                                sortProperty="PAYOUT_TYPE"
+                                filterProperty="PAYOUT_TYPE"
+                            >
+                                <m:Label
+                                    text="{i18n>PayoutType}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>PAYOUT_TYPE}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <!-- <Column>
+                        <m:Label text="Reporting Frequency"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>REPORTING_FREQUENCY}" />
+                        </template>
+                    </Column> -->
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/BEGIN_DATE}"
+                                hAlign="End"
+                                sortProperty="BEGIN_DATE"
+                                filterProperty="BEGIN_DATE"
+                            >
+                                <m:Label
+                                    text="{i18n>BeginDate}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>BEGIN_DATE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>BEGIN_DATE', formatter: '.formatter.formatDateOverall'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/END_DATE}"
+                                hAlign="End"
+                                sortProperty="END_DATE"
+                                filterProperty="END_DATE"
+                            >
+                                <m:Label
+                                    text="{i18n>EndDate}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>END_DATE}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>END_DATE', formatter: '.formatter.formatDateOverall'}"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                                                        width="13rem"
+                                                                        autoResizable="true"
+                                                                        hAlign="End"
+                                                                        filterProperty="PROVISION_GROUP_ID"
+                                                                        sortProperty="PROVISION_GROUP_ID"
+                                                                    >
+                                                                        <m:Label
+                                                                            text="{i18n>ProvisionGroupID}"
+                                                                            wrapping="true"
+                                                                        />
+                                                                        <template
+                                                                        >
+                                                                            <m:Text
+                                                                                text="{oModelMonthlyDisplay>PROVISION_GROUP_ID}"
+                                                                            />
+                                                                        </template>
+                                                                    </Column>
+                                                                    <Column
+                                                                        width="15rem"
+                                                                        autoResizable="true"
+                                                                        hAlign="Begin"
+                                                                        filterProperty="PROVISION_GROUP_DESCRIPTION"
+                                                                        sortProperty="PROVISION_GROUP_DESCRIPTION"
+                                                                    >
+                                                                        <m:Label
+                                                                            text="{i18n>ProvisionGroupDescription}"
+                                                                            wrapping="true"
+                                                                        />
+                                                                        <template
+                                                                        >
+                                                                            <m:Text
+                                                                                text="{oModelMonthlyDisplay>PROVISION_GROUP_DESCRIPTION}"
+                                                                            />
+                                                                        </template>
+                                                                    </Column>
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/PARTNER_ID}"
+                                hAlign="End"
+                                sortProperty="PARTNER_ID"
+                                filterProperty="PARTNER_ID"
+                            >
+                                <m:Label
+                                    text="{i18n>PartnerID}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Link
+                                        text="{oModelMonthlyDisplay>PARTNER_ID}"
+                                        press="handleItemPress"
+                                    />
+                                </template>
+                            </Column>
+
+                            <Column
+                                width="11rem"
+                                hAlign="Begin"
+                                sortProperty="PARTNER_DESCRIPTION"
+                                filterProperty="PARTNER_DESCRIPTION"
+                            >
+                                <m:Label
+                                    text="{i18n>PartnerName}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Link
+                                        text="{oModelMonthlyDisplay>PARTNER_DESCRIPTION}"
+                                        press="handleItemPress"
+                                    />
+                                </template>
+                            </Column>
+                            
+
+                            <!-- <Column
+                                width="7rem"
+                                hAlign="End"
+                                sortProperty="PENALTY_TOTAL_2"
+                                filterProperty="PENALTY_TOTAL_2"
+                            >
+                                <m:Label
+                                    text="Total"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Link
+                                        text="{path: 'oModelMonthlyDisplay>PENALTY_TOTAL_2', formatter: '.formatter.formatCurrency'}"
+                                        press="handleItemPress"
+                                    />
+                                </template>
+                            </Column> -->
+
+                            <Column
+                                width="7rem"
+                                hAlign="End"
+                                sortProperty="PENALTY_SUB_TOTAL"
+                                filterProperty="PENALTY_SUB_TOTAL"
+                            >
+                                <m:Label
+                                    text="Partner Total"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Link
+                                        text="{path: 'oModelMonthlyDisplay>PENALTY_SUB_TOTAL', formatter: '.formatter.formatCurrency'}"
+                                        press="handleItemPress"
+                                    />
+                                </template>
+                            </Column>
+
+                            <!-- <Column width="7rem">
+                        <m:Label text="{i18n>CostCenter}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>COST_CENTER}" wrapping="false" />
+                        </template>
+                    </Column>
+                    <Column width="7rem">
+                        <m:Label text="{i18n>ProvisionType}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>PROVISION_TYPE}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="7rem">
+                        <m:Label text="{i18n>WBS}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>WBS}" />
+                        </template>
+                    </Column>
+
+                    <Column width="11rem">
+                        <m:Label text="{i18n>WBSDescription}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>WBS_DESCRITPTION}" />
+                        </template>
+                    </Column>
+
+                    <Column width="7rem">
+                        <m:Label text="{i18n>GLAccount}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>GL_ACCOUNT}" />
+                        </template>
+                    </Column>
+
+                     <Column width="7rem">
+                        <m:Label text="{i18n>Amount}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>AMOUNT}" />
+                        </template>
+                    </Column>
+
+                      <Column width="11rem">
+                        <m:Label text="{i18n>EquityGroupID}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>EQUITY_GROUP_ID}" />
+                        </template>
+                    </Column>
+
+                    <Column width="7rem">
+                        <m:Label text="{i18n>EQShare}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>EQSHARE}" />
+                        </template>
+                    </Column>
+
+                     <Column width="7rem">
+                        <m:Label text="{i18n>InterestType}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>INTEREST_TYPE}" />
+                        </template>
+                    </Column>
+
+                      <Column width="11rem">
+                        <m:Label text="CI Partner Share" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>VALUE}" />
+                        </template>
+                    </Column>
+
+                    <Column width="9rem">
+                        <m:Label text="{i18n>PenaltyPercentage}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>PENALTY_PERCENTAGE}" />
+                        </template>
+                    </Column>
+
+                    <Column width="9rem">
+                        <m:Label text="Owner Total" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>Calculation}" />
+                        </template>
+                    </Column>
+
+                    <Column width="9rem">
+                        <m:Label text="{i18n>PostingDateintheDocument}" wrapping="true"/>
+                        <template>
+                            <m:Text text="{oModelMonthlyDisplay>DOCUMENT_POSTING_DATE}" />
+                        </template>
+                    </Column> -->
+
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/CREATED_BY}"
+                                hAlign="Begin"
+                                sortProperty="CREATED_BY"
+                                filterProperty="CREATED_BY"
+                            >
+                                <m:Label
+                                    text="{i18n>Createdby}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <m:Text
+                                        text="{oModelMonthlyDisplay>CREATED_BY}"
+                                    />
+                                </template>
+                            </Column>
+                            <Column
+                                width="{oGlobalModelColAdj>/ColAdjPH/0/CREATED_DATE}"
+                                hAlign="End"
+                                sortProperty="CREATED_DATE"
+                                filterProperty="CREATED_DATE"
+                            >
+                                <m:Label
+                                    text="{i18n>Createdat}"
+                                    wrapping="true"
+                                />
+                                <template>
+                                    <!-- <m:Text
+                                        text="{oModelMonthlyDisplay>CREATED_DATE_FORMAT}"
+                                    /> -->
+                                    <m:Text
+                                        text="{path: 'oModelMonthlyDisplay>CREATED_DATE', formatter: '.formatter.formatDateTime'}"
+                                    />
+                                </template>
+                            </Column>
+                        </columns>
+                    </TreeTable>
+                </f:content>
+            </f:DynamicPage>
+        </f:beginColumnPages>
+        <f:midColumnPages>
+            <mvc:View
+                displayBlock="true"
+                controllerName="payoutdev.controller.End"
+                height="100%"
+                xmlns:mvc="sap.ui.core.mvc"
+                xmlns="sap.f"
+                xmlns:table="sap.ui.table"
+                xmlns:m="sap.m"
+                xmlns:layout="sap.ui.layout"
+            >
+                <DynamicPage toggleHeaderOnTitleClick="false">
+                    <title>
+                        <DynamicPageTitle>
+                            <heading>
+                                <m:FlexBox
+                                    wrap="Wrap"
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <m:Title
+                                        text="Process Details"
+                                        wrapping="true"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                </m:FlexBox>
+                            </heading>
+
+                            <navigationActions>
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://full-screen"
+                                    press="handleFullScreen"
+                                    tooltip="Enter Full Screen Mode"
+                                    visible="{= ${/actionButtonsInfo/endColumn/fullScreen} !== null }"
+                                />
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://exit-full-screen"
+                                    press="handleExitFullScreen"
+                                    tooltip="Exit Full Screen Mode"
+                                    visible="{= ${/actionButtonsInfo/endColumn/exitFullScreen} !== null }"
+                                />
+                                <m:OverflowToolbarButton
+                                    type="Transparent"
+                                    icon="sap-icon://decline"
+                                    press="handleClose"
+                                    tooltip="Close end column"
+                                    visible="{= ${/actionButtonsInfo/endColumn/closeColumn} !== null }"
+                                />
+                            </navigationActions>
+                        </DynamicPageTitle>
+                    </title>
+                    	<f:header>
+				<f:DynamicPageHeader >
+					<layout:HorizontalLayout allowWrapping="true">
+						<layout:VerticalLayout class="sapUiMediumMarginEnd">
+							<m:ObjectAttribute title="Process ID" id="process_id"/>
+							<m:ObjectAttribute title="Payout ID" id="payout_id"/>
+						</layout:VerticalLayout>
+                        <layout:VerticalLayout >
+							<m:ObjectAttribute title="Partner ID" id="partner"/>
+                            <m:ObjectAttribute title="Month Year" id="month"/>
+						</layout:VerticalLayout>
+					</layout:HorizontalLayout>
+				</f:DynamicPageHeader>
+			</f:header>
+                    <content>
+                        <table:TreeTable
+                            id="lineitemstable"
+                            rows="{path: 'oModelgetwbsrecords_re>/'}"
+                            visibleRowCount="17"
+                            selectionMode="None"
+                        >
+                            <table:extension>
+                                <m:OverflowToolbar>
+                                    <m:Title
+                                        text="Total Records : {oModelgetwbstotal_records>/total_records}"
+                                    />
+                                    <m:ToolbarSpacer />
+                                    <m:Label
+                                        id="idButtonLabel"
+                                        text="{oView>/currentRange}"
+                                    />
+                                    <m:Button
+                                        tooltip="{i18n>Back}"
+                                        enabled="false"
+                                        press="onBackPage"
+                                        id="idBtnBackFetch"
+                                        icon="sap-icon://close-command-field"
+                                    />
+                                    <m:Button
+                                        tooltip="{i18n>Next}"
+                                        id="idBtnNextFetch"
+                                        press="onNextPage"
+                                        icon="sap-icon://open-command-field"
+                                    />
+                                    <m:Button 
+                                        press="onExportLineItems"
+                                        type="Accept"
+                                        icon="sap-icon://download-from-cloud" tooltip="Download to Excel"
+                                    />
+                                </m:OverflowToolbar>
+                            </table:extension>
+                            <table:columns>
+                                <table:Column
+                                    width="9rem"
+                                    hAlign="Begin"
+                                    sortProperty="COST_CENTER"
+                                    filterProperty="COST_CENTER"
+                                >
+                                    <m:Label text="{i18n>CostCenter}" />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>COST_CENTER}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="Begin"
+                                    sortProperty="PROVISION_TYPE"
+                                    filterProperty="PROVISION_TYPE"
+                                >
+                                    <m:Label
+                                        text="{i18n>ProvisionType}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>PROVISION_TYPE}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="Begin"
+                                    sortProperty="WBS"
+                                    filterProperty="WBS"
+                                >
+                                    <m:Label
+                                        text="{i18n>WBS}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>WBS}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="11rem"
+                                    hAlign="Begin"
+                                    sortProperty="WBS_DESCRIPTION"
+                                    filterProperty="WBS_DESCRIPTION"
+                                >
+                                    <m:Label
+                                        text="{i18n>WBSDescription}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>WBS_DESCRIPTION}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    sortProperty="GL_ACCOUNT"
+                                    filterProperty="GL_ACCOUNT"
+                                >
+                                    <m:Label
+                                        text="{i18n>GLAccount}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>GL_ACCOUNT}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    sortProperty="AMOUNT"
+                                    filterProperty="AMOUNT"
+                                >
+                                    <m:Label
+                                        text="{i18n>Amount}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>AMOUNT}"
+                                        /> -->
+                                        <m:Text
+                                            text="{path: 'oModelgetwbsrecords_re>AMOUNT', formatter: '.formatter.formatCurrency'}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="11rem"
+                                    hAlign="End"
+                                    sortProperty="EQUITY_GROUP_ID"
+                                    filterProperty="EQUITY_GROUP_ID"
+                                >
+                                    <m:Label
+                                        text="{i18n>EquityGroupID}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>EQUITY_GROUP_ID}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    sortProperty="EQSHARE"
+                                    filterProperty="EQSHARE"
+                                >
+                                    <m:Label
+                                        text="{i18n>EQShare}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>EQSHARE}"
+                                        /> -->
+                                        <m:Text
+                                            text="{ path: 'oModelgetwbsrecords_re>EQSHARE', formatter: '.formatter.formatInterestPercentage' }"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="7rem"
+                                    hAlign="End"
+                                    sortProperty="INTEREST_TYPE"
+                                    filterProperty="INTEREST_TYPE"
+                                >
+                                    <m:Label
+                                        text="{i18n>InterestType}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text
+                                            text="{oModelgetwbsrecords_re>INTEREST_TYPE}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="11rem"
+                                    hAlign="End"
+                                    sortProperty="VALUE"
+                                    filterProperty="VALUE"
+                                >
+                                    <m:Label
+                                        text="CI Partner Share"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>VALUE}"
+                                        /> -->
+                                        <m:Text
+                                            text="{path: 'oModelgetwbsrecords_re>VALUE', formatter: '.formatter.formatCurrency'}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="9rem"
+                                    hAlign="End"
+                                    sortProperty="PENALTY_PERCENTAGE"
+                                    filterProperty="PENALTY_PERCENTAGE"
+                                >
+                                    <m:Label
+                                        text="{i18n>PenaltyPercentage}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <m:Text text="{oModelgetwbsrecords_re>PENALTY_PERCENTAGE}"/>
+                                        <!-- <m:Text
+                                            text="{ path: 'oModelgetwbsrecords_re>PENALTY_PERCENTAGE', formatter: '.formatter.formatInterestPercentage' }"
+                                        /> -->
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="9rem"
+                                    hAlign="End"
+                                    sortProperty="Calculation"
+                                    filterProperty="Calculation"
+                                >
+                                    <m:Label
+                                        text="Owner Total"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>Calculation}"
+                                        /> -->
+                                        <m:Text
+                                            text="{path: 'oModelgetwbsrecords_re>Calculation', formatter: '.formatter.formatCurrency'}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+
+                                <table:Column
+                                    width="9rem"
+                                    hAlign="End"
+                                    sortProperty="DOCUMENT_POSTING_DATE"
+                                    filterProperty="DOCUMENT_POSTING_DATE"
+                                >
+                                    <m:Label
+                                        text="{i18n>PostingDateintheDocument}"
+                                        wrapping="true"
+                                    />
+                                    <table:template>
+                                        <!-- <m:Text
+                                            text="{oModelgetwbsrecords_re>DOCUMENT_POSTING_DATE}"
+                                        /> -->
+                                        <m:Text
+                                            text="{path: 'oModelgetwbsrecords_re>DOCUMENT_POSTING_DATE', formatter: '.formatter.formatDate'}"
+                                        />
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:TreeTable>
+                    </content>
+                </DynamicPage>
+            </mvc:View>
+        </f:midColumnPages>
+        <!-- <f:endColumnPages> 
+        		</f:endColumnPages>  -->
+    </f:FlexibleColumnLayout>
+</mvc:View>

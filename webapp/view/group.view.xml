@@ -1,0 +1,177 @@
+<mvc:View
+    controllerName="payoutdev.controller.group"
+    xmlns:m="sap.m"
+    xmlns="sap.f"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:rm="sap.ui.table.rowmodes"
+    height="100%"
+>
+    <FlexibleColumnLayout
+        id="fcl"
+        layout="{/layout}"
+    >
+        <beginColumnPages>
+            <m:Page
+                title="Roles and Users"
+                titleLevel="H2"
+            >
+                <table:Table
+                    rows="{path:'oModelRoles>/'}"
+                    id="rolestable"
+                    class="sapUiTinyMargin"
+                    alternateRowColors="true"
+                    selectionMode="Single"
+                    selectionBehavior="RowOnly"
+                    rowSelectionChange="onPressLineItem"
+                    width="98%"
+                >
+                    <table:extension>
+                        <m:OverflowToolbar>
+                            <m:content>
+                                <m:Title
+                                    text="Role Groups"
+                                    level="H2"
+                                />
+                                <m:SearchField
+                                    liveChange=".onSearchRoleGroup"
+                                    width="10%"
+                                    enableSuggestions="true"
+                                />
+                            </m:content>
+                        </m:OverflowToolbar>
+                    </table:extension>
+
+                    <table:rowMode>
+                        <rm:Auto
+                            minRowCount="15"
+                            maxRowCount="{= ${oModelRoles>/}.length || 5}"
+                        />
+                    </table:rowMode>
+
+                    <table:columns>
+                        <table:Column
+                            visible="false"
+                            sortProperty="ROLE_ID"
+                            filterProperty="ROLE_ID"
+                        >
+                            <m:Text text="Role ID" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>ROLE_ID}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="Begin"
+                            sortProperty="ROLE_DESCRIPTION"
+                            filterProperty="ROLE_DESCRIPTION"
+                        >
+                            <m:Text text="Role Description" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>ROLE_DESCRIPTION}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="Begin"
+                            sortProperty="BTP_DESCRIPTION"
+                            filterProperty="BTP_DESCRIPTION"
+                        >
+                            <m:Text text="BTP Description" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>BTP_DESCRIPTION}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="Begin"
+                            sortProperty="CREATED_BY"
+                            filterProperty="CREATED_BY"
+                        >
+                            <m:Text text="Created By" />
+                            <table:template>
+                                <m:Text text="{oModelRoles>CREATED_BY}" />
+                            </table:template>
+                        </table:Column>
+                        <table:Column
+                            hAlign="End"
+                            sortProperty="CREATED_AT"
+                            filterProperty="CREATED_AT"
+                        >
+                            <m:Text text="Created At" />
+                            <table:template>
+                                <m:Text
+                                    text="{path: 'oModelRoles>CREATED_AT', formatter: '.formatter.formatDateTime'}"
+                                />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </m:Page>
+        </beginColumnPages>
+
+        <midColumnPages>
+            <table:TreeTable
+                id="idProcessTablePayout"
+                selectionMode="None"
+                rows="{path: 'oModelUsers>/groups'}"
+                alternateRowColors="true"
+                selectionBehavior="RowOnly"
+                width="98%"
+            >
+                <table:extension>
+                    <m:OverflowToolbar>
+                        <m:content>
+                            <m:Title
+                                text="Users"
+                                level="H2"
+                            />
+                            <m:SearchField
+                                liveChange=".onSearchUsers"
+                                width="20%"
+                                enableSuggestions="true"
+                            />
+                            <m:ToolbarSpacer />
+                            <!-- <m:Button icon="sap-icon://save" text="Save" tooltip="Save" type="Accept" press="onPressSave"/> -->
+                            <m:Button
+                                icon="sap-icon://reset"
+                                text="Cancel"
+                                tooltip="Cancel"
+                                type="Reject"
+                                press="onPressClose"
+                            />
+                        </m:content>
+                    </m:OverflowToolbar>
+                </table:extension>
+
+                <table:rowMode>
+                    <rm:Auto
+                        minRowCount="15"
+                        maxRowCount="{= ${oModelUsers>/groups}.length || 5}"
+                    />
+                </table:rowMode>
+
+                <table:columns>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="email"
+                        filterProperty="email"
+                    >
+                        <m:Label text="E-Mail" />
+                        <table:template>
+                            <m:Text text="{oModelUsers>email}" />
+                        </table:template>
+                    </table:Column>
+                    <table:Column
+                        hAlign="Begin"
+                        sortProperty="name"
+                        filterProperty="name"
+                    >
+                        <m:Label text="Name" />
+                        <table:template>
+                            <m:Text text="{oModelUsers>name}" />
+                        </table:template>
+                    </table:Column>
+                </table:columns>
+            </table:TreeTable>
+        </midColumnPages>
+    </FlexibleColumnLayout>
+</mvc:View>

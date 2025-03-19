@@ -1,0 +1,51 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns:m="sap.m" xmlns:core="sap.ui.core" >
+    <m:Dialog id="recalculation_provision_group" title="Recalculation Provision Group" contentWidth="35%" draggable="true" resizable="true">
+        <m:endButton>
+            <m:Button text="{i18n>Close}" press=".onCloseProvisionGroupID" type="Reject"/>
+        </m:endButton>
+
+        <m:Table class="sapUxAPObjectPageSubSectionAlignContent provisiontableclass" id="idProvisionGroupTable" items="{ path: 'oModelProvisionGroupTableData>/data' }" sticky="ColumnHeaders,HeaderToolbar">
+                                    <m:headerToolbar>
+                                        <m:OverflowToolbar>
+                                            <!-- <m:Title text="{i18n>ProvisionGroup}" level="H2" /> -->
+                                            <m:ToolbarSpacer/>
+                                            <m:OverflowToolbarButton tooltip="{i18n>Edit}" press="onEditProvisionGroupProvision" icon="sap-icon://edit" id="editbutton" visible="{oModel>/oUserPermissions/PAYOUT_WBS_PROVISIONS_EDIT_STATUS}"/>
+                                        </m:OverflowToolbar>
+                                    </m:headerToolbar>
+                                    <m:columns>
+                                        <m:Column>
+                                            <m:Text text="{i18n>ProvisionGroup}" />
+                                        </m:Column>
+                                        <m:Column >
+                                            <m:Text text="{i18n>Description}" />
+                                        </m:Column>
+                                        <m:Column id="carriedintrest0">
+                                            <m:Text text="{i18n>CarriedInterest}" />
+                                        </m:Column>
+                                        <m:Column >
+                                            <m:Text text="{i18n>ProvisionStatus}" />
+                                        </m:Column>
+                                        <m:Column hAlign="Center">
+                                            <m:Text text="{i18n>BeginDate}" />
+                                        </m:Column>
+                                        <m:Column hAlign="Center">
+                                            <m:Text text="{i18n>EndDate}" />
+                                        </m:Column>
+                                        <m:Column >
+                                            <m:Text text="{i18n>ProvisionType}" />
+                                        </m:Column>
+                                    </m:columns>
+                                    <m:items>
+                                        <m:ColumnListItem type="Active" press="onSelectProvisionGroupTable" >
+                                            <m:Text text="{oModelProvisionGroupTableData>PROVISION_GROUP_ID}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>PROVISION_GROUP_DESCRIPTION}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>CARRIED_INTERST}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>STATUS_CODE}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>START_DATE_FORMAT}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>END_DATE_FORMAT}" />
+                                            <m:Text text="{oModelProvisionGroupTableData>PROVISION_TYPE}" />
+                                        </m:ColumnListItem>
+                                    </m:items>
+                                </m:Table>
+    </m:Dialog>
+</core:FragmentDefinition>

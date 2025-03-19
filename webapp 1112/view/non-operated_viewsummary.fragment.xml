@@ -1,0 +1,82 @@
+<core:FragmentDefinition class="sapUiSizeCompact" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Dialog id="non-operated_viewsummary" title="{i18n>ViewSummary}" contentWidth="25%" draggable="true" >
+        
+        <endButton>
+            <Button text="{i18n>Close}" press=".onCloseviewsummary" />
+        </endButton>
+        
+                    <VBox class="sapUiSmallMargin">
+                       <f:SimpleForm id="nonopviewsummary" 
+					maxContainerCols="4" editable="true" layout="ResponsiveGridLayout"
+					 labelSpanL="3" labelSpanM="3" emptySpanL="4"
+					emptySpanM="4" columnsL="4" columnsM="4">
+            <Label text="{i18n>PayoutID}" />
+           <Input id="idPayoutIDview" value="{oModel>/nanopviewsummary/payoutID}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>CompanyCode}" />
+           <Input id="selectCompanyview" value="{oModel>/nanopviewsummary/company}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>CostCenter}" />
+           <Input id="idCostcenterview" value="{oModel>/nanopviewsummary/CostCenter}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>Description}" />
+           <TextArea id="idDescview" value="{oModel>/nanopviewsummary/desc}" editable="false" growing="true">
+           				</TextArea>
+
+                           <Label text="{i18n>APINumber}" />
+           <Input id="idAPIview" value="{oModel>/nanopviewsummary/APInum}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>OperatorCode}" />
+           <Input id="idOperationview" value="{oModel>/nanopviewsummary/Partn}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>OperatorName}" />
+           <Input id="idOperatorNameview" value="{oModel>/nanopviewsummary/oname}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>BeginDate}" />
+           <Input id="idBeginview" value="{oModel>/nanopviewsummary/sdateformat}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>EndDate}" />
+           <Input id="idEndview" value="{oModel>/nanopviewsummary/edateformat}" editable="false">
+           				</Input>
+
+                        
+                           <Label text="Statement Date" />
+           <Input value="{oModel>/nanopviewsummary/statementdateformat}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>Status}" />
+           <Input id="idStatusview" value="{oModel>/nanopviewsummary/status}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>PayoutBasis}" />
+           <Input id="idPayoutBasisview" value="{oModel>/nanopviewsummary/pbasis}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>Type}" />
+           <Input id="idTypeview" value="{oModel>/nanopviewsummary/PAYOUT_TYPE}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>Reason}" />
+           <Input id="idReasonview" value="{oModel>/nanopviewsummary/reason}" editable="false">
+           				</Input>
+
+                           <Label text="{i18n>Comments}" />
+           <TextArea id="idCommentsview" value="{oModel>/nanopviewsummary/comments}" editable="false" growing="true">
+           				</TextArea>
+
+                           <Label text="{i18n>InternalComments}" />
+           <TextArea id="idICommentsview" value="{oModel>/nanopviewsummary/icomments}" editable="false" growing="true">
+           				</TextArea>
+
+                       </f:SimpleForm>
+                    </VBox>
+                 
+    </Dialog>
+</core:FragmentDefinition>
